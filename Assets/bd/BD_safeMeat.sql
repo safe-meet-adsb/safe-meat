@@ -4,7 +4,7 @@ USE SafeMeat;
 
 -- 1. CADASTRO DA EMPRESA / MARCA : receber dados da empresa /  marca que vai comprar nosso produto
 
-CREATE TABLE SafeMeat.empresa (
+CREATE TABLE empresa (
     id INT PRIMARY KEY AUTO_INCREMENT,
     razao_social VARCHAR(100) NOT NULL,
     nome_fantasia VARCHAR(100) NOT NULL,
@@ -16,18 +16,39 @@ CREATE TABLE SafeMeat.empresa (
 
 -- 2. CADASTRO DE USUÁRIOS E ACESSOS : cadastro de usuários da dashboard
 
-CREATE TABLE SafeMeat.usuario (
+CREATE TABLE usuario (
     id INT PRIMARY KEY AUTO_INCREMENT,
     nome VARCHAR(100) NOT NULL,
     email VARCHAR(100) NOT NULL,
     senha VARCHAR(64) NOT NULL,
     tipo_usuario VARCHAR(20) DEFAULT 'Operador',
-    CONSTRAINT chk_tipo_usuario CHECK (tipo_usuario IN ('Administrador', 'Operador', 'Motorista'))
+    CONSTRAINT chk_tipo_usuario CHECK (tipo_usuario IN ('Administrador', 'Operador')),
+    fk_empresa INT,
+    CONSTRAINT fk_usuario_empresa FOREIGN KEY (fk_empresa) REFERENCES empresa(id)
 );
 
--- 3. CADASTRO DO DESTINO (MERCADO) : cadastro do mercado (usuário final)
 
-CREATE TABLE SafeMeat.mercado (
+
+
+-- 3. CADASTRO DE ENDEREÇOS : cadastro de endereço do usuário final
+
+CREATE TABLE endereco (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    cep CHAR(8) NOT NULL,
+    logradouro VARCHAR(100) NOT NULL,
+    numero INT NOT NULL,
+    bairro VARCHAR(50) NOT NULL,
+    cidade VARCHAR(50) NOT NULL,
+    estado CHAR(2) NOT NULL,
+    fk_empresa INT,
+    fk_mercado INT,
+    CONSTRAINT fk_empresa_endereco FOREIGN KEY (fk_empresa) REFERENCES empresa (id),
+    CONSTRAINT fk_mercado_endereco FOREIGN KEY (fk_mercado) REFERENCES mercado (id)
+);
+
+-- 4. CADASTRO DO DESTINO (MERCADO) : cadastro do mercado (destino da carga)
+
+CREATE TABLE mercado (
     id INT PRIMARY KEY AUTO_INCREMENT,
     razao_social VARCHAR(100) NOT NULL,
     nome_fantasia VARCHAR(100) NOT NULL,
@@ -35,89 +56,63 @@ CREATE TABLE SafeMeat.mercado (
     telefone VARCHAR(15)
 );
 
+    -- 5. AMBIENTES DE MONITORAMENTO (DO ARMAZÉM À GELADEIRA)
 
--- 4. CADASTRO DE ENDEREÇOS : cadastro de endereço do usuário final
-
-CREATE TABLE SafeMeat.endereco (
+CREATE TABLE ambiente (
     id INT PRIMARY KEY AUTO_INCREMENT,
-    cep CHAR(8) NOT NULL,
-    logradouro VARCHAR(100) NOT NULL,
-    numero INT NOT NULL,
-    bairro VARCHAR(50) NOT NULL,
-    cidade VARCHAR(50) NOT NULL,
-    estado CHAR(2) NOT NULL
-);
-
--- 5. CADASTRO DE PRODUTOS E PARÂMETROS TÉRMICOS
-
-CREATE TABLE SafeMeat.produto (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    nome VARCHAR(100) NOT NULL,
-    peso DECIMAL(5,2) NOT NULL,
-    lote CHAR(4) NOT NULL UNIQUE, -- SIF : Serviço de Inspeção Federal
-    tipo_produto VARCHAR(20) NOT NULL CONSTRAINT chk_tipo_produto CHECK (tipo_produto IN('Carne bovina', 'Carne suína', 'Ave', 'Peixe')),
-    quantidade INT NOT NULL,
-    temperatura_minima DECIMAL(4,2) NOT NULL,
-    temperatura_maxima DECIMAL(4,2) NOT NULL
-);
-
--- 6. AMBIENTES DE MONITORAMENTO (DO ARMAZÉM À GELADEIRA)
-
-CREATE TABLE SafeMeat.ambiente_monitorado (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    identificador VARCHAR(50) NOT NULL, -- EX : 'CAM-01', 'GELADEIRA-MERCADO-02', 'CAMARA-03'
+    nome VARCHAR(50) NOT NULL, -- EX : 'CAM-01', 'GELADEIRA-MERCADO-02', 'CAMARA-03'
     tipo_ambiente VARCHAR(30) NOT NULL,
-    capacidade_kg DECIMAL(10,2),
-    status_monitoramento VARCHAR(30) DEFAULT 'Disponível',
-    CONSTRAINT chk_tipo_ambiente CHECK (tipo_ambiente IN ('Armazém/Câmara', 'Container', 'Caminhão Frigorífico', 'Geladeira Supermercado')),
-    CONSTRAINT chk_status_ambiente CHECK (status_monitoramento IN ('Disponível', 'Em Transporte', 'Em Manutenção'))
+    fk_empresa INT,
+    fk_mercado INT,
+    CONSTRAINT fk_ambiente_empresa FOREIGN KEY (fk_empresa) REFERENCES empresa(id),
+    CONSTRAINT fk_ambiente_mercado FOREIGN KEY (fk_mercado) REFERENCES mercado(id),
+    CONSTRAINT fk_ambiente_transporte FOREIGN KEY (fk_veiculo) REFERENCES veiculo(id)
 );
 
--- 7. REGISTRO DE OPERAÇÕES DE TRANSPORTE : Informações do transporte / motorista
+-- 6. REGISTRO DE OPERAÇÕES DE TRANSPORTE : Informações do transporte / motorista
 
-CREATE TABLE SafeMeat.transporte (
+CREATE TABLE veiculo (
     id INT PRIMARY KEY AUTO_INCREMENT,
     placa_veiculo CHAR(7) NOT NULL,
-    motorista VARCHAR(100) NOT NULL,
-    cpf_motorista CHAR(11) NOT NULL,
-    contato_motorista VARCHAR(15),
-    data_hora_saida DATETIME NOT NULL,
-    data_hora_chegada DATETIME,
-    status_viagem VARCHAR(20) DEFAULT 'Em Trânsito',
-    CONSTRAINT chk_status_viagem CHECK (status_viagem IN('Em Trânsito', 'Concluído'))
+    fk_ambiente INT,
+    CONSTRAINT fk_ambiente FOREIGN KEY (fk_ambiente) REFERENCES ambiente (id)
 );
 
--- 8. DISPOSITIVO SENSOR (HARDWARE) : informações do nosso sensor
+-- 7. DISPOSITIVO SENSOR (HARDWARE) : informações do nosso sensor
 
-CREATE TABLE SafeMeat.sensor (
+CREATE TABLE sensor (
     id INT PRIMARY KEY AUTO_INCREMENT,
-    numero_serie VARCHAR(50) NOT NULL, -- UUID ou número de série do sensor
+    numero_serie VARCHAR(50) NOT NULL UNIQUE, -- UUID ou número de série do sensor
     modelo VARCHAR(50),
     data_instalacao DATE,
-    ativo TINYINT DEFAULT 0
+    ativo TINYINT DEFAULT 0,
+    fk_ambiente_monitorado INT NOT NULL,
+    CONSTRAINT fk_sensor_ambiente FOREIGN KEY (fk_ambiente_monitorado) REFERENCES ambiente_monitorado(id)
 );
 
 
--- 9. DADOS E LEITURA COLETADOS PELOS SENSORES : dados recebidos pelo sensor
+-- 8. DADOS E LEITURA COLETADOS PELOS SENSORES : dados recebidos pelo sensor
 
-CREATE TABLE SafeMeat.leitura_sensor (
+CREATE TABLE leitura_sensor (
     id INT PRIMARY KEY AUTO_INCREMENT,
     data_hora DATETIME NOT NULL,
     temperatura DECIMAL(4,2) NOT NULL, -- EM °C
     umidade DECIMAL(4,2) NOT NULL, -- EM %
-    latitude DECIMAL(10,8),
-    longitude DECIMAL(11,8)
+    fk_sensor INT NOT NULL,
+    CONSTRAINT fk_leitura_sensor FOREIGN KEY (fk_sensor) REFERENCES sensor(id)
 );
 
--- 10. HISTÓRICO DE ALERTAS (QUEBRA DA CADEIA DO FRIO) : dados capturados pelo sensor
+-- 9. HISTÓRICO DE ALERTAS (QUEBRA DA CADEIA DO FRIO) : dados capturados pelo sensor
 
-CREATE TABLE SafeMeat.alerta (
+CREATE TABLE alerta (
     id INT PRIMARY KEY AUTO_INCREMENT,
     temperatura_registrada DECIMAL(4,2) NOT NULL,
+	umidade_registrada DECIMAL(4,2) NOT NULL,  
     data_hora DATETIME NOT NULL,
     nivel_severidade VARCHAR(30) NOT NULL,
-    mensagem VARCHAR(255) NOT NULL,
-    CONSTRAINT chk_severidade CHECK (nivel_severidade IN ('Alerta Amarelo', 'Crítico - Quebra de Frio'))
+    CONSTRAINT chk_severidade CHECK (nivel_severidade IN ('Alerta Amarelo', 'Crítico - Quebra de Frio')),
+    fk_leitura_sensor INT NOT NULL,
+    CONSTRAINT fk_alerta_leitura FOREIGN KEY (fk_leitura_sensor) REFERENCES leitura_sensor(id)
 );
 
 
@@ -127,7 +122,7 @@ CREATE TABLE SafeMeat.alerta (
 
 -- EMPRESA
 
-INSERT INTO SafeMeat.empresa (
+INSERT INTO empresa (
 	razao_social, 
     nome_fantasia, 
     cnpj, 
@@ -140,7 +135,7 @@ INSERT INTO SafeMeat.empresa (
     
 -- USUÁRIO
 
-INSERT INTO SafeMeat.usuario (
+INSERT INTO usuario (
 	nome, 
     email, 
     senha, 
@@ -153,7 +148,7 @@ INSERT INTO SafeMeat.usuario (
 
 -- MERCADO
 
-INSERT INTO SafeMeat.mercado (
+INSERT INTO mercado (
 	razao_social, 
     nome_fantasia, 
     cnpj, 
@@ -164,7 +159,7 @@ INSERT INTO SafeMeat.mercado (
     
 -- ENDEREÇO
 
-INSERT INTO SafeMeat.endereco (
+INSERT INTO endereco (
 	cep, 
     logradouro, 
     numero, 
@@ -177,7 +172,7 @@ VALUES
     
 -- PRODUTO
 
-INSERT INTO SafeMeat.produto (
+INSERT INTO produto (
 	nome, 
     peso, 
     lote, 
@@ -194,7 +189,7 @@ INSERT INTO SafeMeat.produto (
 
 -- AMBIENTE MONITORADO
 
-INSERT INTO SafeMeat.ambiente_monitorado (
+INSERT INTO ambiente_monitorado (
 	identificador, 
     tipo_ambiente, 
     capacidade_kg, 
@@ -208,7 +203,7 @@ INSERT INTO SafeMeat.ambiente_monitorado (
     
 -- TRANSPORTE
 
-INSERT INTO SafeMeat.transporte (
+INSERT INTO transporte (
     placa_veiculo, 
     motorista, 
     cpf_motorista, 
@@ -223,7 +218,7 @@ INSERT INTO SafeMeat.transporte (
     
 -- SENSOR
 
-INSERT INTO SafeMeat.sensor (
+INSERT INTO sensor (
     numero_serie,
     modelo,
     data_instalacao,
@@ -233,7 +228,7 @@ INSERT INTO SafeMeat.sensor (
     
 -- LEITURA SENSOR
 
-INSERT INTO SafeMeat.leitura_sensor (
+INSERT INTO leitura_sensor (
     data_hora,
     temperatura,
     umidade,
@@ -248,7 +243,7 @@ INSERT INTO SafeMeat.leitura_sensor (
     
 -- ALERTA
 
-INSERT INTO SafeMeat.alerta (
+INSERT INTO alerta (
     temperatura_registrada,
     data_hora,
     nivel_severidade,
@@ -266,7 +261,7 @@ INSERT INTO SafeMeat.alerta (
 
 SELECT 
 	CONCAT('[AVISO] ', mensagem,' ',temperatura_registrada,'°C registrado em ', data_hora) 'Alerta registrado' 
-FROM SafeMeat.alerta;
+FROM alerta;
 
 
 SELECT 
@@ -275,40 +270,40 @@ SELECT
 		WHEN ativo = 1 THEN 'ativo'
         ELSE 'desligado'
     END 'Status'
-FROM SafeMeat.sensor;
+FROM sensor;
 
 -- EMPRESA
 
-SELECT * FROM SafeMeat.empresa;
+SELECT * FROM empresa;
 
 -- USUÁRIO
 
-SELECT * FROM SafeMeat.usuario;
+SELECT * FROM usuario;
 
 -- MERCADO
 
-SELECT * FROM SafeMeat.mercado;
+SELECT * FROM mercado;
     
 -- ENDEREÇO
 
-SELECT * FROM SafeMeat.endereco;
+SELECT * FROM endereco;
     
 -- PRODUTO
 
-SELECT * FROM SafeMeat.produto;
+SELECT * FROM produto;
 
 -- AMBIENTE MONITORADO
 
-SELECT * FROM SafeMeat.ambiente_monitorado;
+SELECT * FROM ambiente_monitorado;
     
 -- TRANSPORTE
 
-SELECT * FROM SafeMeat.transporte;
+SELECT * FROM transporte;
     
 -- LEITURA SENSOR
 
-SELECT * FROM SafeMeat.leitura_sensor;
+SELECT * FROM leitura_sensor;
     
 -- ALERTA
 
-SELECT * FROM SafeMeat.alerta;
+SELECT * FROM alerta;
