@@ -6,6 +6,7 @@ USE SafeMeat;
 
 CREATE TABLE empresa (
     id INT PRIMARY KEY AUTO_INCREMENT,
+    codigo_ativacao CHAR(8) NOT NULL UNIQUE,
     razao_social VARCHAR(100) NOT NULL,
     nome_fantasia VARCHAR(100) NOT NULL,
     cnpj CHAR(18) NOT NULL UNIQUE,
@@ -21,16 +22,21 @@ CREATE TABLE usuario (
     nome VARCHAR(100) NOT NULL,
     email VARCHAR(100) NOT NULL,
     senha VARCHAR(64) NOT NULL,
-    tipo_usuario VARCHAR(20) DEFAULT 'Operador',
-    CONSTRAINT chk_tipo_usuario CHECK (tipo_usuario IN ('Administrador', 'Operador')),
     fk_empresa INT,
     CONSTRAINT fk_usuario_empresa FOREIGN KEY (fk_empresa) REFERENCES empresa(id)
 );
 
+-- 3. CADASTRO DE MERCADO : (Onde a mercadoria será entregue)
 
+CREATE TABLE mercado (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    razao_social VARCHAR(100) NOT NULL,
+    nome_fantasia VARCHAR(100) NOT NULL,
+    cnpj CHAR(18) NOT NULL UNIQUE,
+    telefone VARCHAR(15)
+);
 
-
--- 3. CADASTRO DE ENDEREÇOS : cadastro de endereço do usuário final
+-- 4. CADASTRO DE ENDEREÇOS : cadastro de endereço do usuário final
 
 CREATE TABLE endereco (
     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -46,17 +52,24 @@ CREATE TABLE endereco (
     CONSTRAINT fk_mercado_endereco FOREIGN KEY (fk_mercado) REFERENCES mercado (id)
 );
 
--- 4. CADASTRO DO DESTINO (MERCADO) : cadastro do mercado (destino da carga)
+-- 5. DISPOSITIVO SENSOR (HARDWARE) : informações do nosso sensor
 
-CREATE TABLE mercado (
+CREATE TABLE sensor (
     id INT PRIMARY KEY AUTO_INCREMENT,
-    razao_social VARCHAR(100) NOT NULL,
-    nome_fantasia VARCHAR(100) NOT NULL,
-    cnpj CHAR(18) NOT NULL UNIQUE,
-    telefone VARCHAR(15)
+    numero_serie VARCHAR(50) NOT NULL UNIQUE, -- UUID ou número de série do sensor
+    modelo VARCHAR(50),
+    data_instalacao DATE,
+    ativo TINYINT DEFAULT 0
 );
 
-    -- 5. AMBIENTES DE MONITORAMENTO (DO ARMAZÉM À GELADEIRA)
+-- 6. REGISTRO DE OPERAÇÕES DE TRANSPORTE : Informações do transporte / motorista
+
+CREATE TABLE veiculo (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    placa_veiculo CHAR(7) NOT NULL
+);
+
+-- 7. AMBIENTES DE MONITORAMENTO (DO ARMAZÉM À GELADEIRA)
 
 CREATE TABLE ambiente (
     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -64,32 +77,13 @@ CREATE TABLE ambiente (
     tipo_ambiente VARCHAR(30) NOT NULL,
     fk_empresa INT,
     fk_mercado INT,
+    fk_veiculo INT,
+    fk_sensor INT,
     CONSTRAINT fk_ambiente_empresa FOREIGN KEY (fk_empresa) REFERENCES empresa(id),
     CONSTRAINT fk_ambiente_mercado FOREIGN KEY (fk_mercado) REFERENCES mercado(id),
-    CONSTRAINT fk_ambiente_transporte FOREIGN KEY (fk_veiculo) REFERENCES veiculo(id)
+    CONSTRAINT fk_ambiente_veiculo FOREIGN KEY (fk_veiculo) REFERENCES veiculo(id),
+    CONSTRAINT fk_ambiente_sensor FOREIGN KEY (fk_sensor) REFERENCES sensor(id)
 );
-
--- 6. REGISTRO DE OPERAÇÕES DE TRANSPORTE : Informações do transporte / motorista
-
-CREATE TABLE veiculo (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    placa_veiculo CHAR(7) NOT NULL,
-    fk_ambiente INT,
-    CONSTRAINT fk_ambiente FOREIGN KEY (fk_ambiente) REFERENCES ambiente (id)
-);
-
--- 7. DISPOSITIVO SENSOR (HARDWARE) : informações do nosso sensor
-
-CREATE TABLE sensor (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    numero_serie VARCHAR(50) NOT NULL UNIQUE, -- UUID ou número de série do sensor
-    modelo VARCHAR(50),
-    data_instalacao DATE,
-    ativo TINYINT DEFAULT 0,
-    fk_ambiente_monitorado INT NOT NULL,
-    CONSTRAINT fk_sensor_ambiente FOREIGN KEY (fk_ambiente_monitorado) REFERENCES ambiente_monitorado(id)
-);
-
 
 -- 8. DADOS E LEITURA COLETADOS PELOS SENSORES : dados recebidos pelo sensor
 
