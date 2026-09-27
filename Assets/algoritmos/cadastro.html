@@ -1,38 +1,104 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastro | SafeMeat</title>
 </head>
+
 <body>
     <h2>Crie a sua conta</h2>
     <h4>Junte-se à SafeMeat e tranforme dados em monitramento inteligente.</h4><br>
 
-    <label for="ipt_nome">Nome</label><br>
-    <input type="text" id="ipt_nome"><br><br>
+    <label for="ipt_nome">Nome Completo</label><br>
+    <input type="text" id="ipt_nome" placeholder="Nome"><br><br>
 
     <label for="ipt_email">E-mail</label><br>
-    <input type="text" id="ipt_email"><br><br>
+    <input type="text" id="ipt_email" placeholder="nome@email.com"><br><br>
 
     <label for="ipt_senha">Senha</label><br>
-    <input type="password" id="ipt_senha"><br><br>
+    <input type="password" id="ipt_senha" onkeyup="mostrarSenha()" placeholder="8+ caracteres, maiúscula, minúscula e carectere especial"><br>
+    <small>A senha deve ter: 8+ caracteres, maiúscula, minúscula e caractere especial</small>
+    <div id="div_senha" style="width: 210px"></div><br>
 
     <label for="ipt_confirmacaoSenha">Confirmação senha</label><br>
-    <input type="password" id="ipt_confirmacaoSenha"><br><br>
+    <input type="password" id="ipt_confirmacaoSenha" placeholder="Repita a senha"><br><br>
 
     <label for="ipt_codigoEmpresa">Código empresa</label><br>
-    <input type="text" id="ipt_codigoEmpresa"><br><br>
-
-    <p>Já possui uma conta? Entre agora</p><br>
+    <input type="text" id="ipt_codigoEmpresa" placeholder="Código de sua empresa"><br><br>
 
     <button onclick="cadastrar()">Criar conta</button>
-    
+    <p>Já tem uma conta? Entrar</p><br>
+
+    <img src="/algoritmos/img/barra_fraca.png" alt="">
+
 </body>
 
 <script>
-    function cadastrar(){
+    function cadastrar() {
+        let nome = ipt_nome.value.trim();
+        let email = ipt_email.value.toLowerCase().trim();
+        let indexArroba = email.indexOf('@');
+        let indexCom = email.indexOf('.com');
+        let senha = ipt_senha.value.trim();
+        let temEspecial = senha.includes('!') || senha.includes('@') || senha.includes('#') || senha.includes('$') || senha.includes('.') || senha.includes('*')
+        let senhaUpper = senha.toUpperCase();
+        let senhaLower = senha.toLowerCase();
+        let confirmacaoSenha = ipt_confirmacaoSenha.value.trim();
+        let codigoEmpresa = ipt_codigoEmpresa.value.toUpperCase().trim();
 
+        let nomeValido = nome.length > 1;
+        let emailValido = email.includes('@') && email.includes('.com') && indexArroba > 0 && indexCom > indexArroba + 1;
+        let senhaValida = senha != senhaUpper && senha != senhaLower && senha.length >= 8 && temEspecial;
+        let confirmacaoValida = confirmacaoSenha == senha;
+        let codigoValido = codigoEmpresa.length > 1;
+
+        if (!nomeValido){
+            alert("Nome inváildo")
+        } else if (!emailValido){
+            alert("E-mail inválido")
+        } else if (!senhaValida){
+            alert("Senha não atende os requisitos mínimos")
+        } else if (!confirmacaoValida){
+            alert("Senhas não coincidem")
+        } else if (!codigoValido){
+            alert("Código da empresa inválido")
+        } else {
+            alert("Cadastro realizado com sucesso!")
+        }
+    }
+
+    function mostrarSenha(){
+        let senha = ipt_senha.value.trim();
+        let temEspecial = senha.includes('!') || senha.includes('@') || senha.includes('#') || senha.includes('$') || senha.includes('.') || senha.includes('*')
+        let senhaUpper = senha.toUpperCase();
+        let senhaLower = senha.toLowerCase();
+        let requisitos = 0;
+
+        if (senha.length > 8){
+            requisitos++
+        }
+
+        if (senha != senhaUpper){
+            requisitos++
+        }
+
+        if (senha != senhaLower){
+            requisitos++
+        }
+
+        if (temEspecial){
+            requisitos++
+        }
+
+        if (requisitos == 4){
+            div_senha.innerHTML = `Senha <b style="color: green">Forte</b>`
+        } else if (requisitos == 3){
+            div_senha.innerHTML = `Senha <b style="color: #c9a227">Média</b>`
+        } else {
+            div_senha.innerHTML = `Senha <b style="color: red">Fraca</b>`
+        }
     }
 </script>
 
