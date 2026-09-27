@@ -1,0 +1,44 @@
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-image: url(https://imgs.search.brave.com/5PxsvolomioGM-zN48y4fdqqCkQhgjxyALM1K4-wfIU/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9wcmV2/aWV3LnJlZGQuaXQv/d2luZG93cy1ibHVl/LWdyYWRpZW50LTE5/MjB4MTA4MC12MC1y/enljY2Y5aXhtcmQx/LnBuZz93aWR0aD02/NDAmY3JvcD1zbWFy/dCZhdXRvPXdlYnAm/cz04NDhlMzhiZGI4/MmFhODc5MTBiMjM2/OWQ1M2YwMDQ0OGVl/ZTNmY2E3);
+    background-size: cover;
+}
+
+h2 {
+    margin: 0;
+}
+
+h4 {
+    color: #BEC3BF;
+    font-weight: normal;
+    margin: 0;
+}
+
+.div-titulo {
+    margin-top: 80px;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 8px
+}
+
+.div-cadastro {
+    width: 50%;
+    height: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+}
+
+.div-campos {
+    margin-right: 80px;
+    width: 100%;
+}
+
+.ipt-cadastro {
+    width: 100%;
+}
