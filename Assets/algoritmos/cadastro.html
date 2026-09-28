@@ -16,29 +16,29 @@
     <div class="div-cadastro">
     <div class="div-titulo">
     <h2>Crie a sua conta</h2>
-    <h4>Junte-se à SafeMeat e tranforme dados em<br> monitramento inteligente.</h4><br>
+    <h4>Junte-se à SafeMeat e transforme dados em<br> monitramento inteligente.</h4><br>
     </div>
 
     <div class="div-campos">
-    <label for="ipt_nome">Nome Completo</label><br>
-    <input type="text" id="ipt_nome" placeholder="Nome" class="ipt-cadastro"><br><br>
+    <label for="ipt_nome" class="label-inputs">Nome Completo</label><br>
+    <input type="text" id="ipt_nome" placeholder="Nome" class="ipt-cadastro"><br>
 
-    <label for="ipt_email">E-mail</label><br>
-    <input type="text" id="ipt_email" placeholder="nome@email.com" class="ipt-cadastro"><br><br>
+    <label for="ipt_email" class="label-inputs">E-mail</label><br>
+    <input type="text" id="ipt_email" placeholder="nome@email.com" class="ipt-cadastro"><br>
 
-    <label for="ipt_senha">Senha</label><br>
-    <input type="password" id="ipt_senha" onkeyup="mostrarSenha()" placeholder="8+ caracteres, maiúscula, minúscula e carectere especial" class="ipt-cadastro"><br>
+    <label for="ipt_senha" class="label-inputs">Senha</label><br>
+    <input type="password" id="ipt_senha" onkeyup="mostrarSenha()" placeholder="Digite sua senha" class="ipt-cadastro"><br>
     <small>A senha deve ter: 8+ caracteres, maiúscula, minúscula e caractere especial</small>
-    <div id="div_senha" style="width: 210px" class="ipt-cadastro"></div><br>
+    <div id="div_senha"></div>
 
-    <label for="ipt_confirmacaoSenha">Confirmação senha</label><br>
-    <input type="password" id="ipt_confirmacaoSenha" placeholder="Repita a senha" class="ipt-cadastro"><br><br>
+    <label for="ipt_confirmacaoSenha" class="label-inputs">Confirmação senha</label><br>
+    <input type="password" id="ipt_confirmacaoSenha" placeholder="Repita a senha" class="ipt-cadastro"><br>
 
-    <label for="ipt_codigoEmpresa">Código empresa</label><br>
-    <input type="text" id="ipt_codigoEmpresa" placeholder="Código de sua empresa" class="ipt-cadastro"><br><br>
+    <label for="ipt_codigoEmpresa" class="label-inputs">Código empresa</label><br>
+    <input type="text" id="ipt_codigoEmpresa" placeholder="Código de sua empresa" class="ipt-cadastro"><br>
 
     <button onclick="cadastrar()">Criar conta</button>
-    <p>Já tem uma conta? Entrar</p><br>
+    <p class="p-entrar">Já tem uma conta? <a href="" style="color: #1978E4;">Entrar</a><br>
     </div>
     </div>
 
@@ -64,7 +64,7 @@
         let codigoValido = codigoEmpresa.length > 1;
 
         if (!nomeValido){
-            alert("Nome inváildo")
+            alert("Nome inválido")
         } else if (!emailValido){
             alert("E-mail inválido")
         } else if (!senhaValida){
@@ -104,7 +104,7 @@
         if (requisitos == 4){
             div_senha.innerHTML = `Senha <b style="color: green">Forte</b>`
         } else if (requisitos == 3){
-            div_senha.innerHTML = `Senha <b style="color: #c9a227">Média</b>`
+            div_senha.innerHTML = `Senha <b style="color: #FFD700">Média</b>`
         } else {
             div_senha.innerHTML = `Senha <b style="color: red">Fraca</b>`
         }
