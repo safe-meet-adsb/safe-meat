@@ -5,9 +5,8 @@ html {
 body {
     margin: 0;
     font-family: 'Montserrat', sans-serif;
-    background-image: url(https://imgs.search.brave.com/5PxsvolomioGM-zN48y4fdqqCkQhgjxyALM1K4-wfIU/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9wcmV2/aWV3LnJlZGQuaXQv/d2luZG93cy1ibHVl/LWdyYWRpZW50LTE5/MjB4MTA4MC12MC1y/enljY2Y5aXhtcmQx/LnBuZz93aWR0aD02/NDAmY3JvcD1zbWFy/dCZhdXRvPXdlYnAm/cz04NDhlMzhiZGI4/MmFhODc5MTBiMjM2/OWQ1M2YwMDQ0OGVl/ZTNmY2E3);
-    background-size: cover;
     height: 100%;
+    display: flex;
 }
 
 h2 {
@@ -28,8 +27,8 @@ h4 {
     gap: 8px;
 }
 
-.div-cadastro {
-    width: 50%;
+.div-formulario {
+    width: 60%;
     height: 100%;
     margin-left: 0;
     margin-right: 0;
@@ -44,9 +43,9 @@ h4 {
     margin: 0;
 }
 
-.ipt-cadastro {
-    width: 600px;
-    height: 35px;
+.ipt-info {
+    width: 650px;
+    height: 40px;
     margin-top: 4px;
     margin-bottom: 12px;
     padding: 8px;
@@ -55,7 +54,7 @@ h4 {
     border-radius: 5px;
 }
 
-.ipt-cadastro::placeholder {
+.ipt-info::placeholder {
     color: #9ca3af;
 }
 
@@ -85,8 +84,8 @@ button {
     font-size: 18px;
     border: none;
     border-radius: 5px;
-    width: 600px;
-    height: 60px;
+    width: 650px;
+    height: 70px;
     margin-top: 10px;
     cursor: pointer;
 }
@@ -99,4 +98,11 @@ button {
 a {
     text-decoration: none;
     font-weight: bold;
+}
+
+.div-foto {
+    background-image: url(img/background_cadastro.png);
+    width: 40%;
+    background-size: cover;
+    background-position: center;
 }

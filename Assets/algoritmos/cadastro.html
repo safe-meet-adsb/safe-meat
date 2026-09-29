@@ -13,7 +13,7 @@
 
 <body>
     
-    <div class="div-cadastro">
+    <div class="div-formulario">
     <div class="div-titulo">
     <h2>Crie a sua conta</h2>
     <h4>Junte-se à SafeMeat e transforme dados em<br> monitramento inteligente.</h4><br>
@@ -21,26 +21,28 @@
 
     <div class="div-campos">
     <label for="ipt_nome" class="label-inputs">Nome Completo</label><br>
-    <input type="text" id="ipt_nome" placeholder="Nome" class="ipt-cadastro"><br>
+    <input type="text" id="ipt_nome" placeholder="Nome" class="ipt-info"><br>
 
     <label for="ipt_email" class="label-inputs">E-mail</label><br>
-    <input type="text" id="ipt_email" placeholder="nome@email.com" class="ipt-cadastro"><br>
+    <input type="text" id="ipt_email" placeholder="nome@email.com" class="ipt-info"><br>
 
     <label for="ipt_senha" class="label-inputs">Senha</label><br>
-    <input type="password" id="ipt_senha" onkeyup="mostrarSenha()" placeholder="Digite sua senha" class="ipt-cadastro"><br>
+    <input type="password" id="ipt_senha" onkeyup="mostrarSenha()" placeholder="Digite sua senha" class="ipt-info"><br>
     <small>A senha deve ter: 8+ caracteres, maiúscula, minúscula e caractere especial</small>
     <div id="div_senha"></div>
 
     <label for="ipt_confirmacaoSenha" class="label-inputs">Confirmação senha</label><br>
-    <input type="password" id="ipt_confirmacaoSenha" placeholder="Repita a senha" class="ipt-cadastro"><br>
+    <input type="password" id="ipt_confirmacaoSenha" placeholder="Repita a senha" class="ipt-info"><br>
 
     <label for="ipt_codigoEmpresa" class="label-inputs">Código empresa</label><br>
-    <input type="text" id="ipt_codigoEmpresa" placeholder="Código de sua empresa" class="ipt-cadastro"><br>
+    <input type="text" id="ipt_codigoEmpresa" placeholder="Código de sua empresa" class="ipt-info"><br>
 
     <button onclick="cadastrar()">Criar conta</button>
     <p class="p-entrar">Já tem uma conta? <a href="" style="color: #1978E4;">Entrar</a><br>
     </div>
     </div>
+
+    <div class="div-foto"></div>
 
 </body>
 
