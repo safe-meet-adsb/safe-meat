@@ -1,63 +1,32 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Calculadora SafeMeat</title>
 
     <style>
-
         body {
-    font-family: Arial, sans-serif;
-    padding: 20px;
-    max-width: 1000px;
-    margin: auto;
-    color: #222;    
-        }
-
-        h2 {
-            margin-bottom: 5px;
-        }
-
-        .descricao {
-            color: #525151;
-            margin-bottom: 20px;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 650px;
+            margin: auto;
         }
 
         .box {
             border: 1px solid #ccc;
-            padding: 20px;
+            padding: 15px;
             margin-bottom: 15px;
-            border-radius: 6px;
+            border-radius: 5px;
         }
 
-        .etapa {
+        input, select, button {
+            padding: 8px;
+        }
+
+        .result {
             color: #2563eb;
-            font-size: 14px;
             font-weight: bold;
-            margin-bottom: 5px;
-        }
-
-        label {
-            display: block;
-            margin-top: 12px;
-            margin-bottom: 5px;
-        }
-
-        input,
-        select {
-            padding: 10px;
-            width: 100%;
-            max-width: 350px;
-            box-sizing: border-box;
-        }
-
-        button {
-            padding: 11px 18px;
-            margin-top: 15px;
-            cursor: pointer;
         }
 
         .fonte {
@@ -68,83 +37,7 @@
 
         .alerta {
             color: #dc2626;
-            font-weight: bold;
         }
-
-        .resultado-titulo {
-            margin-bottom: 20px;
-        }
-
-        .resultado-item {
-            margin: 12px 0;
-        }
-
-        .resultado-destaque {
-            border: 1px solid #2563eb;
-            padding: 15px;
-            margin-top: 20px;
-            border-radius: 6px;
-        }
-
-        .resultado-destaque strong {
-            color: #2563eb;
-            font-size: 22px;
-        }
-
-        .subtitulo {
-            font-weight: bold;
-            margin-top: 20px;
-            margin-bottom: 8px;
-        }
-
-        hr {
-            margin: 20px 0;
-            border: 0;
-            border-top: 1px solid #ccc;
-        }
-
-        .calculadora {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    align-items: start;
-}
-
-.calculadora .box {
-    margin-bottom: 0;
-}
-
-.resultado-box {
-    min-height: 100%;
-    box-sizing: border-box;
-}
-
-.etapa {
-    color: #2563eb;
-    font-size: 14px;
-    font-weight: bold;
-    margin-top: 20px;
-    margin-bottom: 8px;
-}
-
-.etapa:first-child {
-    margin-top: 0;
-}
-
-.campo-unidade {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.campo-unidade input {
-    width: 150px;
-}
-
-.campo-unidade span {
-    color: #525151;
-}
-
     </style>
 </head>
 
@@ -152,161 +45,69 @@
 
     <h2>SafeMeat — Calculadora de Impacto</h2>
 
-    <p class="descricao">
-        Simule quanto uma redução nas perdas pode representar
-        financeiramente para o seu produto.
-    </p>
-
-
-    <!-- ========================= -->
-    <!-- DADOS DA SIMULAÇÃO -->
-    <!-- ========================= -->
-<div class="calculadora">
-
-    <!-- LADO ESQUERDO: ENTRADAS -->
     <div class="box">
-
-        <div class="etapa">1. ESCOLHA O PRODUTO</div>
-
-        <label for="inputCarne">
-            Qual produto você deseja analisar?
-        </label>
-
+        <label>Produto:</label><br>
         <select id="inputCarne" onchange="selecionarCarne()">
-            <option selected disabled>
-                Selecione uma opção
-            </option>
-
-            <option value="bovina">
-                Carne bovina — cortes
-            </option>
-
-            <option value="suina">
-                Carne suína — cortes
-            </option>
-
-            <option value="frango">
-                Frango
-            </option>
-
-            <option value="peixe">
-                Peixe
-            </option>
-
+            <option selected disabled>Selecione uma opção</option>
+            <option value="bovina">Carne bovina — cortes</option>
+            <option value="suina">Carne suína — cortes</option>
+            <option value="frango">Frango</option>
+            <option value="peixe">Peixe</option>
             <option value="carcaca">
                 Carcaça bovina — resfriamento inicial
             </option>
-        </select>
+        </select><br><br>
 
+        <label>Peso total (kg):</label><br>
+        <input id="inputPeso" type="number"><br><br>
 
-        <div class="etapa">2. INFORME OS DADOS</div>
-
-        <label for="inputPeso">
-            Peso total
-        </label>
-
-        <div class="campo-unidade">
-            <input
-                id="inputPeso"
-                type="number"
-                placeholder="Ex.: 1000"
-                min="0"
-                step="0.01"
-            >
-            <span>kg</span>
-        </div>
-
-
-        <label for="inputPreco">
-            Preço por kg
-        </label>
-
-        <div class="campo-unidade">
-            <input
-                id="inputPreco"
-                type="number"
-                placeholder="Ex.: 28,50"
-                min="0"
-                step="0.01"
-            >
-            <span>R$/kg</span>
-        </div>
+        <label>Preço por kg (R$):</label><br>
+        <input id="inputPreco" type="number">
 
         <p class="fonte">
-            O preço preenchido automaticamente é apenas um
-            exemplo para teste. Substitua pelo valor utilizado
-            na sua operação.
+            Preço preenchido como exemplo de teste.
+            Substitua pela cotação do seu produto.
+            Não representa uma média de mercado.
         </p>
 
+        <label>
+            Redução hipotética da taxa de perda
+            (pontos percentuais):
+        </label><br>
 
-        <div class="etapa">3. SIMULE UMA REDUÇÃO</div>
-
-        <label for="inputReducao">
-            Redução esperada das perdas
-        </label>
-
-        <div class="campo-unidade">
-            <input
-                id="inputReducao"
-                type="number"
-                value="30"
-                min="0"
-                max="100"
-                step="0.1"
-            >
-            <span>%</span>
-        </div>
+        <input id="inputReducao" type="number" value="1">
 
         <p class="fonte">
-            Informe quanto você espera reduzir das perdas.
-            Ex.: uma redução de 30% sobre uma taxa de perda
-            de 12% resulta em uma taxa estimada de 8,4%.
+            Reduzir de 12% para 11% corresponde a
+            1 ponto percentual.
         </p>
 
-        <button onclick="calcular()">
-            Simular impacto
-        </button>
+        <button onclick="calcular()">Calcular impacto</button>
 
         <p id="msgErro" class="alerta"></p>
-
     </div>
 
+    <div class="box">
+        <strong>Referência aplicada</strong>
+        <p id="outReferencia" class="fonte"></p>
+    </div>
 
-    <!-- LADO DIREITO: RESULTADO -->
-    <div class="box resultado-box">
-
-        <h3>Resultado da simulação</h3>
-
+    <div class="box">
+        <h3>Resultado</h3>
         <div id="outResultado">
-            Informe os dados e clique em
-            "Simular impacto".
+            Informe os dados e clique em calcular.
         </div>
-
     </div>
-
-</div>
-
-
-    <!-- ========================= -->
-    <!-- EXPLICAÇÕES -->
-    <!-- ========================= -->
 
     <div class="box fonte">
-
         <h3>Por que melhorar a cadeia do frio?</h3>
 
         <p>
-            Segundo estimativas do IIR, 12% dos alimentos
-            produzidos globalmente em 2017 foram perdidos
-            devido a uma cadeia de frio insuficiente.
+            Segundo estimativas do IIR, 12% dos alimentos produzidos globalmente em 2017 foram perdidos devido a uma cadeia de frio insuficiente.
         </p>
 
         <p>
-            Este estudo possibilitou comparar a cadeia do frio
-            global atual com uma cadeia do frio melhorada,
-            considerando uma hipótese em que a cadeia de frio
-            alcança níveis de equipamentos e desempenho
-            semelhantes aos observados em países desenvolvidos.
+            Este estudo possibilitou comparar a cadeia do frio global atual com uma cadeia do frio melhorada, que corresponde a uma hipótese razoável na qual a cadeia de frio em todos os países atinge o mesmo nível de equipamentos e desempenho daquela existente nos países desenvolvidos, evitando ao mesmo tempo 55% das perdas de alimentos.
         </p>
 
         <p>
@@ -314,12 +115,9 @@
             Não são uma previsão de economia do SafeMeat
             nem um cálculo das emissões desta carga.
         </p>
-
     </div>
 
-
     <div class="box fonte">
-
         <strong>Como interpretar a simulação</strong>
 
         <p>
@@ -337,330 +135,139 @@
         <a href="https://iifiir.org/en/news/new-iir-informatory-note-on-the-carbon-footprint-of-the-cold-chain">
             Referência global: IIR
         </a>
-
         <br>
-
         <a href="https://www.iagro.ms.gov.br/perdas-durante-o-resfriamento-de-carcacas-bovinas/">
             Perda de peso de carcaças: IAGRO
         </a>
-
     </div>
 
-
     <script>
-
+        // Função 1: selecionar produto e preencher preço de exemplo.
         function selecionarCarne() {
-
-            let carne = document.getElementById("inputCarne").value;
-
-            let inputPreco = document.getElementById("inputPreco");
-
-            let outReferencia = document.getElementById("outReferencia");
-
-            let outResultado = document.getElementById("outResultado");
-
-            let msgErro = document.getElementById("msgErro");
-
-
-            /*
-             * Preços apenas para teste.
-             */
+            let carne = inputCarne.value;
 
             if (carne == "bovina") {
-
                 inputPreco.value = 28.50;
-
             } else if (carne == "suina") {
-
                 inputPreco.value = 18;
-
             } else if (carne == "frango") {
-
                 inputPreco.value = 10;
-
             } else if (carne == "peixe") {
-
                 inputPreco.value = 25;
-
             } else {
-
                 inputPreco.value = 20;
-
             }
-
-
-            /*
-             * Referência utilizada.
-             */
 
             if (carne == "carcaca") {
-
                 outReferencia.innerHTML =
-                    "Cenário de perda de peso: <strong>2%</strong> " +
-                    "em 24 horas de resfriamento inicial de carcaças bovinas. " +
+                    "Cenário de perda de peso: 2% em 24 horas " +
+                    "de resfriamento inicial de carcaças bovinas. " +
                     "A IAGRO relata valores entre 0,40% e 2,23%. " +
-                    "Essa perda inclui evaporação, gotejamento e exsudação " +
-                    "e não é totalmente evitável.";
-
+                    "Inclui evaporação, gotejamento e exsudação. " +
+                    "Não é uma perda totalmente evitável.";
             } else {
-
                 outReferencia.innerHTML =
-                    "Cenário ilustrativo de perda: <strong>12%</strong>. " +
-                    "Referência da IIR para alimentos produzidos globalmente " +
-                    "em 2017 e perdidos por insuficiência da cadeia do frio. " +
+                    "Cenário ilustrativo de perda: 12%. " +
+                    "Referência da IIR para alimentos produzidos " +
+                    "globalmente em 2017 e perdidos por " +
+                    "insuficiência da cadeia do frio. " +
                     "Não é uma taxa específica deste tipo de carne.";
-
             }
-
 
             outResultado.innerHTML =
-                "Informe os dados e clique em " +
-                "<strong>Simular impacto</strong>.";
+                "Clique em calcular para atualizar o resultado.";
 
             msgErro.innerHTML = "";
-
         }
 
-
+        // Função 2: calcular perdas e economia hipotética.
         function calcular() {
-
-            let carne =
-                document.getElementById("inputCarne").value;
-
-            let peso =
-                Number(document.getElementById("inputPeso").value);
-
-            let preco =
-                Number(document.getElementById("inputPreco").value);
-
-            let reducaoPercentual =
-                Number(document.getElementById("inputReducao").value);
-
-            let msgErro =
-                document.getElementById("msgErro");
-
-            let outResultado =
-                document.getElementById("outResultado");
-
+            let carne = inputCarne.value;
+            let peso = Number(inputPeso.value);
+            let preco = Number(inputPreco.value);
+            
+            let taxaPerda = 12;
+            
+            if (carne == "carcaca") {
+                taxaPerda = 2;
+            }
+            
+            let reducao = (Number(inputReducao.value) / 100) * 12;
 
             msgErro.innerHTML = "";
+            outResultado.innerHTML = "";
 
+            if (inputPeso.value == "" || inputPreco.value == "" ||
+                inputReducao.value == "") {
 
-            /*
-             * Define a taxa de perda de acordo
-             * com o produto.
-             */
+                msgErro.innerHTML = "Preencha todos os campos.";
 
-            let taxaPerda = 12;
-
-            if (carne == "carcaca") {
-
-                taxaPerda = 2;
-
-            }
-
-
-            /*
-             * Validação.
-             */
-
-            if (!carne) {
-
-                msgErro.innerHTML =
-                    "Selecione um produto.";
-
-                return;
-
-            }
-
-
-            if (
-                document.getElementById("inputPeso").value == "" ||
-                document.getElementById("inputPreco").value == "" ||
-                document.getElementById("inputReducao").value == ""
-            ) {
-
-                msgErro.innerHTML =
-                    "Preencha todos os campos.";
-
-                return;
-
-            }
-
-
-            if (peso <= 0 || preco <= 0) {
+            } else if (peso <= 0 || preco <= 0) {
 
                 msgErro.innerHTML =
                     "Peso e preço devem ser maiores que zero.";
 
-                return;
-
-            }
-
-
-            if (
-                reducaoPercentual < 0 ||
-                reducaoPercentual > 100
-            ) {
+            } else if (reducao < 0 || reducao > taxaPerda) {
 
                 msgErro.innerHTML =
-                    "A redução deve estar entre 0% e 100%.";
+                    "A redução deve estar entre 0 e " +
+                    taxaPerda + " pontos percentuais.";
 
-                return;
+            } else {
+                // Valor financeiro da carga.
+                let valorCarga = peso * preco;
 
+                // Perda no cenário de referência.
+                let pesoPerdido = peso * taxaPerda / 100;
+                let prejuizo = pesoPerdido * preco;
+
+                // Perda após a melhoria hipotética.
+                let taxaFinal = taxaPerda - reducao;
+                let pesoPerdidoFinal = peso * taxaFinal / 100;
+                let prejuizoFinal = pesoPerdidoFinal * preco;
+
+                // Diferença entre os dois cenários.
+                let pesoPreservado = pesoPerdido - pesoPerdidoFinal;
+                let economia = prejuizo - prejuizoFinal;
+
+                // Quanto vale cada ponto percentual da carga.
+                let valorPonto = valorCarga / 100;
+
+                outResultado.innerHTML =
+                    "<p>Valor da carga: R$ " +
+                    valorCarga.toFixed(2) + "</p>" +
+
+                    "<p>Perda de referência: " +
+                    taxaPerda + "% — " +
+                    pesoPerdido.toFixed(2) + " kg</p>" +
+
+                    "<p>Prejuízo nesse cenário: R$ " +
+                    prejuizo.toFixed(2) + "</p>" +
+
+                    "<hr>" +
+
+                    // "<p>Cada ponto percentual de perda " +
+                    // "corresponde a <strong>R$ " +
+                    // valorPonto.toFixed(2) + "</strong>.</p>" +
+
+                    "<p>Se a taxa cair de " +
+                    taxaPerda + "% para " +
+                    taxaFinal.toFixed(2) + "%:</p>" +
+
+                    "<p>Peso preservado: " +
+                    pesoPreservado.toFixed(2) + " kg</p>" +
+
+                    "<p>Prejuízo restante: R$ " +
+                    prejuizoFinal.toFixed(2) + "</p>" +
+
+                    "<p class='result'>Economia hipotética: R$ " +
+                    economia.toFixed(2) + "</p>" +
+
+                    "<p class='fonte'>Comparação de cenários. " +
+                    "Não representa economia garantida " +
+                    "pelo dispositivo.</p>";
             }
-
-
-            /*
-             * Valor total da carga.
-             */
-
-            let valorCarga =
-                peso * preco;
-
-
-            /*
-             * Perda atual.
-             */
-
-            let pesoPerdido =
-                peso * taxaPerda / 100;
-
-            let valorPerdido =
-                pesoPerdido * preco;
-
-
-            /*
-             * Redução esperada.
-             *
-             * Exemplo:
-             *
-             * Taxa = 12%
-             * Redução = 30%
-             *
-             * 12% - (12% x 30%)
-             *
-             * Resultado = 8,4%
-             */
-
-            let reducaoPontos =
-                taxaPerda * (reducaoPercentual / 100);
-
-
-            let taxaFinal =
-                taxaPerda - reducaoPontos;
-
-
-            /*
-             * Perda após a melhoria.
-             */
-
-            let pesoPerdidoFinal =
-                peso * taxaFinal / 100;
-
-            let valorPerdidoFinal =
-                pesoPerdidoFinal * preco;
-
-
-            /*
-             * Resultado da comparação.
-             */
-
-            let pesoPreservado =
-                pesoPerdido - pesoPerdidoFinal;
-
-            let economia =
-                valorPerdido - valorPerdidoFinal;
-
-
-            /*
-             * Exibição.
-             */
-
-            outResultado.innerHTML =
-
-                "<p class='subtitulo'>VALOR DA CARGA</p>" +
-
-                "<p class='resultado-item'>" +
-                "<strong>R$ " +
-                valorCarga.toFixed(2) +
-                "</strong></p>" +
-
-
-                "<hr>" +
-
-
-                "<p class='subtitulo'>SITUAÇÃO ATUAL</p>" +
-
-                "<p class='resultado-item'>" +
-                "Taxa de perda: <strong>" +
-                taxaPerda.toFixed(2) +
-                "%</strong></p>" +
-
-                "<p class='resultado-item'>" +
-                "Produto perdido: <strong>" +
-                pesoPerdido.toFixed(2) +
-                " kg</strong></p>" +
-
-                "<p class='resultado-item'>" +
-                "Valor estimado perdido: <strong>R$ " +
-                valorPerdido.toFixed(2) +
-                "</strong></p>" +
-
-
-                "<hr>" +
-
-
-                "<p class='subtitulo'>CENÁRIO SIMULADO</p>" +
-
-                "<p class='resultado-item'>" +
-                "Taxa de perda atual: " +
-                taxaPerda.toFixed(2) +
-                "%</p>" +
-
-                "<p class='resultado-item'>" +
-                "Taxa de perda simulada: <strong>" +
-                taxaFinal.toFixed(2) +
-                "%</strong></p>" +
-
-                "<p class='resultado-item'>" +
-                "Produto preservado: <strong>" +
-                pesoPreservado.toFixed(2) +
-                " kg</strong></p>" +
-
-                "<p class='resultado-item'>" +
-                "Valor preservado: <strong>R$ " +
-                economia.toFixed(2) +
-                "</strong></p>" +
-
-
-                "<div class='resultado-destaque'>" +
-
-                "<div>ECONOMIA ESTIMADA</div>" +
-
-                "<strong>R$ " +
-                economia.toFixed(2) +
-                "</strong>" +
-
-                "<p>" +
-                "Neste cenário, aproximadamente " +
-                pesoPreservado.toFixed(2) +
-                " kg de produto seriam preservados." +
-                "</p>" +
-
-                "</div>" +
-
-
-                "<p class='fonte'>" +
-                "Esta é uma comparação hipotética baseada " +
-                "nos valores informados. Não representa " +
-                "uma economia garantida pelo dispositivo." +
-                "</p>";
-
         }
-
     </script>
-
 </body>
-
 </html>
