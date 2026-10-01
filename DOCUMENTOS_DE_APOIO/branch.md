@@ -426,4 +426,4 @@ git push origin sua-branch
 >
 > **A `main` representa a versão de produção/estável.**
 >
-> **Antes de começar algo novo, sempre faça `git pull origin dev`.**
+> **Antes de começar algo novo, sempre faça `git pull origin main`.**
