@@ -24,6 +24,11 @@
             padding: 8px;
         }
 
+        .prejuizo {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
         .result {
             color: #2563eb;
             font-weight: bold;
@@ -46,41 +51,14 @@
     <h2>SafeMeat — Calculadora de Impacto</h2>
 
     <div class="box">
-        <label>Produto:</label><br>
-        <select id="inputCarne" onchange="selecionarCarne()">
-            <option selected disabled>Selecione uma opção</option>
-            <option value="bovina">Carne bovina — cortes</option>
-            <option value="suina">Carne suína — cortes</option>
-            <option value="frango">Frango</option>
-            <option value="peixe">Peixe</option>
-            <option value="carcaca">
-                Carcaça bovina — resfriamento inicial
-            </option>
-        </select><br><br>
+
+        <h3>Insira os Dados do Lote de Carne Bovina</h3>
 
         <label>Peso total (kg):</label><br>
         <input id="inputPeso" type="number"><br><br>
 
         <label>Preço por kg (R$):</label><br>
-        <input id="inputPreco" type="number">
-
-        <p class="fonte">
-            Preço preenchido como exemplo de teste.
-            Substitua pela cotação do seu produto.
-            Não representa uma média de mercado.
-        </p>
-
-        <label>
-            Redução hipotética da taxa de perda
-            (pontos percentuais):
-        </label><br>
-
-        <input id="inputReducao" type="number" value="1">
-
-        <p class="fonte">
-            Reduzir de 12% para 11% corresponde a
-            1 ponto percentual.
-        </p>
+        <input id="inputPreco" type="number"><br><br>
 
         <button onclick="calcular()">Calcular impacto</button>
 
@@ -127,11 +105,6 @@
             alcançada na operação.
         </p>
 
-        <p>
-            A perda de peso de carcaças é calculada separadamente.
-            Ela não é somada à referência global de 12%.
-        </p>
-
         <a href="https://iifiir.org/en/news/new-iir-informatory-note-on-the-carbon-footprint-of-the-cold-chain">
             Referência global: IIR
         </a>
@@ -142,106 +115,68 @@
     </div>
 
     <script>
-        // Função 1: selecionar produto e preencher preço de exemplo.
-        function selecionarCarne() {
-            let carne = inputCarne.value;
-
-            if (carne == "bovina") {
-                inputPreco.value = 28.50;
-            } else if (carne == "suina") {
-                inputPreco.value = 18;
-            } else if (carne == "frango") {
-                inputPreco.value = 10;
-            } else if (carne == "peixe") {
-                inputPreco.value = 25;
-            } else {
-                inputPreco.value = 20;
-            }
-
-            if (carne == "carcaca") {
-                outReferencia.innerHTML =
-                    "Cenário de perda de peso: 2% em 24 horas " +
-                    "de resfriamento inicial de carcaças bovinas. " +
-                    "A IAGRO relata valores entre 0,40% e 2,23%. " +
-                    "Inclui evaporação, gotejamento e exsudação. " +
-                    "Não é uma perda totalmente evitável.";
-            } else {
                 outReferencia.innerHTML =
                     "Cenário ilustrativo de perda: 12%. " +
                     "Referência da IIR para alimentos produzidos " +
                     "globalmente em 2017 e perdidos por " +
                     "insuficiência da cadeia do frio. " +
                     "Não é uma taxa específica deste tipo de carne.";
-            }
 
-            outResultado.innerHTML =
-                "Clique em calcular para atualizar o resultado.";
+        outResultado.innerHTML = "";
+        msgErro.innerHTML = "";
 
-            msgErro.innerHTML = "";
-        }
-
-        // Função 2: calcular perdas e economia hipotética.
         function calcular() {
-            let carne = inputCarne.value;
             let peso = Number(inputPeso.value);
             let preco = Number(inputPreco.value);
             
-            let taxaPerda = 12;
+            //taxa de perda estimada: perda de carne bovina
+            let taxaPerda = 0.12;
+            //taxa de perda estimada: perda por conta temperatura e umidade
+            let reducaoTaxaPerda = (1 - 0.55);
             
-            if (carne == "carcaca") {
-                taxaPerda = 2;
-            }
-            
-            let reducao = (Number(inputReducao.value) / 100) * 12;
-
             msgErro.innerHTML = "";
             outResultado.innerHTML = "";
-
-            if (inputPeso.value == "" || inputPreco.value == "" ||
-                inputReducao.value == "") {
-
+            
+            // VERIFICACAO DE CAMPOS VAZIOS
+            if (inputPeso.value == "" || inputPreco.value == "") {
+                
                 msgErro.innerHTML = "Preencha todos os campos.";
-
+            
+            // VERIFICACAO DE VALORES INVALIDOS
             } else if (peso <= 0 || preco <= 0) {
-
+                
                 msgErro.innerHTML =
-                    "Peso e preço devem ser maiores que zero.";
+                "Peso e preço devem ser maiores que zero.";
 
-            } else if (reducao < 0 || reducao > taxaPerda) {
-
-                msgErro.innerHTML =
-                    "A redução deve estar entre 0 e " +
-                    taxaPerda + " pontos percentuais.";
-
+            // CALCULOS
             } else {
                 // Valor financeiro da carga.
                 let valorCarga = peso * preco;
 
                 // Perda no cenário de referência.
-                let pesoPerdido = peso * taxaPerda / 100;
+                let pesoPerdido = peso * taxaPerda;
                 let prejuizo = pesoPerdido * preco;
 
                 // Perda após a melhoria hipotética.
-                let taxaFinal = taxaPerda - reducao;
-                let pesoPerdidoFinal = peso * taxaFinal / 100;
+                let taxaFinal = taxaPerda * reducaoTaxaPerda;
+                let pesoPerdidoFinal = peso * taxaFinal;
                 let prejuizoFinal = pesoPerdidoFinal * preco;
 
                 // Diferença entre os dois cenários.
                 let pesoPreservado = pesoPerdido - pesoPerdidoFinal;
                 let economia = prejuizo - prejuizoFinal;
 
-                // Quanto vale cada ponto percentual da carga.
-                let valorPonto = valorCarga / 100;
 
+                // RESULTADOS
                 outResultado.innerHTML =
-                    "<p>Valor da carga: R$ " +
+                    "<p>Valor total da carga: R$ " +
                     valorCarga.toFixed(2) + "</p>" +
 
-                    "<p>Perda de referência: " +
-                    taxaPerda + "% — " +
+                    "<p>Referência de perda: " +
+                    (taxaPerda * 100) + "% — " +
                     pesoPerdido.toFixed(2) + " kg</p>" +
 
-                    "<p>Prejuízo nesse cenário: R$ " +
+                    "<p class='prejuizo'>Prejuízo nesse cenário: R$ " +
                     prejuizo.toFixed(2) + "</p>" +
 
                     "<hr>" +
@@ -250,14 +185,14 @@
                     // "corresponde a <strong>R$ " +
                     // valorPonto.toFixed(2) + "</strong>.</p>" +
 
-                    "<p>Se a taxa cair de " +
-                    taxaPerda + "% para " +
-                    taxaFinal.toFixed(2) + "%:</p>" +
+                    "<p>Se a taxa de perda cair de " +
+                    (taxaPerda * 100) + "% para " +
+                    (taxaFinal * 100).toFixed(2) + "%:</p>" +
 
-                    "<p>Peso preservado: " +
+                    "<p>Peso que seria preservado: " +
                     pesoPreservado.toFixed(2) + " kg</p>" +
 
-                    "<p>Prejuízo restante: R$ " +
+                    "<p>Prejuízo após redução: R$ " +
                     prejuizoFinal.toFixed(2) + "</p>" +
 
                     "<p class='result'>Economia hipotética: R$ " +
