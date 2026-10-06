@@ -36,6 +36,7 @@
 
     <label for="ipt_codigoEmpresa" class="label-inputs">Código empresa</label><br>
     <input type="text" id="ipt_codigoEmpresa" placeholder="Código de sua empresa" class="ipt-info"><br>
+    <div id="div_camposNull"></div>
 
     <button onclick="cadastrar()">Criar conta</button>
     <p class="p-entrar">Já tem uma conta? <a href="" style="color: #1978E4;">Entrar</a><br>
@@ -65,6 +66,13 @@
         let confirmacaoValida = confirmacaoSenha == senha;
         let codigoValido = codigoEmpresa.length > 1;
 
+        if (nome != '' &&
+            email != '' &&
+            senha != '' &&
+            confirmacaoSenha != '' &&
+            codigoEmpresa != ''
+        ){
+
         if (!nomeValido){
             alert("Nome inválido")
         } else if (!emailValido){
@@ -77,6 +85,9 @@
             alert("Código da empresa inválido")
         } else {
             alert("Cadastro realizado com sucesso!")
+        }
+        } else {
+            div_camposNull.innerHTML += `<p style="color: red">Preencha todos os campos!</p>`
         }
     }
 
