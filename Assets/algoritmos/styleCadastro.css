@@ -78,6 +78,10 @@ small {
     margin-top: 4px;
 }
 
+#div_camposNull {
+    font-size: 12px;
+}
+
 button {
     background-color: #1978E4;
     color: white;
