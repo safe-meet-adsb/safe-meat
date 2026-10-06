@@ -27,7 +27,7 @@
     <input type="text" id="ipt_email" placeholder="nome@email.com" class="ipt-info"><br>
 
     <label for="ipt_senha" class="label-inputs">Senha</label><br>
-    <input type="password" id="ipt_senha" onkeyup="mostrarSenha()" placeholder="Digite sua senha" class="ipt-info"><br>
+    <input type="password" id="ipt_senha" onkeyup="mostrarSenha()" placeholder="Digite sua senha" required class="ipt-info"><br>
     <small>A senha deve ter: 8+ caracteres, maiúscula, minúscula e caractere especial</small>
     <div id="div_senha"></div>
 
@@ -87,7 +87,7 @@
             alert("Cadastro realizado com sucesso!")
         }
         } else {
-            div_camposNull.innerHTML += `<p style="color: red">Preencha todos os campos!</p>`
+            div_camposNull.innerHTML = `<p style="color: red">Preencha todos os campos!</p>`
         }
     }
 
