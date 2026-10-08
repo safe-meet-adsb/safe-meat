@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro | SafeMeat</title>
+    <title>Login | SafeMeat</title>
     <link rel="stylesheet" href="styleCadastro.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,98 +12,34 @@
 </head>
 
 <body>
+    <div class="div-foto"></div>
     
     <div class="div-formulario">
-    <div class="div-titulo">
-    <h2>Bem vindo ao SafeMeat</h2>
-    <h4>Preencha seu e-mail e sua senha para acessar sua conta.
-    </h4><br>
+        <div class="div-titulo">
+            <h2>Bem vindo ao SafeMeat</h2>
+            <h4>Preencha seu e-mail e sua senha para acessar sua conta.</h4><br>
+        </div>
+
+        <div class="div-campos">
+            <label for="ipt_email"  class="label-inputs">Login</label><br>
+            <input type="text" id="ipt_email" placeholder="Login" class="ipt-info"><br>
+
+            <label for="ipt_senha" class="label-inputs">Senha</label><br>
+            <input type="password" id="ipt_senha" onkeyup="mostrarSenha()" placeholder="Digite sua senha" class="ipt-info"><br>
+
+            <button  onclick="login()">Entrar</button>
+            <p class="p-entrar"></p><a id="esqueceu_senha" style="color: #1978E4;">Esqueceu a senha?</a><br>
+
+            <a href="cadastro.html"><button onclick="criar_conta()" >Criar uma conta</button></a>
+            
+        </div>
     </div>
 
-    <div class="div-campos">
-    <label for="ipt_email" class="label-inputs">E-mail</label><br>
-    <input type="text" id="ipt_email" class="ipt-info"><br>
-
-    <label for="ipt_senha" class="label-inputs">Senha</label><br>
-    <input type="password" id="ipt_senha" onkeyup="mostrarSenha()" placeholder="Digite sua senha" class="ipt-info"><br>
-
-    <button onclick="login()">Entrar</button>
-    <a href="" style="color: #1978E4; ">Esqueceu a senha?</a><br>
-
-    <button onclick="criar_conta()">Criar uma conta</button>
-     
-    </div>
-    </div>
-
-    <div class="div-foto"></div>
 
 </body>
 
 <script>
-    function cadastrar() {
-        let nome = ipt_nome.value.trim();
-        let email = ipt_email.value.toLowerCase().trim();
-        let indexArroba = email.indexOf('@');
-        let indexCom = email.indexOf('.com');
-        let senha = ipt_senha.value.trim();
-        let temEspecial = senha.includes('!') || senha.includes('@') || senha.includes('#') || senha.includes('$') || senha.includes('.') || senha.includes('*')
-        let senhaUpper = senha.toUpperCase();
-        let senhaLower = senha.toLowerCase();
-        let confirmacaoSenha = ipt_confirmacaoSenha.value.trim();
-        let codigoEmpresa = ipt_codigoEmpresa.value.toUpperCase().trim();
-
-        let nomeValido = nome.length > 1;
-        let emailValido = email.includes('@') && email.includes('.com') && indexArroba > 0 && indexCom > indexArroba + 1;
-        let senhaValida = senha != senhaUpper && senha != senhaLower && senha.length >= 8 && temEspecial;
-        let confirmacaoValida = confirmacaoSenha == senha;
-        let codigoValido = codigoEmpresa.length > 1;
-
-        if (!nomeValido){
-            alert("Nome inválido")
-        } else if (!emailValido){
-            alert("E-mail inválido")
-        } else if (!senhaValida){
-            alert("Senha não atende os requisitos mínimos")
-        } else if (!confirmacaoValida){
-            alert("Senhas não coincidem")
-        } else if (!codigoValido){
-            alert("Código da empresa inválido")
-        } else {
-            alert("Cadastro realizado com sucesso!")
-        }
-    }
-
-    function mostrarSenha(){
-        let senha = ipt_senha.value.trim();
-        let temEspecial = senha.includes('!') || senha.includes('@') || senha.includes('#') || senha.includes('$') || senha.includes('.') || senha.includes('*')
-        let senhaUpper = senha.toUpperCase();
-        let senhaLower = senha.toLowerCase();
-        let requisitos = 0;
-
-        if (senha.length > 8){
-            requisitos++
-        }
-
-        if (senha != senhaUpper){
-            requisitos++
-        }
-
-        if (senha != senhaLower){
-            requisitos++
-        }
-
-        if (temEspecial){
-            requisitos++
-        }
-
-        if (requisitos == 4){
-            div_senha.innerHTML = `Senha <b style="color: green">Forte</b>`
-        } else if (requisitos == 3){
-            div_senha.innerHTML = `Senha <b style="color: #FFD700">Média</b>`
-        } else {
-            div_senha.innerHTML = `Senha <b style="color: red">Fraca</b>`
-        }
-    }
+    
 </script>
 
 </html>
