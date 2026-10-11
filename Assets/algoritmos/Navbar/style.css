@@ -1,0 +1,75 @@
+
+/* Remove as margens padrão da página */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Estilização do cabeçalho */
+.header {
+    width: 100%;
+    height: 54px;
+    background-color: #080e19;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 22px 0 20px;
+    border-bottom: 1px solid #1b2432;
+}
+
+/* Logo SafeMeat */
+.logo {
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.safe {
+    color: #278bd8;
+    font-weight: 300;
+}
+
+.meat {
+    color: #e21b23;
+    font-weight: bold;
+}
+
+/* Menu de navegação */
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-left: auto;
+    margin-right: 24px;
+}
+
+/* Links do menu */
+.menu a {
+    color: #e5e7eb;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+/* Botão Entrar */
+.btn-entrar {
+    width: 85px;
+    height: 23px;
+
+    background-color: #d9d9d9;
+    color: #080e19;
+
+    border: none;
+    border-radius: 5px;
+
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+
+    cursor: pointer;
+}

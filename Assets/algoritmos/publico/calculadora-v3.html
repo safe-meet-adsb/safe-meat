@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora SafeMeat</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .box {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        input, select, button {
+            padding: 8px;
+        }
+
+        .prejuizo {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .result {
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        .fonte {
+            font-size: 14px;
+            color: #525151;
+            line-height: 1.5;
+        }
+
+        .alerta {
+            color: #dc2626;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>SafeMeat — Calculadora de Impacto</h2>
+
+    <div class="box">
+
+        <h3>Insira os Dados do Lote de Carne Bovina</h3>
+
+        <label>Peso total (kg):</label><br>
+        <input id="inputPeso" type="number"><br><br>
+
+        <label>Preço por kg (R$):</label><br>
+        <input id="inputPreco" type="number"><br><br>
+
+        <button onclick="calcular()">Calcular impacto</button>
+
+        <p id="msgErro" class="alerta"></p>
+    </div>
+
+    <div class="box">
+        <h3>Resultado</h3>
+        <div id="outResultado">
+            Informe os dados e clique em calcular.
+        </div>
+    </div>
+    
+    <div class="box fonte">
+        <h3>Refências percentuais</h3>
+        <p>
+            Segundo estimativas do IIR, <b>12%</b> dos alimentos produzidos 
+            globalmente em 2017 foram perdidos devido a uma cadeia de frio 
+            insuficiente.
+        </p>
+        <p>
+            A partir deste estudo, ao ser realizada uma comparação da cadeia 
+            do frio global atual com uma versão melhorada, foi possível 
+            identificar que, por meio de condições ideais de temperatura e 
+            umidade nesse processo, seria possível reduzir esse percentual 
+            de perdas em até <b>55%</b>.
+        </p>
+    </div>
+
+
+    <div class="box fonte">
+        <h3>Destrinchando os cálculos</h3>
+        <p>
+            O cálculo do <b>valor do lote</b> é feito a partir da 
+            multriplicação do peso total do lote, em quilos, pelo 
+            preço por quilo.<br>
+            Exemplo: (peso total = 100kg) X (preço por quilo = R$50,00) = 
+            (valor total = R$5.000,00).
+        </p>
+        <p>
+            Para calcular o <b>valor da perda</b> de 12% por conta 
+            da cadeia do frio, deve-se calcular quanto equivale esse 
+            percentual do valor total do lote.<br>
+            Exemplo: (percentual de perda = 12%) X (valor total = R$5.000,00) = 
+            (perda = R$600,00).
+        </p>
+        <p>
+            A <b>redução da perda</b> é calculada a partir do valor que 55% 
+            representa desses 12%. Ou seja, a redução de até 55% é realizada 
+            dentro dessa perda de 12%.<br>
+            Exemplo: (perda = R$600,00) X (percentual de redução = 55%) = 
+            (redução da perda = R$330,00).<br>
+        </p>
+        <p>
+            Assim, ainda utilizando o cenário do exemplo, a economia 
+            (redução de perda) seria de R$330,00, e o prejuízo seria 
+            reduzido a R$270,00.
+        </p>
+    </div>
+
+    <div class="box fonte">
+        <strong>Como interpretar a simulação</strong>
+
+        <p>
+            O SafeMeat propõe monitorar condições ambientais
+            e emitir alertas para apoiar ações corretivas.
+            A economia dependerá da redução efetivamente
+            alcançada na operação.
+        </p>
+        <p>
+            Esses resultados contextualizam o problema global.
+            Não são uma previsão de economia do SafeMeat
+            nem um cálculo das emissões desta carga.
+        </p>
+
+        <a href="https://iifiir.org/en/news/new-iir-informatory-note-on-the-carbon-footprint-of-the-cold-chain">
+            Referência global: IIR
+        </a>
+    </div>
+
+    <script>
+                outReferencia.innerHTML =
+                    "Cenário ilustrativo de perda: 12%. " +
+                    "Referência da IIR para alimentos produzidos " +
+                    "globalmente em 2017 e perdidos por " +
+                    "insuficiência da cadeia do frio. " +
+                    "Não é uma taxa específica deste tipo de carne.";
+
+        outResultado.innerHTML = "";
+        msgErro.innerHTML = "";
+
+        function calcular() {
+            let peso = Number(inputPeso.value);
+            let preco = Number(inputPreco.value);
+            
+            //taxa de perda estimada: perda de carne bovina
+            let taxaPerda = 0.12;
+            //taxa de perda estimada: perda por conta temperatura e umidade
+            let reducaoTaxaPerda = (1 - 0.55);
+            
+            msgErro.innerHTML = "";
+            outResultado.innerHTML = "";
+            
+            // VERIFICACAO DE CAMPOS VAZIOS
+            if (inputPeso.value == "" || inputPreco.value == "") {
+                
+                msgErro.innerHTML = "Preencha todos os campos.";
+            
+            // VERIFICACAO DE VALORES INVALIDOS
+            } else if (peso <= 0 || preco <= 0) {
+                
+                msgErro.innerHTML =
+                "Peso e preço devem ser maiores que zero.";
+
+            // CALCULOS
+            } else {
+                // Valor financeiro da carga.
+                let valorCarga = peso * preco;
+
+                // Perda no cenário de referência.
+                let pesoPerdido = peso * taxaPerda;
+                let prejuizo = pesoPerdido * preco;
+
+                // Perda após a melhoria hipotética.
+                let taxaFinal = taxaPerda * reducaoTaxaPerda;
+                let pesoPerdidoFinal = peso * taxaFinal;
+                let prejuizoFinal = pesoPerdidoFinal * preco;
+
+                // Diferença entre os dois cenários.
+                let pesoPreservado = pesoPerdido - pesoPerdidoFinal;
+                let economia = prejuizo - prejuizoFinal;
+
+
+                // RESULTADOS
+                outResultado.innerHTML =
+                    "<p>Valor total da carga: R$ " +
+                    valorCarga.toFixed(2) + "</p>" +
+
+                    "<p>Referência de perda: " +
+                    (taxaPerda * 100) + "% — " +
+                    pesoPerdido.toFixed(2) + " kg</p>" +
+
+                    "<p class='prejuizo'>Prejuízo nesse cenário: R$ " +
+                    prejuizo.toFixed(2) + "</p>" +
+
+                    "<hr>" +
+
+                    // "<p>Cada ponto percentual de perda " +
+                    // "corresponde a <strong>R$ " +
+                    // valorPonto.toFixed(2) + "</strong>.</p>" +
+
+                    "<p>Se a taxa de perda cair de " +
+                    (taxaPerda * 100) + "% para " +
+                    (taxaFinal * 100).toFixed(2) + "%:</p>" +
+
+                    "<p>Peso que seria preservado: " +
+                    pesoPreservado.toFixed(2) + " kg</p>" +
+
+                    "<p>Prejuízo após redução: R$ " +
+                    prejuizoFinal.toFixed(2) + "</p>" +
+
+                    "<p class='result'>Economia hipotética: R$ " +
+                    economia.toFixed(2) + "</p>" +
+
+                    "<p class='fonte'>Comparação de cenários. " +
+                    "Não representa economia garantida " +
+                    "pelo dispositivo.</p>";
+            }
+        }
+    </script>
+</body>
+</html>
