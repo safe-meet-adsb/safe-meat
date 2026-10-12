@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculadora | SafeMeat</title>
-    <link rel="stylesheet" href="styleCadastro.css">
+    <link rel="stylesheet" href="styleCalculadora.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
@@ -12,44 +12,162 @@
 <body>
     <div class="container-principal">
         <div class="container1">
-            <div class="div-titulo1-calc">
-            <h2>SafeMeat — Calculadora de Impacto</h2>
+            <div class="div-titulo-principal">
+            SafeMeat — Calculadora de Impacto
             </div>
         </div>
     
         <div class="container2">
             
-            <div class="item calculadora">
-                <div class="div-titulo2-calc">INSIRA OS DADOS</div><br>
+            <!-- AREA DA CALCULADORA -->
+
+            <div class="item div-calculadora">
+                <div class="titulo-calc">INSIRA OS DADOS</div><br>
                 <p>Entenda o impacto na temperatura<br>e umidade para a cadeia de frio</p><br>
 
                 <div class="div-campos">
                     <label for="ipt_peso" class="label-inputs"><b>Peso Total do lote</b></label><br>
-                    <input type="number" id="ipt_nome" placeholder="Ex: 1000" class="ipt-info-calc"><br>
+                    <input type="number" id="ipt_nome" placeholder="Ex: 1000" class="ipt-info-calc"> Kg<br>
                 </div>
                 <div class="div-campos">
                     <label for="ipt_preco" class="label-inputs"><b>Preço por quilograma</b></label><br>
-                    <input type="number" id="ipt_preco" placeholder="Ex: 28.50" class="ipt-info-calc"><br>
+                    <input type="number" id="ipt_preco" placeholder="Ex: 28.50" class="ipt-info-calc"> R$/Kg<br>
                 </div>
 
                 <a class="a-style" href="https://iifiir.org/en/news/new-iir-informatory-note-on-the-carbon-footprint-of-the-cold-chain";><u>Referência global: IIR</u></a><br>
 
-                <p style="color:rgb(104, 102, 110); font-size: 12px";>
+                <p style="color:rgb(104, 102, 110); font-size: 13px";>
                 Estimativas:<br>
-                12% de perda de alimentos
+                12% de perda de alimentos<br>
                 pela cadeia do frio.<br>
-                Redução de 55% por melhoria
+                Redução de 55% por melhoria<br>
                 no processo.
                 </p>
+
+                <div>
+                    <button class="button-style" onclick="calcular()">Analisar Produção</button>
+                </div>
             </div>
 
+            <!-- ÁREA DO RESULTADO -->
 
-            <div class="item resultado">
-                <div class="div-titulo3-calc">RESULTADO DA SIMULAÇÃO</div>
+            <div class="item div-resultado">
+                <div class="titulo-result">RESULTADO DA SIMULAÇÃO</div><br><br>
+                <div id="outResultado"></div>
             </div>
 
         </div>
 
+        <!--ÁREA DE DESCRIÇÃO-->
+
+        <div class="divisor-desc"></div>
+        
+        <div class="div-desc">
+            <div class="titulo-desc">Destrinchando os cálculos</div><br>
+            <div class="body-desc">
+                O cálculo do <u>valor do lote</u> é feito a partir da multriplicação do peso total do lote, em quilos, pelo preço por quilo.<br>
+                Exemplo: (peso total = 100kg) X (preço por quilo = R$50,00) = (valor total = R$5.000,00).<br><br>
+
+                Para calcular o <u>valor da perda</u> de 12% por conta da cadeia do frio, deve-se calcular quanto equivale esse percentual<br>
+                do valor total do lote.<br>
+                Exemplo: (percentual de perda = 12%) X (valor total = R$5.000,00) = (perda = R$600,00).<br><br>
+
+                A <u>redução da perda</u> é calculada a partir do valor que 55% representa desses 12%. Ou seja, a redução de até 55% é realizada dentro dessa perda de 12%.<br>
+                Exemplo: (perda = R$600,00) X (percentual de redução = 55%) = (redução da perda = R$330,00).<br><br>
+                
+                Assim, ainda utilizando o cenário do exemplo, a economia (redução de perda) seria de R$330,00, e o prejuízo seria reduzido a R$270,00.
+            </div><br><br>
+            <div class="titulo-desc">Como interpretar a simulação</div><br>
+            <div class="body-desc">
+                O SafeMeat propõe monitorar condições ambientais e emitir alertas para apoiar ações corretivas. A economia<br>
+                dependerá da redução efetivamente alcançada na operação.<br><br>
+
+                Esses resultados contextualizam o problema global. Não são uma previsão de economia do SafeMeat nem um<br>
+                cálculo das emissões desta carga.<br><br>
+            </div>
+        </div><br><br><br><br>
+
     </div>
 </body>
 </html>
+<script>
+
+        outResultado.innerHTML = `<span style="color: white; font-size: 14px; font-weight: bold;">Informe os dados e clique em "Analisar Produção".</span>`;
+
+        msgErro.innerHTML = "";
+
+        function calcular() {
+            let peso = Number(ipt_peso.value);
+            let preco = Number(ipt_preco.value);
+            
+            //taxa de perda estimada: perda de carne bovina
+            let taxaPerda = 0.12;
+            //taxa de perda estimada: perda por conta temperatura e umidade
+            let reducaoTaxaPerda = (1 - 0.55);
+            
+            // msgErro.innerHTML = "";
+            outResultado.innerHTML = "";
+            
+            // VERIFICACAO DE CAMPOS VAZIOS
+            if (ipt_peso.value == "" || ipt_preco.value == "") {
+                
+                msgErro.innerHTML = "Preencha todos os campos.";
+            
+            // VERIFICACAO DE VALORES INVALIDOS
+            } else if (peso <= 0 || preco <= 0) {
+                
+                msgErro.innerHTML =
+                "Peso e preço devem ser maiores que zero.";
+
+            // CALCULOS
+            } else {
+                // Valor financeiro da carga.
+                let valorCarga = peso * preco;
+
+                // Perda no cenário de referência.
+                let pesoPerdido = peso * taxaPerda;
+                let prejuizo = pesoPerdido * preco;
+
+                // Perda após a melhoria hipotética.
+                let taxaFinal = taxaPerda * reducaoTaxaPerda;
+                let pesoPerdidoFinal = peso * taxaFinal;
+                let prejuizoFinal = pesoPerdidoFinal * preco;
+
+                // Diferença entre os dois cenários.
+                let pesoPreservado = pesoPerdido - pesoPerdidoFinal;
+                let economia = prejuizo - prejuizoFinal;
+
+
+                // RESULTADOS
+                outResultado.innerHTML =
+                    "<p>Valor total da carga: R$ " +
+                    valorCarga.toFixed(2) + "</p>" +
+
+                    "<p>Referência de perda: " +
+                    (taxaPerda * 100) + "% — " +
+                    pesoPerdido.toFixed(2) + " kg</p>" +
+
+                    "<p class='prejuizo'>Prejuízo nesse cenário: R$ " +
+                    prejuizo.toFixed(2) + "</p>" +
+
+                    "<hr>" +
+
+                    "<p>Se a taxa de perda cair de " +
+                    (taxaPerda * 100) + "% para " +
+                    (taxaFinal * 100).toFixed(2) + "%:</p>" +
+
+                    "<p>Peso que seria preservado: " +
+                    pesoPreservado.toFixed(2) + " kg</p>" +
+
+                    "<p>Prejuízo após redução: R$ " +
+                    prejuizoFinal.toFixed(2) + "</p>" +
+
+                    "<p class='result'>Economia hipotética: R$ " +
+                    economia.toFixed(2) + "</p>" +
+
+                    "<p class='fonte'>Comparação de cenários. " +
+                    "Não representa economia garantida " +
+                    "pelo dispositivo.</p>";
+            }
+        }
+</script>

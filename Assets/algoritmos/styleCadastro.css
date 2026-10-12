@@ -13,11 +13,6 @@ h2 {
     margin: 0;
 }
 
-h3 {
-    color: #233E6E;
-    margin: 0;
-}
-
 h4 {
     color: #6b7280;
     font-weight: normal;
@@ -38,77 +33,6 @@ p {
 }
 
 
-
-
-.container-principal {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    background-color: #1978E4;
-}
-
-.container1 {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    height: fit-content;
-    background-color: palevioletred;
-}
-
-.div-titulo1-calc {
-    background-color: #D7E2FF;
-    border-radius: 40px;
-    width: 500px;
-    margin-top: 20px;
-    margin-bottom: 20px;
-    padding: 15px;
-    text-align: center;
-}
-
-.div-titulo2-calc {
-    color: #233E6E;
-    font-size: 22px;
-    font-weight: bold;
-    margin: 0;
-}
-
-.div-titulo3-calc {
-    color: white;
-    font-size: 22px;
-    font-weight: bold;
-    margin: 0;
-}
-
-.container2 {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    width: 100%;
-    height: fit-content;
-    background-color: #aa09aa;
-}
-
-.item {
-    height: 500px;
-    width: 420px;
-    border-radius: 10px;
-    padding: 45px;
-    background-color: turquoise;
-}
-
-.calculadora {
-        background-color: whitesmoke;
-        border: 1px solid rgb(29, 29, 29);
-}
-
-.resultado {
-        background-color: #233E6E;
-        border: 1px solid rgb(29, 29, 29);
-}
-
-
-
-
 .div-formulario {
     width: 60%;
     height: 100%;
@@ -127,22 +51,6 @@ p {
     flex-direction: column;
     align-items: center;
     justify-content: center; */
-}
-
-.ipt-info-calc {
-    width: 60%;
-    height: 50px;
-    margin-top: 4px;
-    margin-bottom: 12px;
-    padding: 8px;
-    box-sizing: border-box;
-    border: solid 1px rgb(145, 145, 145);
-    border-radius: 5px;
-    background-color: whitesmoke;
-}
-
-.ipt-info-calc::placeholder {
-    color: #686c74;
 }
 
 .ipt-info {
@@ -205,11 +113,6 @@ button {
 a {
     text-decoration: none;
     font-weight: bold;
-}
-
-.a-style {
-    font-size: 13px;
-    color: #233E6E;
 }
 
 #esqueceu_senha{
