@@ -42,23 +42,23 @@
         <div class="content">
             <div class="header-content">
                 <div>
-
                     <h1>AMBIENTES</h1>
-                    <select id="">
-                        <option disabled value="1">Selecione o ambiente</option>
-                        <option value="2">GEL-01</option>
-                        <option value="3">GEL-02</option>
-                        <option value="4">GEL-03</option>
-                    </select>
-
+                    <div class="filtro-ambiente">
+                        <select id="">
+                            <option disabled value="1">Selecione o ambiente</option>
+                            <option value="2">GEL-01</option>
+                            <option value="3">GEL-02</option>
+                            <option value="4">GEL-03</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="horas-perfil">
                     <select id="">
                         <option disabled value="1">24h</option>
                         <option value="2">1hr</option>
                         <option value="3">7 dias</option>
                         <option value="4">30 dias</option>
                     </select>
-                </div>
-                <div>
                     <a href="perfil.html"> <img src="img/user.svg" width="40px" alt=""></a>
                 </div>
             </div>
@@ -69,15 +69,16 @@
                     <h1>3.7</h1>
                     <h6>+12% ao dia anterior</h6>
                 </div>
-                <div class="card">
+                <div class="card card-total">
                     <span>Umidade média</span>
                     <h1>86.2</h1>
+                    <h6>+8% ao dia anterior</h6>
                 </div>
-                <div class="card">
+                <div class="card card-total">
                     <span>Sensores ativos no ambiente</span>
                     <h1>22</h1>
                 </div>
-                <div class="card">
+                <div class="card card-total">
                     <span>Medições diárias</span>
                     <h1>27</h1>
                 </div>
@@ -85,9 +86,12 @@
 
             <div class="container-chart">
                 <div class="chart-container">
+                    <h2>Temperatura & Umidade Diários</h2>
                     <canvas id="chartLine"></canvas>
                 </div>
                 <div class="chart-container">
+                    <h2>Alertas Diários</h2>
+                    <span>11.1% critico</span>
                     <canvas id="chartDoughnut"></canvas>
                 </div>
             </div>
@@ -125,6 +129,7 @@
             }]
         },
         options: {
+            maintainAspectRatio: false,
             scales: {
                 y: {
                     beginAtZero: true
@@ -142,6 +147,14 @@
                 data: [12, 4, 2],
                 borderWidth: 1
             }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
         }
     });
 </script>

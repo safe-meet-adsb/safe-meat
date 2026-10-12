@@ -73,9 +73,11 @@
 
             <div class="container-chart">
                 <div class="chart-container">
+                    <h2>Alertas por ambiente mensal</h2>
                     <canvas id="chartBar"></canvas>
                 </div>
-                <div class="chart-container">
+                <div class="chart-container-2">
+                    <h2>Status Sensores</h2>
                     <canvas id="chartDoughnut"></canvas>
                 </div>
             </div>
@@ -94,12 +96,13 @@
         data: {
             labels: ['GEL-01', 'CAL-01', 'GEL-02', 'ARM-01'],
             datasets: [{
-                label: 'Alertas por ambiente Mensal',
+                label: 'Ambientes',
                 data: [5, 4, 3, 2],
                 borderWidth: 1
             }]
         },
         options: {
+            maintainAspectRatio: false,
             scales: {
                 y: {
                     beginAtZero: true
@@ -117,6 +120,14 @@
                 data: [12, 4],
                 borderWidth: 1
             }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
         }
     });
 </script>
