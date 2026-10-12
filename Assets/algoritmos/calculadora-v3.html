@@ -55,10 +55,10 @@
         <h3>Insira os Dados do Lote de Carne Bovina</h3>
 
         <label>Peso total (kg):</label><br>
-        <input id="inputPeso" type="number"><br><br>
+        <input id="ipt_peso" type="number"><br><br>
 
         <label>Preço por kg (R$):</label><br>
-        <input id="inputPreco" type="number"><br><br>
+        <input id="ipt_preco" type="number"><br><br>
 
         <button onclick="calcular()">Calcular impacto</button>
 
@@ -151,8 +151,8 @@
         msgErro.innerHTML = "";
 
         function calcular() {
-            let peso = Number(inputPeso.value);
-            let preco = Number(inputPreco.value);
+            let peso = Number(ipt_peso.value);
+            let preco = Number(ipt_preco.value);
             
             //taxa de perda estimada: perda de carne bovina
             let taxaPerda = 0.12;
@@ -163,7 +163,7 @@
             outResultado.innerHTML = "";
             
             // VERIFICACAO DE CAMPOS VAZIOS
-            if (inputPeso.value == "" || inputPreco.value == "") {
+            if (ipt_peso.value == "" || ipt_preco.value == "") {
                 
                 msgErro.innerHTML = "Preencha todos os campos.";
             
