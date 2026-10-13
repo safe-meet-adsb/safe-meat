@@ -53,6 +53,16 @@ body {
     border-radius: 20px;
 }
 
+.ativo a {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    background-color: #1978e4;
+    padding: 20px;
+    color: white;
+    border-radius: 20px;
+}
+
 .sidebar li {
     display: flex;
     align-items: center;
