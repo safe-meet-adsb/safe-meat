@@ -66,7 +66,7 @@ p {
 
 .item {
     height: 500px;
-    width: 420px;
+    width: 390px;
     border-radius: 10px;
     padding: 45px;
     background-color: turquoise;
@@ -86,7 +86,7 @@ p {
 }
 
 .ipt-info-calc {
-    width: 65%;
+    width: 70%;
     height: 50px;
     margin-top: 4px;
     margin-bottom: 12px;
@@ -104,6 +104,17 @@ p {
 .label-inputs {
     color: #4b5563;
     font-size: small;
+}
+
+.div-erro {
+    height: 40px;
+    width: 68%;
+}
+
+.msg-erro {
+    color: rgb(214, 31, 31);
+    font-size: 12px;
+    font-weight: bold;
 }
 
 button {
@@ -134,24 +145,27 @@ a {
 }
 
 .div-resultado {
-    background-color: #233E6E;
+    background-color: #284577;
     border: 1px solid rgb(29, 29, 29);
 }
 
+
 .valor-total-resultado {
-    background-color: lightseagreen;
+    /* background-color: lightseagreen; */
     color: white;
-    font-size: 18px;
+    font-size: 17px;
+    font-weight: 500;
 }
 
 .subtitulo-resultado {
-    background-color: crimson;
+    /* background-color: crimson; */
     color: white;
-    font-size: 15px;
+    font-size: 14px;
+    font-weight: 600;
 }
 
 .desc-resultado {
-    background-color:rgb(141, 65, 212);
+    /* background-color:rgb(141, 65, 212); */
     color: white;
     font-size: 13px;
 }
@@ -171,7 +185,7 @@ a {
 
 .div-desc {
     background-color: white;
-    width: 65%;
+    width: 68%;
     align-self: center;
     align-items: center;
 }
