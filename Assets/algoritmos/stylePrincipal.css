@@ -9,13 +9,23 @@ body {
     display: flex;
     gap: 5px;
     justify-content: center;
-    align-items: center;background: 
-    linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 22, 119, 0.40)), 
-    url(img/imagem_principal.png);
+    align-items: center;
+    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 22, 119, 0.40)), url(img/imagem_principal.png);
     background-size: 100% 100%;
     flex-direction: column;
     color: white;
+    height: 650px;
 }
+
+.container p{
+    max-width: 50%;
+    text-align: center;
+}
+.container h2{
+    max-width: 37%;
+    text-align: center;
+}
+
 
 .botao {
     font-family: 'Montserrat', sans-serif;
@@ -35,8 +45,8 @@ body {
     display: flex;
     flex-direction: row;
     justify-content: center;
-    gap: 20px;
     width: 50%;
+    gap: 120px;
     /* background-color: #bb19e4; */
 }
 
@@ -45,6 +55,7 @@ body {
     flex-direction: column;
     height: 200px;
     width: 200px;
+    align-items: center;
     align-self: center;
     /* background-color: #1978E4; */
 }
@@ -56,49 +67,70 @@ body {
     margin: 10px auto;
 }
 
-
-/* 
-body {
-    margin: 0;
-    font-family: 'Montserrat', sans-serif;
-    height: 100%;
-    background-color: cadetblue;
+.missao1{
+        display: flex;
+        gap: 3px;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        height: 1000px;
 }
 
-.container{
+.missao1 p{
+    text-align: center;
+}
+
+.missao1 .titulo-valores {
     display: flex;
-    gap: 20px 50px;
-    justify-content: center;
+    height: 40px;
+    width: 300px;
+    background-color: #4883c79c;
     align-items: center;
-    background-color: black;
+    justify-content: center;
+    border-radius: 20px;
+}
+
+.missao2 {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 30px;
+    width: 80%;
+}
+
+.valores {
+    display: flex;
     flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
     height: 600px;
-    color: white;
+    box-sizing: border-box;
+    border-radius: 20px;
 }
 
-.p-inicio{
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-around;
+.msg-missao {
+    width: 100%;
+    margin: 10px 0;
+    color: black;
+    font-size: 12px;
+    text-align: center;
 }
 
-.botao{
-    font-family: 'Montserrat', sans-serif;
-    align-items: center;
-    flex-direction: row;
-    background-color: #1978E4;
-    color: white;
-    border: none;
-    height: 45px;
-    width: 200px;
-    gap: 60px;
-    border-radius: 6px;
-    margin-top: 10px;
+.valores p {
+    max-width: 90%;
+    margin: 5px auto;
+    font-size: 11px;
+    text-align: center;
 }
 
-.container2{
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    background-color: #1978E4;
-} */
+img {
+    width: 300px;
+    height: 400px;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 18px;
+    border-color: #1978E4;
+}
+
