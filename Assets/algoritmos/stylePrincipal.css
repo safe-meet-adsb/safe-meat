@@ -73,14 +73,14 @@ body {
         justify-content: center;
         align-items: center;
         flex-direction: column;
-        height: 1000px;
+        height: 850px;
 }
 
 .missao1 p{
     text-align: center;
 }
 
-.missao1 .titulo-valores {
+.titulo-valores {
     display: flex;
     height: 40px;
     width: 300px;
@@ -112,9 +112,11 @@ body {
 
 .msg-missao {
     width: 100%;
-    margin: 10px 0;
+    margin: 20px ;
     color: black;
-    font-size: 12px;
+    /* background-color: #1978E4; */
+    font-size: 15px;
+    border-radius: 12px;
     text-align: center;
 }
 
@@ -125,12 +127,97 @@ body {
     text-align: center;
 }
 
-img {
-    width: 300px;
-    height: 400px;
+.valores img {
+    width: 240px;
+    height: 360px;
     object-fit: contain;
     object-position: center;
     border-radius: 18px;
     border-color: #1978E4;
 }
 
+.sobre{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 600px;
+    width: 100%;
+ }
+
+ .sobre-geral{
+    display: flex;
+    flex-direction: row;
+    height: 500px;
+    width: 90%;
+    align-items: center;
+    align-self: center;
+    justify-content: space-between;
+ }
+
+ .fotos{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    flex-direction: row;
+    height: 450px;
+    width: 600px;
+ }
+
+.linkedin{
+    display: flex;
+    justify-content: center;
+    height: 150px;
+    width: 160px;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+ }
+
+.linkedin img{
+    height: 120px;
+    width: 120px;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 60px;
+ }
+
+ .linkedin2 img{
+    height: 20px;
+    width: 20px;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 1px;
+ }
+
+ .div-titulo{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    height: 400px;
+    width: 450px;
+ }
+ 
+  .div-texto{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    height: 350px;
+    width: 330px;
+    background-color: #FBFCFD;
+    border: 1px solid #808080;
+    border-radius: 15px;
+ }
+
+ .div-texto p{
+    padding: 5px;
+    object-fit: center;
+    align-items: self-start;
+    align-self: center;
+    max-width: 75%;
+    text-align: center;
+ }
