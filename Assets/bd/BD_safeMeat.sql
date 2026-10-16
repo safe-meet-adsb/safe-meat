@@ -90,7 +90,7 @@ CREATE TABLE sensor (
     numero_serie CHAR(12) NOT NULL UNIQUE, -- UUID ou número de série do sensor
     data_instalacao DATETIME DEFAULT CURRENT_TIMESTAMP,
     ativo TINYINT DEFAULT 1,
-    fk_ambiente INT NOT NULL,
+    fk_ambiente INT,
     CONSTRAINT fk_ambiente_sensor FOREIGN KEY (fk_ambiente) REFERENCES ambiente(id)
 );
 
@@ -116,3 +116,15 @@ CREATE TABLE alerta (
     fk_leitura_sensor INT NOT NULL,
     CONSTRAINT fk_alerta_leitura FOREIGN KEY (fk_leitura_sensor) REFERENCES leitura_sensor(id)
 );
+
+-- CRIAÇÃO DE SENSORES PARA SIMULAÇÃO
+INSERT INTO sensor (numero_serie) VALUES
+('01234567891'),
+('01234567810'),
+('01234567101');
+
+SELECT * FROM sensor;
+
+-- verificar inserção de valores
+SELECT * FROM leitura_sensor;
+
