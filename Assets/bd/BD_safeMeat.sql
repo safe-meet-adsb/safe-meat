@@ -52,16 +52,24 @@ CREATE TABLE endereco (
     CONSTRAINT fk_mercado_endereco FOREIGN KEY (fk_mercado) REFERENCES mercado(id)
 );
 
--- 5. REGISTRO DE OPERAÇÕES DE TRANSPORTE : Informações do transporte / motorista
+-- 5. REGISTRO DE OPERAÇÕES DE TRANSPORTE : Informações do transporte
 
-CREATE TABLE transporte (
+CREATE TABLE veiculo (
     id INT PRIMARY KEY AUTO_INCREMENT,
-    placa_veiculo CHAR(7) NOT NULL,
-    data_hora_saida DATETIME NULL,
-    data_hora_chegada DATETIME NULL
+    placa_veiculo CHAR(7) NOT NULL
 );
 
--- 6. AMBIENTES DE MONITORAMENTO (DO ARMAZÉM À GELADEIRA)
+-- 6. VIAGEM DOS VEICULOS 
+
+CREATE TABLE viagem (
+id INT PRIMARY KEY AUTO_INCREMENT,
+origem VARCHAR(45) 	NOT NULL,
+destino VARCHAR(45) NOT NULL,
+fk_veiculo INT NOT NULL,
+CONSTRAINT fk_viagem_veiculo FOREIGN KEY (fk_veiculo) REFERENCES veiculo(id)
+);
+
+-- 7. AMBIENTES DE MONITORAMENTO (DO ARMAZÉM À GELADEIRA)
 
 CREATE TABLE ambiente (
     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -69,13 +77,13 @@ CREATE TABLE ambiente (
     tipo_ambiente VARCHAR(30) NOT NULL,
     fk_empresa INT NOT NULL,
     fk_mercado INT NULL,
-    fk_transporte INT NULL,
+    fk_veiculo INT NULL,
     CONSTRAINT fk_ambiente_empresa FOREIGN KEY (fk_empresa) REFERENCES empresa(id),
     CONSTRAINT fk_ambiente_mercado FOREIGN KEY (fk_mercado) REFERENCES mercado(id),
-    CONSTRAINT fk_ambiente_veiculo FOREIGN KEY (fk_transporte) REFERENCES transporte(id)
+    CONSTRAINT fk_ambiente_veiculo FOREIGN KEY (fk_veiculo) REFERENCES veiculo(id)
 );
 
--- 7. DISPOSITIVO SENSOR (HARDWARE) : informações do nosso sensor
+-- 8. DISPOSITIVO SENSOR (HARDWARE) : informações do nosso sensor
 
 CREATE TABLE sensor (
     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -86,7 +94,7 @@ CREATE TABLE sensor (
     CONSTRAINT fk_ambiente_sensor FOREIGN KEY (fk_ambiente) REFERENCES ambiente(id)
 );
 
--- 8. DADOS E LEITURA COLETADOS PELOS SENSORES : dados recebidos pelo sensor
+-- 9. DADOS E LEITURA COLETADOS PELOS SENSORES : dados recebidos pelo sensor
 
 CREATE TABLE leitura_sensor (
     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -99,7 +107,7 @@ CREATE TABLE leitura_sensor (
     CONSTRAINT fk_leitura_sensor FOREIGN KEY (fk_sensor) REFERENCES sensor(id)
 );
 
--- 9. HISTÓRICO DE ALERTAS (QUEBRA DA CADEIA DO FRIO) : dados capturados pelo sensor
+-- 10. HISTÓRICO DE ALERTAS (QUEBRA DA CADEIA DO FRIO) : dados capturados pelo sensor
 
 CREATE TABLE alerta (
     id INT PRIMARY KEY AUTO_INCREMENT,
