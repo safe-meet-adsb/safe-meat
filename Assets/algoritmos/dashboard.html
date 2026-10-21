@@ -43,7 +43,7 @@
             <div class="header-content">
                 <div>
                     <h1>OVERVIEW</h1>
-                    <span>Olá, usuário!</span>
+                    <span>Olá, Brandão!</span>
                 </div>
 
                 <div>
@@ -53,21 +53,25 @@
             </div>
 
             <div class="card-conteiner">
-                <div class="card card-total">
-                    <span>Ambientes Monitorados</span>
-                    <h1>20</h1>
+                <div class="card card-critico">
+                    <span>Critico</span>
+                    <h1>2</h1>
+                    <span>Alertas nas últimas 24h</span>
+                </div>
+
+                <div class="card card-atencao">
+                    <span>Em atenção</span>
+                    <h1>6</h1>
+                    <span>Alertas nas últimas 24h</span>
                 </div>
                 <div class="card card-ideal">
                     <span>Dentro do ideal</span>
-                    <h1>20</h1>
+                    <h1>10</h1>
+                    <span>Alertas nas últimas 24h</span>
                 </div>
-                <div class="card card-atencao">
-                    <span>Em atenção</span>
-                    <h1>20</h1>
-                </div>
-                <div class="card card-critico">
-                    <span>Critico</span>
-                    <h1>20</h1>
+                <div class="card card-total">
+                    <span>Ambientes Monitorados</span>
+                    <h1>18</h1>
                 </div>
             </div>
 
@@ -116,18 +120,14 @@
         data: {
             labels: ['Sensores Ativos', 'Sensores Inativos'],
             datasets: [{
-                label: 'Alertas por ambiente Mensal',
+                label: 'Sensores',
                 data: [12, 4],
                 borderWidth: 1
             }]
         },
         options: {
-            maintainAspectRatio: false,
-            scales: {
-                y: {
-                    beginAtZero: true
-                }
-            }
+            responsive: true,
+            maintainAspectRatio: false
         }
     });
 </script>

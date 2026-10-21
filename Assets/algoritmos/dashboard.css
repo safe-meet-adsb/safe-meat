@@ -19,15 +19,6 @@ body {
     display: flex;
 }
 
-.sidebar {
-    display: flex;
-    flex-direction: column;
-    background-color: black;
-    width: 25%;
-    color: aliceblue;
-    align-items: center;
-}
-
 .logo {
     font-size: 27px;
     margin-top: 40px;
@@ -43,24 +34,26 @@ body {
     color: red;
 }
 
-.sidebar a {
+.sidebar {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    margin-bottom: 30px;
-    background-color: #2f3f5e;
-    padding: 20px;
-    color: white;
-    border-radius: 20px;
+    background-color: black;
+    width: 248px;
+    flex-shrink: 0;
+    color: aliceblue;
 }
 
-.ativo a {
+.sidebar nav {
+    width: 100%;
+    padding: 0 42px;
+    box-sizing: border-box;
+}
+
+.sidebar ul {
     display: flex;
-    align-items: center;
-    margin-bottom: 30px;
-    background-color: #1978e4;
-    padding: 20px;
-    color: white;
-    border-radius: 20px;
+    flex-direction: column;
+    gap: 30px;
 }
 
 .sidebar li {
@@ -69,10 +62,30 @@ body {
     gap: 12px;
 }
 
-.sidebar nav ul li a {
+.sidebar li img {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.sidebar a {
     display: flex;
     align-items: center;
+    justify-content: center;
     flex: 1;
+    min-width: 0;
+    height: 58px;
+    padding: 0 12px;
+    margin: 0;
+    box-sizing: border-box;
+    background-color: #2f3f5e;
+    color: white;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.sidebar li.ativo a {
+    background-color: #1978e4;
 }
 
 li {
@@ -269,4 +282,16 @@ td {
     background-color: white;
     padding: 8px;
     border-radius: 8px;
+}
+
+.registro-ideal {
+    color: green;
+}
+
+.registro-critico {
+    color: red;
+}
+
+.registro-atencao {
+    color: rgb(220, 220, 4);
 }
