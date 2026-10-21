@@ -101,8 +101,6 @@ CREATE TABLE leitura_sensor (
     data_hora DATETIME DEFAULT CURRENT_TIMESTAMP,
     temperatura DECIMAL(4,2) NOT NULL, -- EM °C
     umidade DECIMAL(4,2) NOT NULL, -- EM %
-	latitude_atual VARCHAR(50) NULL,
-    longitude_atual VARCHAR(50) NULL,
     fk_sensor INT NOT NULL,
     CONSTRAINT fk_leitura_sensor FOREIGN KEY (fk_sensor) REFERENCES sensor(id)
 );
@@ -127,4 +125,3 @@ SELECT * FROM sensor;
 
 -- verificar inserção de valores
 SELECT * FROM leitura_sensor;
-
