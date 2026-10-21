@@ -54,8 +54,8 @@
                 </div>
                 <div class="horas-perfil">
                     <select id="">
-                        <option disabled value="1">24h</option>
                         <option value="2">1hr</option>
+                        <option value="1">24h</option>
                         <option value="3">7 dias</option>
                         <option value="4">30 dias</option>
                     </select>
@@ -76,11 +76,11 @@
                 </div>
                 <div class="card card-total">
                     <span>Sensores ativos</span>
-                    <h1>22</h1>
+                    <h1>1</h1>
                 </div>
                 <div class="card card-total">
                     <span>Medições diárias</span>
-                    <h1>27</h1>
+                    <h1>120</h1>
                 </div>
             </div>
 
@@ -91,7 +91,6 @@
                 </div>
                 <div class="chart-container">
                     <h2>Alertas Diários</h2>
-                    <span>11.1% critico</span>
                     <canvas id="chartDoughnut"></canvas>
                 </div>
             </div>
@@ -149,12 +148,8 @@
             }]
         },
         options: {
-            maintainAspectRatio: false,
-            scales: {
-                y: {
-                    beginAtZero: true
-                }
-            }
+            responsive: true,
+            maintainAspectRatio: false
         }
     });
 </script>
