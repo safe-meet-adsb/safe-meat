@@ -125,6 +125,7 @@ a {
     width: 315px;
     border-radius: 8px;
     height: 95px;
+    padding-bottom: 10px;
 }
 
 .card h1 {
