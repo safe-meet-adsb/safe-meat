@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ambientes | SafeMeat</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="conteiner">
+        <div class="sidebar">
+            <div class="logo">
+                <span class="parte-logo-1">SAFE</span>
+                <span class="parte-logo-2">MEAT</span>
+            </div>
+
+            <nav>
+                <ul>
+                    <li>
+                        <img src="img/dashboard.svg" alt="">
+                        <a href="dashboard.html">Dashboard</a>
+                    </li>
+                    <li>
+                        <img src="img/registros.svg" alt="">
+                        <a href="registros.html">Registros</a>
+                    </li>
+                    <li class="ativo">
+                        <img src="img/planner.svg" alt="">
+                        <a href="ambientes.html">Ambientes</a>
+                    </li>
+                    <li>
+                        <img src="img/alertas.svg" alt="">
+                        <a href="alertas.html">Alertas</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <div class="content">
+            <div class="header-content">
+                <div>
+                    <h1>AMBIENTES</h1>
+                    <div class="filtro-ambiente">
+                        <select id="">
+                            <option disabled value="1">Selecione o tipo do ambiente</option>
+                            <option value="2">Geladeira (Gel)</option>
+                            <option value="3">Armazém</option>
+                            <option value="4">Transporte</option>
+                        </select>
+                        <select id="">
+                            <option disabled value="1">Selecione o ambiente</option>
+                            <option value="2">GEL-01</option>
+                            <option value="3">GEL-02</option>
+                            <option value="4">GEL-03</option>
+                        </select>
+                        <select id="">
+                            <option value="2">1hr</option>
+                            <option value="1">24h</option>
+                            <option value="3">7 dias</option>
+                            <option value="4">30 dias</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="horas-perfil">
+                    <a href="perfil.html"> <img src="img/user.svg" width="40px" alt=""></a>
+                </div>
+            </div>
+
+            <div class="card-conteiner">
+                <div class="card card-temperatura">
+                    <span>Temperatura média</span>
+                    <h1>3.7</h1>
+                    <h6>+12% ao dia anterior</h6>
+                </div>
+                <div class="card card-total">
+                    <span>Umidade média</span>
+                    <h1>86.2</h1>
+                    <h6>+8% ao dia anterior</h6>
+                </div>
+                <div class="card card-total">
+                    <span>Quantidade de alertas</span>
+                    <h1>1</h1>
+                    <h6>(Nas últimas 24hrs)</h6>
+                </div>
+            </div>
+
+            <div class="container-chart">
+                <div class="chart-container">
+                    <h2>Temperatura & Umidade</h2>
+                    <h6>(Nas últimas 24hrs)</h6>
+                    <canvas id="chartLine"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h2>Status de Alertas</h2>
+                    <h6>(Nas últimas 24hrs)</h6>
+                    <canvas id="chartDoughnut"></canvas>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+</body>
+<script>
+    const chartLine = document.getElementById('chartLine');
+    const doughtnut = document.getElementById('chartDoughnut');
+
+    new Chart(chartLine, {
+        type: 'line',
+        data: {
+            labels: ['12:00',
+                '13:00',
+                '14:00',
+                '15:00',
+                '16:00',
+                '17:00'],
+            datasets: [{
+                label: 'Temperatura',
+                data: [0, 4, 2, 3, 6, 8],
+                backgroundColor: 'rgb(255,44,44)',
+                borderColor: 'rgb(255,44,44)',
+                borderWidth: 1
+            }, {
+                label: 'Umidade',
+                data: [85, 90, 91, 87, 80, 78],
+                backgroundColor: 'rgb(15,82,186)',
+                borderColor: 'rgb(15,82,186)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+    new Chart(doughtnut, {
+        type: 'doughnut',
+        data: {
+            labels: ['Criticos', 'Em atenção'],
+            datasets: [{
+                label: 'Alertas nas últimas 24hrs',
+                data: [12, 4],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+</script>
+
+</html>

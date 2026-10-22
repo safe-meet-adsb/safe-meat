@@ -12,18 +12,22 @@ const HABILITAR_OPERACAO_INSERIR = true;
 
 // função para comunicação serial
 const serial = async (
-    valoresSensorAnalogico,
-    valoresSensorDigital,
+    valoresTemperatura, //"analogico"
+    valoresUmidade, //"digital"
+    valoresTemperatura2, 
+    valoresUmidade2, 
+    valoresTemperatura3, 
+    valoresUmidade3, 
 ) => {
 
     // conexão com o banco de dados MySQL
     let poolBancoDados = mysql.createPool(
         {
-            host: 'localhost',
+            host: '127.0.0.1',
             user: 'user_insert',
-            password: 'urubu100',
-            database: 'safemeat',
-            port: 3306
+            password: 'Urubu100!',
+            database: 'SafeMeat',
+            port: 3307
         }
     ).promise();
 
@@ -51,12 +55,21 @@ const serial = async (
     arduino.pipe(new serialport.ReadlineParser({ delimiter: '\r\n' })).on('data', async (data) => {
         console.log(data);
         const valores = data.split(';');
-        const sensorDigital = parseFloat(valores[0]);
-        const sensorAnalogico = parseFloat(valores[1]);
+        const umidade = parseFloat(valores[0]);
+        const temperatura = parseFloat(valores[1]);
+        const temperatura2 = temperatura + 1;
+        const umidade2 = umidade + 3;
+        const temperatura3 = temperatura + 3;
+        const umidade3 = umidade + 6;
+
 
         // armazena os valores dos sensores nos arrays correspondentes
-        valoresSensorAnalogico.push(sensorAnalogico);
-        valoresSensorDigital.push(sensorDigital);
+        valoresTemperatura.push(temperatura);
+        valoresUmidade.push(umidade);
+        valoresTemperatura2.push(temperatura2);
+        valoresUmidade2.push(umidade2);
+        valoresTemperatura3.push(temperatura3);
+        valoresUmidade3.push(umidade3);
 
         // insere os dados no banco de dados (se habilitado)
         if (HABILITAR_OPERACAO_INSERIR) {
@@ -64,10 +77,21 @@ const serial = async (
             // este insert irá inserir os dados na tabela "medida"
             await poolBancoDados.execute(
                 'INSERT INTO leitura_sensor (temperatura, umidade, fk_sensor) VALUES (?, ?, ?)',
-                [sensorAnalogico, sensorDigital, 1]
+                [temperatura, umidade, 1]
             );
-            console.log("valores inseridos no banco: ", sensorAnalogico + ", " + sensorDigital + "," + " Sensor: 1");
+            console.log("valores inseridos no banco: ", temperatura + ", " + umidade + "," + " Sensor: 1");
 
+            await poolBancoDados.execute(
+                'INSERT INTO leitura_sensor (temperatura, umidade, fk_sensor) VALUES (?, ?, ?)',
+                [temperatura2, umidade2, 2]
+            );
+            console.log("valores inseridos no banco: ", (temperatura2) + ", " + (umidade2) + "," + " Sensor: 2");
+
+            await poolBancoDados.execute(
+                'INSERT INTO leitura_sensor (temperatura, umidade, fk_sensor) VALUES (?, ?, ?)',
+                [temperatura3, umidade3, 3]
+            );
+            console.log("valores inseridos no banco: ", (temperatura3) + ", " + (umidade3) + "," + " Sensor: 3");
         }
 
     });
@@ -80,8 +104,12 @@ const serial = async (
 
 // função para criar e configurar o servidor web
 const servidor = (
-    valoresSensorAnalogico,
-    valoresSensorDigital
+    valoresTemperatura,
+    valoresUmidade,
+    valoresTemperatura2,
+    valoresUmidade2,
+    valoresTemperatura3,
+    valoresUmidade3
 ) => {
     const app = express();
 
@@ -98,29 +126,53 @@ const servidor = (
     });
 
     // define os endpoints da API para cada tipo de sensor
-    app.get('/sensores/analogico', (_, response) => {
-        return response.json(valoresSensorAnalogico);
+    app.get('/sensores/temperatura', (_, response) => {
+        return response.json(valoresTemperatura);
     });
-    app.get('/sensores/digital', (_, response) => {
-        return response.json(valoresSensorDigital);
+    app.get('/sensores/umidade', (_, response) => {
+        return response.json(valoresUmidade);
+    });
+    app.get('/sensores/temperatura2', (_, response) => {
+        return response.json(valoresTemperatura2);
+    });
+    app.get('/sensores/umidade2', (_, response) => {
+        return response.json(valoresUmidade2);
+    });
+    app.get('/sensores/temperatura3', (_, response) => {
+        return response.json(valoresTemperatura3);
+    });
+    app.get('/sensores/umidade3', (_, response) => {
+        return response.json(valoresUmidade3);
     });
 }
 
 // função principal assíncrona para iniciar a comunicação serial e o servidor web
 (async () => {
     // arrays para armazenar os valores dos sensores
-    const valoresSensorAnalogico = [];
-    const valoresSensorDigital = [];
+    const valoresTemperatura = [];
+    const valoresUmidade = [];
+    const valoresTemperatura2 = [];
+    const valoresUmidade2 = [];
+    const valoresTemperatura3 = [];
+    const valoresUmidade3 = [];
 
     // inicia a comunicação serial
     await serial(
-        valoresSensorAnalogico,
-        valoresSensorDigital
+        valoresTemperatura,
+        valoresUmidade,
+        valoresTemperatura2,
+        valoresUmidade2,
+        valoresTemperatura3,
+        valoresUmidade3,
     );
 
     // inicia o servidor web
     servidor(
-        valoresSensorAnalogico,
-        valoresSensorDigital
+        valoresTemperatura,
+        valoresUmidade,
+        valoresTemperatura2,
+        valoresUmidade2,
+        valoresTemperatura3,
+        valoresUmidade3,
     );
 })();

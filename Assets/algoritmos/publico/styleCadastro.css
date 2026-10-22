@@ -19,6 +19,11 @@ h4 {
     margin: 0;
 }
 
+p {
+    font-size: 14px;
+    font-weight: bold;
+}
+
 .div-titulo {
     width: 50%;
     display: flex;
@@ -26,6 +31,7 @@ h4 {
     text-align: center;
     gap: 8px;
 }
+
 
 .div-formulario {
     width: 60%;
@@ -61,6 +67,7 @@ h4 {
 .ipt-info::placeholder {
     color: #9ca3af;
 }
+
 
 #ipt_senha {
     margin-bottom: 0;

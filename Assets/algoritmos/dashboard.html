@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | SafeMeat</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="conteiner">
+        <div class="sidebar">
+            <div class="logo">
+                <span class="parte-logo-1">SAFE</span>
+                <span class="parte-logo-2">MEAT</span>
+            </div>
+
+            <nav>
+                <ul>
+                    <li class="ativo">
+                        <img src="img/dashboard.svg" alt="">
+                        <a class="ativo" href="dashboard.html">Dashboard</a>
+                    </li>
+                    <li>
+                        <img src="img/registros.svg" alt="">
+                        <a href="registros.html">Registros</a>
+                    </li>
+                    <li>
+                        <img src="img/planner.svg" alt="">
+                        <a href="ambientes.html">Ambientes</a>
+                    </li>
+                    <li>
+                        <img src="img/alertas.svg" alt="">
+                        <a href="alertas.html">Alertas</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <div class="content">
+            <div class="header-content">
+                <div>
+                    <h1>OVERVIEW</h1>
+                    <span>Olá, Brandão!</span>
+                </div>
+
+                <div>
+                    <a href="perfil.html"> <img src="img/user.svg" width="40px" alt="">
+                    </a>
+                </div>
+            </div>
+
+            <div class="card-conteiner">
+                <div class="card card-critico">
+                    <span>Ambientes Críticos</span>
+                    <h1>2</h1>
+                    <span>Alertas nas últimas 24h</span>
+                </div>
+
+                <div class="card card-atencao">
+                    <span>Ambientes em atenção</span>
+                    <h1>6</h1>
+                    <span>Alertas nas últimas 24h</span>
+                </div>
+                <div class="card card-ideal">
+                    <span>Ambientes dentro do ideal</span>
+                    <h1>10</h1>
+                    <span>Alertas nas últimas 24h</span>
+                </div>
+                <div class="card card-total">
+                    <span>Total de ambientes monitorados</span>
+                    <h1>18</h1>
+                </div>
+            </div>
+
+            <div class="container-chart">
+                <div class="chart-container">
+                    <h2>Alertas por ambiente</h2>
+                    <h6>(Nas últimas 24h)</h6>
+                    <canvas id="chartBar"></canvas>
+                </div>
+                <div class="chart-container-2">
+                    <h2>Horários com alertas criticos</h2>
+                    <h6>(Nas últimas 24h)</h6>
+                    <canvas id="chartLine"></canvas>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+</body>
+<script>
+    const bar = document.getElementById('chartBar');
+    const chartLine = document.getElementById('chartLine');
+
+    new Chart(bar, {
+        type: 'bar',
+        data: {
+            labels: ['GEL-01', 'CAL-01', 'GEL-02', 'ARM-01'],
+            datasets: [{
+                label: 'Ambientes',
+                data: [10, 4, 7, 1],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+    new Chart(chartLine, {
+        type: 'line',
+        data: {
+            labels: ['12:00',
+                '13:00',
+                '14:00',
+                '15:00',
+                '16:00',
+                '17:00'],
+            datasets: [{
+                label: 'Temperatura',
+                data: [2, 5, 10, 1, 4, 8],
+                backgroundColor: 'rgb(255,44,44)',
+                borderColor: 'rgb(255,44,44)',
+                borderWidth: 1
+            }, {
+                label: 'Umidade',
+                data: [0, 0, 2, 4, 1, 0],
+                backgroundColor: 'rgb(15,82,186)',
+                borderColor: 'rgb(15,82,186)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+</script>
+
+</html>
