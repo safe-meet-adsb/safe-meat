@@ -123,7 +123,36 @@
                     label: 'Umidade',
                     borderColor: '#63B1BC',
                     backgroundColor: '#0762C8'
-                }]
+                },
+                {
+                    label: 'Atenção',
+                    data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                    borderWidth: 1,
+                    borderColor: 'yellow',
+                    pointRadius: 0
+                },
+                {
+                    label: 'Atenção',
+                    data: [4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
+                    borderWidth: 1,
+                    borderColor: 'yellow',
+                    pointRadius: 0
+                },
+                {
+                    label: 'Crítico',
+                    data: [-2, -2, -2, -2, -2, -2, -2, -2, -2, -2],
+                    borderWidth: 1,
+                    borderColor: 'red',
+                    pointRadius: 0
+                },
+                {
+                    label: 'crítico',
+                    data: [6, 6, 6, 6, 6, 6, 6, 6, 6, 6],
+                    borderWidth: 1,
+                    borderColor: 'red',
+                    pointRadius: 0
+                }
+            ]
             },
             options: {
                 scales: {
@@ -137,7 +166,12 @@
                         },
                         beginAtZero: true
                     }
-                }
+                }//,
+                // plugins: {
+                //     legend: {
+                //         display: false
+                //     }
+                // }
             }
         });
 
@@ -238,4 +272,4 @@
 
 </html>
 
- <!-- teste-->
+<!-- OLÁ :D teste teste-->
