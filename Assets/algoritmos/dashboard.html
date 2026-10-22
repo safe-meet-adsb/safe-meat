@@ -54,35 +54,37 @@
 
             <div class="card-conteiner">
                 <div class="card card-critico">
-                    <span>Critico</span>
+                    <span>Ambientes Críticos</span>
                     <h1>2</h1>
                     <span>Alertas nas últimas 24h</span>
                 </div>
 
                 <div class="card card-atencao">
-                    <span>Em atenção</span>
+                    <span>Ambientes em atenção</span>
                     <h1>6</h1>
                     <span>Alertas nas últimas 24h</span>
                 </div>
                 <div class="card card-ideal">
-                    <span>Dentro do ideal</span>
+                    <span>Ambientes dentro do ideal</span>
                     <h1>10</h1>
                     <span>Alertas nas últimas 24h</span>
                 </div>
                 <div class="card card-total">
-                    <span>Ambientes Monitorados</span>
+                    <span>Total de ambientes monitorados</span>
                     <h1>18</h1>
                 </div>
             </div>
 
             <div class="container-chart">
                 <div class="chart-container">
-                    <h2>Alertas por ambiente mensal</h2>
+                    <h2>Alertas por ambiente</h2>
+                    <h6>(Nas últimas 24h)</h6>
                     <canvas id="chartBar"></canvas>
                 </div>
                 <div class="chart-container-2">
-                    <h2>Status Sensores</h2>
-                    <canvas id="chartDoughnut"></canvas>
+                    <h2>Horários com alertas criticos</h2>
+                    <h6>(Nas últimas 24h)</h6>
+                    <canvas id="chartLine"></canvas>
                 </div>
             </div>
 
@@ -93,7 +95,7 @@
 </body>
 <script>
     const bar = document.getElementById('chartBar');
-    const doughtnut = document.getElementById('chartDoughnut');
+    const chartLine = document.getElementById('chartLine');
 
     new Chart(bar, {
         type: 'bar',
@@ -101,7 +103,7 @@
             labels: ['GEL-01', 'CAL-01', 'GEL-02', 'ARM-01'],
             datasets: [{
                 label: 'Ambientes',
-                data: [5, 4, 3, 2],
+                data: [10, 4, 7, 1],
                 borderWidth: 1
             }]
         },
@@ -115,21 +117,39 @@
         }
     });
 
-    new Chart(doughtnut, {
-        type: 'doughnut',
+    new Chart(chartLine, {
+        type: 'line',
         data: {
-            labels: ['Sensores Ativos', 'Sensores Inativos'],
+            labels: ['12:00',
+                '13:00',
+                '14:00',
+                '15:00',
+                '16:00',
+                '17:00'],
             datasets: [{
-                label: 'Sensores',
-                data: [12, 4],
+                label: 'Temperatura',
+                data: [2, 5, 10, 1, 4, 8],
+                backgroundColor: 'rgb(255,44,44)',
+                borderColor: 'rgb(255,44,44)',
+                borderWidth: 1
+            }, {
+                label: 'Umidade',
+                data: [0, 0, 2, 4, 1, 0],
+                backgroundColor: 'rgb(15,82,186)',
+                borderColor: 'rgb(15,82,186)',
                 borderWidth: 1
             }]
         },
         options: {
-            responsive: true,
-            maintainAspectRatio: false
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
         }
     });
+
 </script>
 
 </html>
