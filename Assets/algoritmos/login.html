@@ -25,7 +25,7 @@
             <input type="text" id="ipt_email" placeholder="Login" class="ipt-info"><br>
 
             <label for="ipt_senha" class="label-inputs">Senha</label><br>
-            <input type="password" id="ipt_senha" onkeyup="mostrarSenha()" placeholder="Digite sua senha" class="ipt-info"><br>
+            <input type="password" id="ipt_senha" placeholder="Digite sua senha" class="ipt-info"><br>
 
             <button  onclick="login()">Entrar</button>
             <p class="p-entrar"></p><a id="esqueceu_senha" style="color: #1978E4;">Esqueceu a senha?</a><br>
@@ -39,7 +39,26 @@
 </body>
 
 <script>
-    
+    let email = 'safemeat'
+    let senha = 'safemeat123'
+    let tentativas = 3
+
+    function login(){
+        let email_inserido = ipt_email.value
+        let senha_inserida = ipt_senha.value
+
+        if(tentativas > 0){
+            if(email == email_inserido && senha == senha_inserida){
+                window.location.href = "index.html";
+            } else {
+                alert('Email ou senha invalida')
+                tentativas--
+            }
+        } else{
+            alert('Bloqueado!')
+        }
+    }
+
 </script>
 
 </html>
