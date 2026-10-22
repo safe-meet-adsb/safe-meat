@@ -214,14 +214,14 @@ a {
 
 .filtro input {
     border-color: none;
-    width: 70%;
+    width: 50%;
     padding: 8px;
     border-radius: 8px;
     border-color: gray;
 }
 
 .filtro select {
-    width: 24%;
+    width: 20%;
     border-color: none;
     padding: 8px;
     border-radius: 8px;
