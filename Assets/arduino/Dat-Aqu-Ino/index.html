@@ -8,22 +8,44 @@
 
 <body>
 
-    <h1>Graphics</h1>
+    <h1>Gráficos</h1>
+
+    <h1>Sensor 1: Geladeira</h1>
     <div style="display: flex;">
         <div style="width: 50%;">
-            <canvas id="sensorAnalogico"></canvas>
+            <canvas id="valoresTemperatura"></canvas>
         </div>
         <div style="width: 50%;">
-            <canvas id="sensorDigital"></canvas>
+            <canvas id="valoresUmidade"></canvas>
+        </div>
+    </div>
+
+    <h1>Sensor 2: Armazém</h1>
+    <div style="display: flex;">
+        <div style="width: 50%;">
+            <canvas id="valoresTemperatura2"></canvas>
+        </div>
+        <div style="width: 50%;">
+            <canvas id="valoresUmidade2"></canvas>
+        </div>
+    </div>
+
+    <h1>Sensor 3: Caminhão Frigorífico</h1>
+    <div style="display: flex;">
+        <div style="width: 50%;">
+            <canvas id="valoresTemperatura3"></canvas>
+        </div>
+        <div style="width: 50%;">
+            <canvas id="valoresUmidade3"></canvas>
         </div>
     </div>
 
     <script>
-        var sensorAnalogico = new Chart(document.getElementById('sensorAnalogico').getContext('2d'), {
+        var valoresTemperatura = new Chart(document.getElementById('valoresTemperatura').getContext('2d'), {
             type: 'line',
             data: {
                 datasets: [{
-                    label: 'Analogico',
+                    label: 'Temperatura',
                     borderColor: '#63B1BC',
                     backgroundColor: '#ED145B'
                 }]
@@ -36,7 +58,7 @@
                     y: {
                         title: {
                             display: true,
-                            text: '(%)'
+                            text: '(°C)'
                         },
                         beginAtZero: true,
                     },
@@ -44,11 +66,61 @@
             }
         });
 
-        var sensorDigital = new Chart(document.getElementById('sensorDigital').getContext('2d'), {
+        var valoresTemperatura2 = new Chart(document.getElementById('valoresTemperatura2').getContext('2d'), {
             type: 'line',
             data: {
                 datasets: [{
-                    label: 'Digital',
+                    label: 'Temperatura',
+                    borderColor: '#63B1BC',
+                    backgroundColor: '#ED145B'
+                }]
+            },
+            options: {
+                scales: {
+                    x: {
+                        beginAtZero: true
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: '(°C)'
+                        },
+                        beginAtZero: true,
+                    },
+                },
+            }
+        });
+
+        var valoresTemperatura3 = new Chart(document.getElementById('valoresTemperatura3').getContext('2d'), {
+            type: 'line',
+            data: {
+                datasets: [{
+                    label: 'Temperatura',
+                    borderColor: '#63B1BC',
+                    backgroundColor: '#ED145B'
+                }]
+            },
+            options: {
+                scales: {
+                    x: {
+                        beginAtZero: true
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: '(°C)'
+                        },
+                        beginAtZero: true,
+                    },
+                },
+            }
+        });
+
+        var valoresUmidade = new Chart(document.getElementById('valoresUmidade').getContext('2d'), {
+            type: 'line',
+            data: {
+                datasets: [{
+                    label: 'Umidade',
                     borderColor: '#63B1BC',
                     backgroundColor: '#0762C8'
                 }]
@@ -61,7 +133,57 @@
                     y: {
                         title: {
                             display: true,
-                            text: '(0-1)'
+                            text: '(%)'
+                        },
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        var valoresUmidade2 = new Chart(document.getElementById('valoresUmidade2').getContext('2d'), {
+            type: 'line',
+            data: {
+                datasets: [{
+                    label: 'Umidade',
+                    borderColor: '#63B1BC',
+                    backgroundColor: '#0762C8'
+                }]
+            },
+            options: {
+                scales: {
+                    x: {
+                        beginAtZero: true
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: '(%)'
+                        },
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        var valoresUmidade3 = new Chart(document.getElementById('valoresUmidade3').getContext('2d'), {
+            type: 'line',
+            data: {
+                datasets: [{
+                    label: 'Umidade',
+                    borderColor: '#63B1BC',
+                    backgroundColor: '#0762C8'
+                }]
+            },
+            options: {
+                scales: {
+                    x: {
+                        beginAtZero: true
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: '(%)'
                         },
                         beginAtZero: true
                     }
@@ -79,7 +201,7 @@
                     if (paginacao[endpoint] == null) {
                         paginacao[endpoint] = 0;
                     }
-                    if (tempo[endpoint] == null) {
+                    if (tempo[endpoint] == null) { 
                         tempo[endpoint] = 0;
                     }
 
@@ -102,11 +224,14 @@
         }
 
         setInterval(() => {
-            obterDados(sensorAnalogico, 'analogico');
-            obterDados(sensorDigital, 'digital');
+            obterDados(valoresTemperatura, 'temperatura');
+            obterDados(valoresUmidade, 'umidade');
+            obterDados(valoresTemperatura2, 'temperatura2');
+            obterDados(valoresUmidade2, 'umidade2');
+            obterDados(valoresTemperatura3, 'temperatura3');
+            obterDados(valoresUmidade3, 'umidade3');
         }, 1000);
 
     </script>
 </body>
-
 </html>
