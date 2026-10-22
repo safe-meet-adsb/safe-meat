@@ -31,8 +31,8 @@ body {
     font-family: 'Montserrat', sans-serif;
     align-items: center;
     flex-direction: row;
-    background-color: #1978E4;
-    color: white;
+    color: #FFFFFF;
+    background: linear-gradient(to right, #2563EB, #22CDED);
     border: none;
     height: 45px;
     width: 200px;
@@ -78,6 +78,7 @@ body {
 
 .missao1 p{
     text-align: center;
+    
 }
 
 .titulo-valores {
@@ -108,6 +109,7 @@ body {
     height: 600px;
     box-sizing: border-box;
     border-radius: 20px;
+    object-fit: cover;
 }
 
 .msg-missao {
@@ -127,13 +129,37 @@ body {
     text-align: center;
 }
 
-.valores img {
-    width: 240px;
-    height: 360px;
+.valores .img1 {
+    width: 90%;
+    height: 90%;
     object-fit: contain;
     object-position: center;
+    background-image: url('img/blindagem.jpeg');
+    background-size: cover;
+    background-position: center;
     border-radius: 18px;
-    border-color: #1978E4;
+}
+
+.valores .img2 {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+    object-position: center;
+    background-image: url('img/seguranca.jpeg ');
+    background-size: cover;
+    background-position: center;
+    border-radius: 18px;
+}
+
+.valores .img3 {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+    object-position: center;
+    background-image: url('img/mitigacao.jpeg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 18px;
 }
 
 .sobre{
@@ -220,4 +246,6 @@ body {
     align-self: center;
     max-width: 75%;
     text-align: center;
+    font-weight: normal;
+    font-size: 18px;
  }
