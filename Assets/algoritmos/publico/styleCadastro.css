@@ -8,7 +8,7 @@ body {
     height: 100%;
     display: flex;
 }
-
+ 
 h2 {
     margin: 0;
 }
@@ -108,6 +108,7 @@ button {
 .p-entrar {
     text-align: center;
     font-size: 12px;
+    font-weight: normal;
 }
 
 a {
@@ -120,7 +121,7 @@ a {
 }
 
 .div-foto {
-    background-image: url(img/background_cadastro.png);
+    background-image: url(../img/background_cadastro.png);
     width: 40%;
     background-size: cover;
     background-position: center;
