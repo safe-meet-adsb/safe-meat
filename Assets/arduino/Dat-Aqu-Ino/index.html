@@ -46,83 +46,8 @@
             data: {
                 datasets: [{
                     label: 'Temperatura',
-                    borderColor: '#63B1BC',
-                    backgroundColor: '#ED145B'
-                }]
-            },
-            options: {
-                scales: {
-                    x: {
-                        beginAtZero: true
-                    },
-                    y: {
-                        title: {
-                            display: true,
-                            text: '(°C)'
-                        },
-                        beginAtZero: true,
-                    },
-                },
-            }
-        });
-
-        var valoresTemperatura2 = new Chart(document.getElementById('valoresTemperatura2').getContext('2d'), {
-            type: 'line',
-            data: {
-                datasets: [{
-                    label: 'Temperatura',
-                    borderColor: '#63B1BC',
-                    backgroundColor: '#ED145B'
-                }]
-            },
-            options: {
-                scales: {
-                    x: {
-                        beginAtZero: true
-                    },
-                    y: {
-                        title: {
-                            display: true,
-                            text: '(°C)'
-                        },
-                        beginAtZero: true,
-                    },
-                },
-            }
-        });
-
-        var valoresTemperatura3 = new Chart(document.getElementById('valoresTemperatura3').getContext('2d'), {
-            type: 'line',
-            data: {
-                datasets: [{
-                    label: 'Temperatura',
-                    borderColor: '#63B1BC',
-                    backgroundColor: '#ED145B'
-                }]
-            },
-            options: {
-                scales: {
-                    x: {
-                        beginAtZero: true
-                    },
-                    y: {
-                        title: {
-                            display: true,
-                            text: '(°C)'
-                        },
-                        beginAtZero: true,
-                    },
-                },
-            }
-        });
-
-        var valoresUmidade = new Chart(document.getElementById('valoresUmidade').getContext('2d'), {
-            type: 'line',
-            data: {
-                datasets: [{
-                    label: 'Umidade',
-                    borderColor: '#63B1BC',
-                    backgroundColor: '#0762C8'
+                    borderColor: 'purple',
+                    backgroundColor: 'purple'
                 },
                 {
                     label: 'Atenção',
@@ -148,6 +73,165 @@
                 {
                     label: 'crítico',
                     data: [6, 6, 6, 6, 6, 6, 6, 6, 6, 6],
+                    borderWidth: 1,
+                    borderColor: 'red',
+                    pointRadius: 0
+                }]
+            },
+            options: {
+                scales: {
+                    x: {
+                        beginAtZero: true
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: '(°C)'
+                        },
+                        beginAtZero: true,
+                    },
+                },
+            }
+        });
+
+        var valoresTemperatura2 = new Chart(document.getElementById('valoresTemperatura2').getContext('2d'), {
+            type: 'line',
+            data: {
+                datasets: [{
+                    label: 'Temperatura',
+                    borderColor: 'purple',
+                    backgroundColor: 'purple'
+                },
+                {
+                    label: 'Atenção',
+                    data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                    borderWidth: 1,
+                    borderColor: 'yellow',
+                    pointRadius: 0
+                },
+                {
+                    label: 'Atenção',
+                    data: [4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
+                    borderWidth: 1,
+                    borderColor: 'yellow',
+                    pointRadius: 0
+                },
+                {
+                    label: 'Crítico',
+                    data: [-2, -2, -2, -2, -2, -2, -2, -2, -2, -2],
+                    borderWidth: 1,
+                    borderColor: 'red',
+                    pointRadius: 0
+                },
+                {
+                    label: 'crítico',
+                    data: [6, 6, 6, 6, 6, 6, 6, 6, 6, 6],
+                    borderWidth: 1,
+                    borderColor: 'red',
+                    pointRadius: 0
+                }]
+            },
+            options: {
+                scales: {
+                    x: {
+                        beginAtZero: true
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: '(°C)'
+                        },
+                        beginAtZero: true,
+                    },
+                },
+            }
+        });
+
+        var valoresTemperatura3 = new Chart(document.getElementById('valoresTemperatura3').getContext('2d'), {
+            type: 'line',
+            data: {
+                datasets: [{
+                    label: 'Temperatura',
+                    borderColor: 'purple',
+                    backgroundColor: 'purple'
+                },
+                {
+                    label: 'Atenção',
+                    data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                    borderWidth: 1,
+                    borderColor: 'yellow',
+                    pointRadius: 0
+                },
+                {
+                    label: 'Atenção',
+                    data: [4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
+                    borderWidth: 1,
+                    borderColor: 'yellow',
+                    pointRadius: 0
+                },
+                {
+                    label: 'Crítico',
+                    data: [-2, -2, -2, -2, -2, -2, -2, -2, -2, -2],
+                    borderWidth: 1,
+                    borderColor: 'red',
+                    pointRadius: 0
+                },
+                {
+                    label: 'crítico',
+                    data: [6, 6, 6, 6, 6, 6, 6, 6, 6, 6],
+                    borderWidth: 1,
+                    borderColor: 'red',
+                    pointRadius: 0
+                }]
+            },
+            options: {
+                scales: {
+                    x: {
+                        beginAtZero: true
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: '(°C)'
+                        },
+                        beginAtZero: true,
+                    },
+                },
+            }
+        });
+
+        var valoresUmidade = new Chart(document.getElementById('valoresUmidade').getContext('2d'), {
+            type: 'line',
+            data: {
+                datasets: [{
+                    label: 'Umidade',
+                    borderColor: '#0762C8',
+                    backgroundColor: '#0762C8'
+                },
+                {
+                    label: 'Atenção',
+                    data: [85, 85, 85, 85, 85, 85, 85, 85, 85, 85],
+                    borderWidth: 1,
+                    borderColor: 'yellow',
+                    pointRadius: 0
+                },
+                {
+                    label: 'Atenção',
+                    data: [95, 95, 95, 95, 95, 95, 95, 95, 95, 95],
+                    borderWidth: 1,
+                    borderColor: 'yellow',
+                    pointRadius: 0
+                },
+                {
+                    label: 'Crítico',
+                    data: [80, 80, 80, 80, 80, 80, 80, 80, 80, 80],
+                    borderWidth: 1,
+                    borderColor: 'red',
+                    pointRadius: 0
+                },
+                {
+                    label: 'crítico',
+                    data: [97, 97, 97, 97, 97, 97, 97, 97, 97, 97],
                     borderWidth: 1,
                     borderColor: 'red',
                     pointRadius: 0
@@ -180,8 +264,36 @@
             data: {
                 datasets: [{
                     label: 'Umidade',
-                    borderColor: '#63B1BC',
+                    borderColor: '#0762C8',
                     backgroundColor: '#0762C8'
+                },
+                {
+                    label: 'Atenção',
+                    data: [85, 85, 85, 85, 85, 85, 85, 85, 85, 85],
+                    borderWidth: 1,
+                    borderColor: 'yellow',
+                    pointRadius: 0
+                },
+                {
+                    label: 'Atenção',
+                    data: [95, 95, 95, 95, 95, 95, 95, 95, 95, 95],
+                    borderWidth: 1,
+                    borderColor: 'yellow',
+                    pointRadius: 0
+                },
+                {
+                    label: 'Crítico',
+                    data: [80, 80, 80, 80, 80, 80, 80, 80, 80, 80],
+                    borderWidth: 1,
+                    borderColor: 'red',
+                    pointRadius: 0
+                },
+                {
+                    label: 'crítico',
+                    data: [97, 97, 97, 97, 97, 97, 97, 97, 97, 97],
+                    borderWidth: 1,
+                    borderColor: 'red',
+                    pointRadius: 0
                 }]
             },
             options: {
@@ -205,8 +317,36 @@
             data: {
                 datasets: [{
                     label: 'Umidade',
-                    borderColor: '#63B1BC',
+                    borderColor: '#0762C8',
                     backgroundColor: '#0762C8'
+                },
+                {
+                    label: 'Atenção',
+                    data: [85, 85, 85, 85, 85, 85, 85, 85, 85, 85],
+                    borderWidth: 1,
+                    borderColor: 'yellow',
+                    pointRadius: 0
+                },
+                {
+                    label: 'Atenção',
+                    data: [95, 95, 95, 95, 95, 95, 95, 95, 95, 95],
+                    borderWidth: 1,
+                    borderColor: 'yellow',
+                    pointRadius: 0
+                },
+                {
+                    label: 'Crítico',
+                    data: [80, 80, 80, 80, 80, 80, 80, 80, 80, 80],
+                    borderWidth: 1,
+                    borderColor: 'red',
+                    pointRadius: 0
+                },
+                {
+                    label: 'crítico',
+                    data: [97, 97, 97, 97, 97, 97, 97, 97, 97, 97],
+                    borderWidth: 1,
+                    borderColor: 'red',
+                    pointRadius: 0
                 }]
             },
             options: {
