@@ -49,17 +49,23 @@
             </div>
 
             <div class="card-conteiner">
-                <div class="card card-critico">
-                    <span class="titulo">Ambientes Críticos</span>
-                    <h1>2</h1>
-                    <span>Temperatura abaixo de -2 °C e acima de 6 °C ou umidade abaixo de 80%  e acima de 97%</span>
-                </div>
+                <a href="registros.html">
+                    <div class="card card-critico">
+                        <span class="titulo">Ambientes Críticos</span>
+                        <h1>2</h1>
+                        <span>Temperatura: abaixo de -2 °C ou acima de 6 °C. Umidade: abaixo de 80% ou acima de
+                            97%.</span>
+                    </div>
+                </a>
 
-                <div class="card card-atencao">
-                    <span class="titulo">Ambientes em atenção</span>
-                    <h1>6</h1>
-                    <span>Temperatura entre -2 °C e 0 °C ou umidade entre de 80% e 85% ou entre 95% e 97%</span>
-                </div>
+                <a href="registros.html">
+                    <div class="card card-atencao">
+                        <span class="titulo">Ambientes em atenção</span>
+                        <h1>6</h1>
+                        <span>Temperatura: -2 °C a 0 °C | Umidade: 80% a 85% ou 95% a 97%</span>
+                    </div>
+                </a>
+
                 <div class="card card-atencao">
                     <span>Ambiente com maior quantidade de alertas</span>
                     <h1>GEL-01</h1>
@@ -68,11 +74,11 @@
 
             <div class="container-chart">
                 <div class="chart-container">
-                    <h4>Horários com alertas criticos de Temperatura</h4>
+                    <h4>Horários com alertas críticos de Temperatura</h4>
                     <canvas id="chartTemperatura"></canvas>
                 </div>
                 <div class="chart-container-2">
-                    <h4>Horários com alertas </h4>
+                    <h4>Horários com alertas críticos de Umidade </h4>
                     <canvas id="chartUmidade"></canvas>
                 </div>
             </div>
