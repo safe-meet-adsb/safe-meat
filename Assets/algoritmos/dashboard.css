@@ -133,6 +133,19 @@ a {
     box-sizing: border-box;
     flex-shrink: 0;
 }
+
+.card-ambiente {
+    display: flex;
+    flex-direction: column;
+    padding-top: 21px;
+    padding-left: 22px;
+    width: 320px;
+    height: 130px;
+    padding-bottom: 10px;
+    border-radius: 8px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
 .card span {
     text-align: center;
     padding-right: 15px;
