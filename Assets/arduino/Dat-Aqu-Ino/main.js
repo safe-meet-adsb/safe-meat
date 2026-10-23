@@ -12,8 +12,8 @@ const HABILITAR_OPERACAO_INSERIR = true;
 
 // função para comunicação serial
 const serial = async (
-    valoresTemperatura, //"analogico"
-    valoresUmidade, //"digital"
+    valoresTemperatura,
+    valoresUmidade,
     valoresTemperatura2, 
     valoresUmidade2, 
     valoresTemperatura3, 
