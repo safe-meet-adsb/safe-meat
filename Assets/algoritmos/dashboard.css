@@ -9,6 +9,8 @@
 body {
     min-height: 100vh;
     background-color: #f5f9ff;
+    overflow-x: hidden;
+
 }
 
 .conteiner {
@@ -214,7 +216,9 @@ a {
 
 .card-conteiner {
     display: flex;
-    gap: 68px;
+    gap: 20px;
+    justify-content: flex-start;
+    flex-wrap: wrap;
 }
 
 .card {
@@ -222,10 +226,29 @@ a {
     flex-direction: column;
     padding-top: 21px;
     padding-left: 22px;
-    width: 315px;
-    border-radius: 8px;
-    height: 95px;
+    width: 320px;
+    height: 160px;
     padding-bottom: 10px;
+    border-radius: 8px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.card-ambiente {
+    display: flex;
+    flex-direction: column;
+    padding-top: 21px;
+    padding-left: 22px;
+    width: 320px;
+    height: 130px;
+    padding-bottom: 10px;
+    border-radius: 8px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+.card span {
+    text-align: center;
+    padding-right: 15px;
 }
 
 .card h1 {
@@ -236,7 +259,10 @@ a {
     font-size: 13px;
     align-items: center;
 }
-
+.card .titulo {
+    font-weight: 600;
+    text-align: start;
+}
 .card h1 {
     font-size: 50px;
 }
@@ -274,7 +300,7 @@ a {
     gap: 20px
 }
 
-.container-chart h2 {
+.container-chart h4 {
     text-align: center;
 }
 
@@ -402,4 +428,8 @@ td {
 
 .registro-atencao {
     color: rgb(220, 220, 4);
+}
+
+a {
+    color: black;
 }
