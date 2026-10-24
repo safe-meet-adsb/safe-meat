@@ -37,6 +37,7 @@ body {
 }
 
 .sidebar {
+    position: fixed;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -56,6 +57,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 30px;
+    margin-top: 30px;
 }
 
 .sidebar li {
@@ -113,7 +115,7 @@ a {
 }
 
 .horas-perfil {
-    margin-top: 60px;
+    margin-top: 150px;
     
 }
 .horas-perfil img {
@@ -204,15 +206,32 @@ a {
     width: 75%;
     padding-left: 47px;
     padding-right: 47px;
+    margin-left: 249px;
 }
 
 .header-content {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
     margin-top: 40px;
     margin-bottom: 20px;
 }
+
+.titulo_dash{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+}
+
+.filtro-ambiente{
+    width: 100%;
+    display: flex;
+    justify-content: left;
+    gap: 20px;
+}
+
 
 .card-conteiner {
     display: flex;
@@ -328,22 +347,31 @@ a {
     border-radius: 8px;
 }
 
-.container-registro {
-    background-color: white;
-    padding: 26px;
+.cadastro_viagem{
+    display: flex;
+    justify-content: space-between;
+}
+
+.cadastro_viagem a{
+    color: white;
+    padding: 5px;
+    background-color: rgb(1, 15, 91);
+    border: solid blue 1px;
     border-radius: 8px;
+    margin: 10px;
 }
 
 .filtro {
     margin-top: 36px;
+    display: flex;
+    justify-content: space-between;
 }
 
 .filtro input {
-    border-color: none;
     width: 50%;
     padding: 8px;
     border-radius: 8px;
-    border-color: gray;
+    border: solid rgb(1, 15, 91) 2px;
 }
 
 .filtro select {
@@ -351,11 +379,28 @@ a {
     border-color: none;
     padding: 8px;
     border-radius: 8px;
+    border: solid rgb(1, 15, 91) 2px;
     background-color: white;
 }
 
+.filtro input:focus, .filtro select:focus {
+    outline: 1px solid blue;
+    border: 1px solid rgb(1, 15, 91);
+}
+
+.container-registro {
+    /* background-color: white; */
+    padding: 10px;
+    /* border-radius: 8px; */
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
+
 table {
-    margin-top: 34px
+    margin-top: 25px;
+    margin-bottom: 80px;
+    border-spacing: 4px 5px;
 }
 
 thead th {
@@ -363,7 +408,7 @@ thead th {
 }
 
 thead {
-    background-color: #2f3f5e;
+    background-color: rgb(1, 15, 91);
     color: white;
     height: 16px;
 }
@@ -376,6 +421,8 @@ thead {
 td {
     text-align: center;
     padding: 20px;
+    background-color: white;
+    border-block-end: solid rgb(1, 15, 91) 1.6px;
 }
 
 .container-perfil {
