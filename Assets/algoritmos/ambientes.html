@@ -32,10 +32,6 @@
                         <img src="img/planner.svg" alt="">
                         <a href="ambientes.html">Ambientes</a>
                     </li>
-                    <li>
-                        <img src="img/alertas.svg" alt="">
-                        <a href="alertas.html">Alertas</a>
-                    </li>
                 </ul>
             </nav>
         </div>
@@ -57,8 +53,8 @@
                             <option value="4">GEL-03</option>
                         </select>
                         <select id="">
-                            <option value="2">1hr</option>
                             <option value="1">24h</option>
+                            <option value="2">1hr</option>
                             <option value="3">7 dias</option>
                             <option value="4">30 dias</option>
                         </select>
@@ -70,12 +66,12 @@
             </div>
 
             <div class="card-conteiner">
-                <div class="card card-temperatura">
+                <div class="card card-ideal">
                     <span>Temperatura média</span>
                     <h1>3.7</h1>
                     <h6>+12% ao dia anterior</h6>
                 </div>
-                <div class="card card-total">
+                <div class="card card-ideal card-total">
                     <span>Umidade média</span>
                     <h1>86.2</h1>
                     <h6>+8% ao dia anterior</h6>
@@ -89,27 +85,26 @@
 
             <div class="container-chart">
                 <div class="chart-container">
-                    <h2>Temperatura & Umidade</h2>
+                    <h2>Medidas de Temperatura</h2>
                     <h6>(Nas últimas 24hrs)</h6>
-                    <canvas id="chartLine"></canvas>
+                    <canvas id="chartTemperatura"></canvas>
                 </div>
                 <div class="chart-container">
-                    <h2>Status de Alertas</h2>
+                    <h2>Medidas de Umidade</h2>
                     <h6>(Nas últimas 24hrs)</h6>
-                    <canvas id="chartDoughnut"></canvas>
+                    <canvas id="chartUmidade"></canvas>
                 </div>
             </div>
-
         </div>
     </div>
 
 
 </body>
 <script>
-    const chartLine = document.getElementById('chartLine');
-    const doughtnut = document.getElementById('chartDoughnut');
+    const chartTemperatura = document.getElementById('chartTemperatura');
+    const chartUmidade = document.getElementById('chartUmidade');
 
-    new Chart(chartLine, {
+    new Chart(chartTemperatura, {
         type: 'line',
         data: {
             labels: ['12:00',
@@ -124,13 +119,25 @@
                 backgroundColor: 'rgb(255,44,44)',
                 borderColor: 'rgb(255,44,44)',
                 borderWidth: 1
-            }, {
-                label: 'Umidade',
-                data: [85, 90, 91, 87, 80, 78],
-                backgroundColor: 'rgb(15,82,186)',
-                borderColor: 'rgb(15,82,186)',
-                borderWidth: 1
+            },
+            {
+                label: 'Limite inferior (0c)',
+                data: [0, 0, 0, 0, 0, 0],
+                backgroundColor: 'rgb(250,250,0)',
+                borderColor: 'rgb(250,250,0)',
+                borderWidth: 1,
+                pointRadius: 0
+            },
+            {
+                label: 'Limite superior (4c)',
+                data: [4, 4, 4, 4, 4, 4],
+                backgroundColor: 'rgb(250,250,0)',
+                borderColor: 'rgb(250,250,0)',
+                borderWidth: 1,
+                pointRadius: 0
+
             }]
+
         },
         options: {
             maintainAspectRatio: false,
@@ -142,21 +149,53 @@
         }
     });
 
-    new Chart(doughtnut, {
-        type: 'doughnut',
+    new Chart(chartUmidade, {
+        type: 'line',
         data: {
-            labels: ['Criticos', 'Em atenção'],
-            datasets: [{
-                label: 'Alertas nas últimas 24hrs',
-                data: [12, 4],
-                borderWidth: 1
-            }]
+            labels: ['12:00',
+                '13:00',
+                '14:00',
+                '15:00',
+                '16:00',
+                '17:00'],
+            datasets: [
+                {
+                    label: 'Umidade',
+                    data: [85, 95, 90, 91, 94, 90],
+                    backgroundColor: 'rgb(15,82,186)',
+                    borderColor: 'rgb(15,82,186)',
+                    borderWidth: 1
+                },
+                {
+                    label: 'Limite inferior (85%)',
+                    data: [85, 85, 85, 85, 85, 85],
+                    backgroundColor: 'rgb(250,250,0)',
+                    borderColor: 'rgb(250,250,0)',
+                    borderWidth: 1,
+                    pointRadius: 0
+                },
+                {
+                    label: 'Limite superior (95%)',
+                    data: [95, 95, 95, 95, 95, 95],
+                    backgroundColor: 'rgb(250,250,0)',
+                    borderColor: 'rgb(250,250,0)',
+                    borderWidth: 1,
+                    pointRadius: 0
+                }
+            ]
         },
         options: {
-            responsive: true,
-            maintainAspectRatio: false
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    min: 50,
+                    max: 100
+                }
+            }
         }
     });
+
+
 </script>
 
 </html>

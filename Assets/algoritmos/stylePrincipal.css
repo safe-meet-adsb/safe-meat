@@ -5,6 +5,10 @@ body {
     background-color: white;
 }
 
+html {
+    scroll-behavior: smooth;
+} 
+
 .container {
     display: flex;
     gap: 5px;
@@ -32,13 +36,14 @@ body {
     align-items: center;
     flex-direction: row;
     color: #FFFFFF;
-    background: linear-gradient(to right, #2563EB, #22CDED);
+    background: linear-gradient(to right, #1844a1, #22CDED);
     border: none;
     height: 45px;
     width: 200px;
     gap: 50px;
     border-radius: 6px;
     margin-top: 10px;
+    cursor: pointer;
 }
 
 .container2 {
@@ -73,12 +78,13 @@ body {
         justify-content: center;
         align-items: center;
         flex-direction: column;
-        height: 850px;
+        height: 600px;
+        margin-top: 170px;
 }
 
 .missao1 p{
     text-align: center;
-    
+    font-size: 15px;
 }
 
 .titulo-valores {
@@ -91,6 +97,16 @@ body {
     border-radius: 20px;
 }
 
+.espaco-titulo {
+    background-color: #4883c79c;
+    height: 40px;
+    width: 300px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .missao2 {
     display: flex;
     flex-direction: row;
@@ -98,6 +114,7 @@ body {
     align-items: stretch;
     gap: 30px;
     width: 80%;
+    margin-top: 30px;
 }
 
 .valores {
@@ -130,8 +147,8 @@ body {
 }
 
 .valores .img1 {
-    width: 90%;
-    height: 90%;
+    width: 70%;
+    height: 55%;
     object-fit: contain;
     object-position: center;
     background-image: url('img/blindagem.jpeg');
@@ -141,8 +158,8 @@ body {
 }
 
 .valores .img2 {
-    width: 90%;
-    height: 90%;
+    width: 70%;
+    height: 55%;
     object-fit: contain;
     object-position: center;
     background-image: url('img/seguranca.jpeg ');
@@ -152,14 +169,20 @@ body {
 }
 
 .valores .img3 {
-    width: 90%;
-    height: 90%;
+    width: 70%;
+    height: 55%;
     object-fit: contain;
     object-position: center;
     background-image: url('img/mitigacao.jpeg');
     background-size: cover;
     background-position: center;
     border-radius: 18px;
+}
+
+.divisor {
+    border-top: 1px solid rgb(154, 151, 167);
+    width: 70%;
+    margin: 20px auto;
 }
 
 .sobre{

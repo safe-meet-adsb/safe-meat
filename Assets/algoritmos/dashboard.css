@@ -124,8 +124,13 @@ a {
     padding-left: 22px;
     width: 315px;
     border-radius: 8px;
-    height: 95px;
+    height: 120px;
     padding-bottom: 10px;
+}
+
+.card span {
+    text-align: center;
+    padding-right: 15px;
 }
 
 .card h1 {
@@ -136,7 +141,10 @@ a {
     font-size: 13px;
     align-items: center;
 }
-
+.card .titulo {
+    font-weight: 600;
+    text-align: start;
+}
 .card h1 {
     font-size: 50px;
 }
@@ -174,7 +182,7 @@ a {
     gap: 20px
 }
 
-.container-chart h2 {
+.container-chart h4 {
     text-align: center;
 }
 

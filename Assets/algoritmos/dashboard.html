@@ -32,17 +32,13 @@
                         <img src="img/planner.svg" alt="">
                         <a href="ambientes.html">Ambientes</a>
                     </li>
-                    <li>
-                        <img src="img/alertas.svg" alt="">
-                        <a href="alertas.html">Alertas</a>
-                    </li>
                 </ul>
             </nav>
         </div>
         <div class="content">
             <div class="header-content">
                 <div>
-                    <h1>OVERVIEW</h1>
+                    <h1>OVERVIEW (24hrs)</h1>
                     <span>Olá, Brandão!</span>
                 </div>
 
@@ -54,39 +50,33 @@
 
             <div class="card-conteiner">
                 <div class="card card-critico">
-                    <span>Ambientes Críticos</span>
+                    <span class="titulo">Ambientes Críticos</span>
                     <h1>2</h1>
-                    <span>Alertas nas últimas 24h</span>
+                    <span>Temperatura abaixo de -2 °C e acima de 6 °C ou umidade abaixo de 80%  e acima de 97%</span>
                 </div>
 
                 <div class="card card-atencao">
-                    <span>Ambientes em atenção</span>
+                    <span class="titulo">Ambientes em atenção</span>
                     <h1>6</h1>
-                    <span>Alertas nas últimas 24h</span>
+                    <span>Temperatura entre -2 °C e 0 °C ou umidade entre de 80% e 85% ou entre 95% e 97%</span>
                 </div>
-                <div class="card card-ideal">
-                    <span>Ambientes dentro do ideal</span>
-                    <h1>10</h1>
-                    <span>Alertas nas últimas 24h</span>
-                </div>
-                <div class="card card-total">
-                    <span>Total de ambientes monitorados</span>
-                    <h1>18</h1>
+                <div class="card card-atencao">
+                    <span>Ambiente com maior quantidade de alertas</span>
+                    <h1>GEL-01</h1>
                 </div>
             </div>
 
             <div class="container-chart">
                 <div class="chart-container">
-                    <h2>Alertas por ambiente</h2>
-                    <h6>(Nas últimas 24h)</h6>
-                    <canvas id="chartBar"></canvas>
+                    <h4>Horários com alertas criticos de Temperatura</h4>
+                    <canvas id="chartTemperatura"></canvas>
                 </div>
                 <div class="chart-container-2">
-                    <h2>Horários com alertas criticos</h2>
-                    <h6>(Nas últimas 24h)</h6>
-                    <canvas id="chartLine"></canvas>
+                    <h4>Horários com alertas </h4>
+                    <canvas id="chartUmidade"></canvas>
                 </div>
             </div>
+
 
         </div>
     </div>
@@ -94,31 +84,11 @@
 
 </body>
 <script>
-    const bar = document.getElementById('chartBar');
-    const chartLine = document.getElementById('chartLine');
+    const chartTemperatura = document.getElementById('chartTemperatura');
+    const chartUmidade = document.getElementById('chartUmidade');
 
-    new Chart(bar, {
+    new Chart(chartTemperatura, {
         type: 'bar',
-        data: {
-            labels: ['GEL-01', 'CAL-01', 'GEL-02', 'ARM-01'],
-            datasets: [{
-                label: 'Ambientes',
-                data: [10, 4, 7, 1],
-                borderWidth: 1
-            }]
-        },
-        options: {
-            maintainAspectRatio: false,
-            scales: {
-                y: {
-                    beginAtZero: true
-                }
-            }
-        }
-    });
-
-    new Chart(chartLine, {
-        type: 'line',
         data: {
             labels: ['12:00',
                 '13:00',
@@ -132,7 +102,28 @@
                 backgroundColor: 'rgb(255,44,44)',
                 borderColor: 'rgb(255,44,44)',
                 borderWidth: 1
-            }, {
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+    new Chart(chartUmidade, {
+        type: 'bar',
+        data: {
+            labels: ['12:00',
+                '13:00',
+                '14:00',
+                '15:00',
+                '16:00',
+                '17:00'],
+            datasets: [{
                 label: 'Umidade',
                 data: [0, 0, 2, 4, 1, 0],
                 backgroundColor: 'rgb(15,82,186)',
