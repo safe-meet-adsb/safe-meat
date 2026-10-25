@@ -117,7 +117,7 @@ p {
     font-weight: bold;
 }
 
-button {
+.button-style {
     background-color: rgb(194, 194, 194);
     color: rgb(20, 20, 20);
     font-size: 18px;
@@ -132,7 +132,7 @@ button {
 
 a {
     font-size: 13px;
-    font-weight: bold;
+    font-weight: normal;
     color: #233E6E;
 }
 
@@ -206,7 +206,6 @@ a {
 /* Estilização do cabeçalho */
 .header {
     width: auto;
-    height: 25px;
     background-color: #080e19;
 
     display: flex;
@@ -228,16 +227,6 @@ a {
     justify-content: center;
 }
 
-.safe {
-    color: #278bd8;
-    font-weight: 300;
-}
-
-.meat {
-    color: #e21b23;
-    font-weight: bold;
-}
-
 /* Menu de navegação */
 .menu {
     display: flex;
@@ -252,16 +241,14 @@ a {
     color: #e5e7eb;
     text-decoration: none;
     font-family: Arial, sans-serif;
-    font-size: 10px;
+    font-size: 13px;
     white-space: nowrap;
-    font-weight: normal;
 }
 
 /* Botão Entrar */
 .btn-entrar {
-    width: 85px;
-    height: 23px;
-    margin-bottom: 10px;
+    width: 90px;
+    padding: 7px;
 
     background-color: #d9d9d9;
     color: #080e19;
@@ -270,14 +257,12 @@ a {
     border-radius: 5px;
 
     font-family: Arial, sans-serif;
-    font-size: 10px;
+    font-size: 13px;
     font-weight: bold;
-
-    /* display: flex;
-    align-items: center; */
 
     cursor: pointer;
 }
+
 
 /* FOOTER */
 
@@ -375,21 +360,3 @@ a {
     margin: 0;
 }
 
-/* Ajuste para telas menores */
-@media (max-width: 650px) {
-
-    .footer-conteudo {
-        flex-direction: column;
-        gap: 30px;
-    }
-
-    .footer-info {
-        width: 100%;
-    }
-
-    .footer-final {
-        flex-direction: column;
-        gap: 12px;
-    }
-
-}
