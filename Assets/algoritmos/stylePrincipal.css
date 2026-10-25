@@ -276,14 +276,14 @@ html {
 /* Estilização do cabeçalho */
 .header {
     width: auto;
-    height: 54px;
+    /* height: 54px; */
     background-color: #080e19;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
 
-    padding: 0 22px 0 20px;
+    padding: 20px 40px;
     border-bottom: 1px solid #1b2432;
 }
 
@@ -293,6 +293,7 @@ html {
     font-size: 20px;
     letter-spacing: 1px;
     white-space: nowrap;
+    align-self: center;
     display: flex;
     justify-content: center;
 }
@@ -310,7 +311,7 @@ html {
 /* Menu de navegação */
 .menu {
     display: flex;
-    align-items: center;
+    align-self: center;
     gap: 25px;
     margin-left: auto;
     margin-right: 24px;
@@ -329,6 +330,7 @@ html {
 .btn-entrar {
     width: 85px;
     height: 23px;
+    /* margin-bottom: 5px; */
 
     background-color: #d9d9d9;
     color: #080e19;
@@ -342,6 +344,12 @@ html {
 
     cursor: pointer;
 }
+
+/* .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: last baseline;
+} */
 
 /* FOOTER */
 
