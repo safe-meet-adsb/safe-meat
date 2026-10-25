@@ -12,7 +12,7 @@
 <body>
 
     <div class="conteiner">
-         <div class="sidebar">
+        <div class="sidebar">
             <div class="logo">
                 <span class="parte-logo-1">SAFE</span>
                 <span class="parte-logo-2">MEAT</span>
@@ -26,12 +26,13 @@
                         <a class="caminho_nav" href="registros.html"><img src="img/registros.svg" alt="">Registros</a>
                     </li>
                     <li>
-                        <a class="caminho_nav" href="ambientes.html" style="background-color: rgb(0, 0, 190);"><img src="img/planner.svg" alt="">Ambientes</a>
+                        <a class="caminho_nav" href="ambientes.html" style="background-color: rgb(0, 0, 190);"><img
+                                src="img/planner.svg" alt="">Ambientes</a>
                     </li>
                     <li>
                         <a class="caminho_nav" href="viagens.html"><img src="img/viagens.svg" alt="">Viagens</a>
                     </li>
-                    
+
                     <div class="horas-perfil">
                         <a href="perfil.html"> <img src="img/user_white.svg" width="40px" alt="">Perfil</a>
                     </div>
@@ -69,16 +70,16 @@
             <div class="card-conteiner">
                 <div class="card card-ambiente card-ideal">
                     <span>Temperatura média</span>
-                    <h1>3.7</h1>
-                    <h6>+12% ao dia anterior</h6>
+                    <h1>3.7°C</h1>
+                    <h6>Faixa ideal: 0°C a 4°C</h6>
                 </div>
                 <div class="card card-ambiente card-ideal card-total">
                     <span>Umidade média</span>
-                    <h1>86.2</h1>
-                    <h6>+8% ao dia anterior</h6>
+                    <h1>86.2%</h1>
+                    <h6>Faixa ideal: 85% a 95%</h6>
                 </div>
                 <div class="card card-ambiente card-total">
-                    <span>Quantidade de alertas</span>
+                    <span>Quantidade de alertas críticos</span>
                     <h1>1</h1>
                     <h6>(Nas últimas 24hrs)</h6>
                 </div>
@@ -86,16 +87,17 @@
 
             <div class="container-chart">
                 <div class="chart-container">
-                    <h2>Medidas de Temperatura</h2>
+                    <h4>Medidas de Temperatura</h4>
                     <h6>(Nas últimas 24hrs)</h6>
                     <canvas id="chartTemperatura"></canvas>
                 </div>
-                <div class="chart-container">
-                    <h2>Medidas de Umidade</h2>
+                <div class="chart-container-2">
+                    <h4>Medidas de Umidade</h4>
                     <h6>(Nas últimas 24hrs)</h6>
                     <canvas id="chartUmidade"></canvas>
                 </div>
             </div>
+
         </div>
     </div>
 
@@ -124,7 +126,7 @@
             {
                 label: 'Faixa Ideal (0 °C)',
                 data: [0, 0, 0, 0, 0, 0],
-                borderColor: '#64748B',
+                borderColor: '#16A34A',
                 borderWidth: 2,
                 borderDash: [6, 4],
                 pointRadius: 0,
@@ -133,7 +135,25 @@
             {
                 label: 'Faixa Ideal (4 °C)',
                 data: [4, 4, 4, 4, 4, 4],
-                borderColor: '#64748B',
+                borderColor: '#16A34A',
+                borderWidth: 2,
+                borderDash: [6, 4],
+                pointRadius: 0,
+                pointHoverRadius: 0
+            },
+            {
+                label: 'Faixa em atenção (-2 °C)',
+                data: [-2, -2, -2, -2, -2, -2],
+                borderColor: '#F59E0B',
+                borderWidth: 2,
+                borderDash: [6, 4],
+                pointRadius: 0,
+                pointHoverRadius: 0
+            },
+            {
+                label: 'Faixa em atenção (6 °C)',
+                data: [6, 6, 6, 6, 6, 6],
+                borderColor: '#F59E0B',
                 borderWidth: 2,
                 borderDash: [6, 4],
                 pointRadius: 0,
@@ -170,7 +190,7 @@
                 {
                     label: 'Faixa Ideal (85%)',
                     data: [85, 85, 85, 85, 85, 85],
-                    borderColor: '#64748B',
+                    borderColor: '#16A34A',
                     borderWidth: 2,
                     borderDash: [6, 4],
                     pointRadius: 0,
@@ -179,7 +199,25 @@
                 {
                     label: 'Faixa Ideal (95%)',
                     data: [95, 95, 95, 95, 95, 95],
-                    borderColor: '#64748B',
+                    borderColor: '#16A34A',
+                    borderWidth: 2,
+                    borderDash: [6, 4],
+                    pointRadius: 0,
+                    pointHoverRadius: 0
+                },
+                {
+                    label: 'Faixa em atenção (80%)',
+                    data: [80, 80, 80, 80, 80, 80],
+                    borderColor: '#F59E0B',
+                    borderWidth: 2,
+                    borderDash: [6, 4],
+                    pointRadius: 0,
+                    pointHoverRadius: 0
+                },
+                {
+                    label: 'Faixa em atenção (97%)',
+                    data: [97, 97, 97, 97, 97, 97],
+                    borderColor: '#F59E0B',
                     borderWidth: 2,
                     borderDash: [6, 4],
                     pointRadius: 0,
@@ -192,7 +230,12 @@
             scales: {
                 y: {
                     min: 50,
-                    max: 100
+                    max: 100,
+                    ticks: {
+                        callback: function (value) {
+                            return value + '%';
+                        }
+                    }
                 }
             }
         }

@@ -116,8 +116,9 @@ a {
 
 .horas-perfil {
     margin-top: 150px;
-    
+
 }
+
 .horas-perfil img {
     margin: 0 20px 0 5px;
     width: 25px;
@@ -217,7 +218,7 @@ a {
     margin-bottom: 20px;
 }
 
-.titulo_dash{
+.titulo_dash {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -225,7 +226,7 @@ a {
     width: 100%;
 }
 
-.filtro-ambiente{
+.filtro-ambiente {
     width: 100%;
     display: flex;
     justify-content: left;
@@ -245,12 +246,11 @@ a {
     flex-direction: column;
     padding-top: 21px;
     padding-left: 22px;
-    width: 320px;
-    height: 160px;
+    width: 235px;
+    height: 120px;
     padding-bottom: 10px;
     border-radius: 8px;
     box-sizing: border-box;
-    flex-shrink: 0;
 }
 
 .card-ambiente {
@@ -265,6 +265,7 @@ a {
     box-sizing: border-box;
     flex-shrink: 0;
 }
+
 .card span {
     text-align: center;
     padding-right: 15px;
@@ -278,10 +279,12 @@ a {
     font-size: 13px;
     align-items: center;
 }
+
 .card .titulo {
     font-weight: 600;
     text-align: start;
 }
+
 .card h1 {
     font-size: 50px;
 }
@@ -347,12 +350,12 @@ a {
     border-radius: 8px;
 }
 
-.cadastro_viagem{
+.cadastro_viagem {
     display: flex;
     justify-content: space-between;
 }
 
-.cadastro_viagem a{
+.cadastro_viagem a {
     color: white;
     padding: 5px;
     background-color: rgb(1, 15, 91);
@@ -383,7 +386,8 @@ a {
     background-color: white;
 }
 
-.filtro input:focus, .filtro select:focus {
+.filtro input:focus,
+.filtro select:focus {
     outline: 1px solid blue;
     border: 1px solid rgb(1, 15, 91);
 }
@@ -480,3 +484,56 @@ td {
 a {
     color: black;
 }
+
+.legenda-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    background-color: white;
+    border-radius: 12px;
+}
+
+.box-legenda {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+}
+
+.box-legenda h2 {
+    font-size: 16px;
+}
+
+.box-legenda .referencia {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.indicador-span {
+    font-size: 12px;
+}
+
+.info-legenda {
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid gray;
+    padding-left: 10px;
+}
+
+.info-legenda span{
+    font-size: 12px;
+    color: #1e1e1e;
+}
+
+.legenda-ideal {
+    color: green;
+}
+.legenda-atencao {
+    color: yellow;
+}
+.legenda-critico {
+    color: red;
+}
+
