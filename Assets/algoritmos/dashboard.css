@@ -41,7 +41,7 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    background-color: rgb(1, 15, 91);
+    background-color: #080e19;
     width: 248px;
     height: 100vh;
     flex-shrink: 0;
@@ -92,16 +92,16 @@ nav {
     margin: 0;
     box-sizing: border-box;
     /* background-color: #0b2a66; */
-    background-color: rgb(1, 15, 91);
+    background-color: #080e19;
     color: white;
     border-radius: 20px;
     white-space: nowrap;
-    border: solid rgb(0, 0, 190) 2px;
+    border: solid #0e182b;
 }
 
 
 .sidebar li.ativo a {
-    background-color: #1978e4;
+    background-color: #0c3d75;
 }
 
 li {
@@ -203,10 +203,11 @@ a {
 } */
 
 .content {
-    width: 75%;
+    width: 90%;
     padding-left: 47px;
     padding-right: 47px;
     margin-left: 249px;
+    align-content: center;
 }
 
 .header-content {
@@ -354,9 +355,9 @@ a {
 
 .cadastro_viagem a{
     color: white;
-    padding: 5px;
-    background-color: rgb(1, 15, 91);
-    border: solid blue 1px;
+    padding: 10px;
+    background-color: #080e19;
+    border: solid rgb(3, 3, 90) 1px;
     border-radius: 8px;
     margin: 10px;
 }
@@ -371,7 +372,7 @@ a {
     width: 50%;
     padding: 8px;
     border-radius: 8px;
-    border: solid rgb(1, 15, 91) 2px;
+    border: solid #080e19 2px;
 }
 
 .filtro select {
@@ -379,13 +380,13 @@ a {
     border-color: none;
     padding: 8px;
     border-radius: 8px;
-    border: solid rgb(1, 15, 91) 2px;
+    border: solid #080e19 2px;
     background-color: white;
 }
 
 .filtro input:focus, .filtro select:focus {
     outline: 1px solid blue;
-    border: 1px solid rgb(1, 15, 91);
+    border: 1px solid #080e19;
 }
 
 .container-registro {
@@ -408,7 +409,7 @@ thead th {
 }
 
 thead {
-    background-color: rgb(1, 15, 91);
+    background-color: #080e19;
     color: white;
     height: 16px;
 }
@@ -422,20 +423,41 @@ td {
     text-align: center;
     padding: 20px;
     background-color: white;
-    border-block-end: solid rgb(1, 15, 91) 1.6px;
+    border-block-end: solid #080e19 1.6px;
 }
 
-.container-perfil {
-    background-color: white;
-    width: 850px;
+.container-perfil { 
+    width: 100%;
+    height: 70%;
+    align-self: center;
+    align-content: center;
 }
 
 .informacoes {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding-top: 92px;
-    padding-bottom: 92px;
+    gap: 15px;
+}
+
+.informacoes button {
+    display: flex;
+    color: white;
+    padding: 12px;
+    background-color: #080e19;
+    border: solid rgb(3, 3, 75) 2px;
+    border-radius: 10px;
+}
+
+.informacoes input {
+    display: flex;
+    color: white;
+    padding: 12px 100px;
+    background-color: rgb(251, 251, 255);
+    border: solid rgb(196, 196, 255) 2px;
+    border-radius: 15px;
+    align-self: center;
+    margin: 10px;
 }
 
 .info-nome-email {
