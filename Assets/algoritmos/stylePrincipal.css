@@ -110,6 +110,128 @@ html {
     opacity: 30%;
 }
 
+.solucao {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 30px;
+}
+
+.titulo-solucao h1 {
+    margin: 0;
+}
+
+.titulo-solucao p {
+    font-size: 15px;
+    width: 800px;
+    opacity: 70%;
+}
+
+.grade {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: #FBFCFD;
+    border: 1px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 20px;
+    width: 300px;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    text-align: start;
+}
+
+.icone {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 24px;
+}
+
+.icone img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 24px;
+    line-height: 1.3;
+}
+
+.card p {
+    font-size: 14px;
+    color: #4b5563;
+    line-height: 1.5;
+}
+
+
+
+.banner {
+    width: 73%;
+    background: linear-gradient(135deg, #002b5c 30%, #001224 100%);
+    border-radius: 16px;
+    padding: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #ffffff;
+    border: 1px solid #1e3a8a;
+    text-align: start;
+    margin-bottom: 40px;
+}
+
+.info-banner {
+    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.info-banner h3 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.sub-banner {
+    font-size: 13px;
+    color: #38bdf8;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: block;
+}
+
+.info-banner p {
+    font-size: 11px;
+    margin: 0;
+    color: #94a3b8;
+}
+
+.botao {
+    background: linear-gradient(90deg, #2563eb 0%, #0ea5e9 100%);
+    color: #ffffff;
+    border: none;
+    padding: 15px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+}
+
+
 .missao1{
         display: flex;
         gap: 3px;
@@ -136,7 +258,7 @@ html {
 }
 
 .espaco-titulo {
-    background-color: #4883c79c;
+    background-color: #D7E2FF;
     height: 40px;
     width: 300px;
     border-radius: 20px;
@@ -218,8 +340,8 @@ html {
 }
 
 .divisor {
-    border-top: 1px solid rgb(154, 151, 167);
-    width: 70%;
+    border-top: 1px solid #ccc;
+    width: 80%;
     margin: 20px auto;
 }
 
