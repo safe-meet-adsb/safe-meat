@@ -119,6 +119,10 @@ html {
     gap: 30px;
 }
 
+.titulo-solucao {
+    text-align: center;
+}
+
 .titulo-solucao h1 {
     margin: 0;
 }
@@ -231,10 +235,9 @@ html {
     box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
 }
 
-
 .missao1{
         display: flex;
-        gap: 3px;
+        gap: 25px;
         justify-content: center;
         align-items: center;
         flex-direction: column;
@@ -274,7 +277,7 @@ html {
     align-items: stretch;
     gap: 30px;
     width: 80%;
-    margin-top: 30px;
+    margin-top: 15px;
 }
 
 .valores {
@@ -294,16 +297,18 @@ html {
     margin: 20px ;
     color: black;
     /* background-color: #1978E4; */
-    font-size: 15px;
+    font-size: 20px;
     border-radius: 12px;
     text-align: center;
+    margin: 15px 0 10px 0;
 }
 
 .valores p {
     max-width: 90%;
     margin: 5px auto;
-    font-size: 11px;
+    font-size: 12px;
     text-align: center;
+    opacity: 70%;
 }
 
 .valores .img1 {
@@ -352,16 +357,26 @@ html {
     flex-direction: column;
     height: 600px;
     width: 100%;
+    margin-top: 40px;
  }
 
  .sobre-geral{
     display: flex;
     flex-direction: row;
-    height: 500px;
-    width: 90%;
-    align-items: center;
-    align-self: center;
+    align-items: first baseline;
     justify-content: space-between;
+    gap: 150px;
+    margin-top: 40px;
+ }
+
+ .equipe {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+ }
+
+  .equipe h2 {
+    margin: 0;
  }
 
  .fotos{
@@ -370,6 +385,7 @@ html {
     align-items: center;
     gap: 30px;
     flex-wrap: wrap;
+    row-gap: 0px;
     flex-direction: row;
     height: 450px;
     width: 600px;
@@ -415,8 +431,8 @@ html {
     justify-content: center;
     flex-direction: column;
     align-items: center;
-    height: 350px;
-    width: 330px;
+    height: 400px;
+    width: 400px;
     background-color: #FBFCFD;
     border: 1px solid #808080;
     border-radius: 15px;
