@@ -4,19 +4,19 @@
 
 ## 📋 Sobre o projeto
 
-O **SafeMeat** é um projeto desenvolvido para acompanhar as condições de temperatura durante o transporte de carnes.
+O **SafeMeat** é um projeto desenvolvido para acompanhar as condições de temperatura e umidade relativa do ar durante a cadeia do frio de carnes bovinas.
 
-A solução tem como foco o monitoramento do **baú frigorífico ou contêiner refrigerado**, acompanhando a carga desde o **fornecedor ou marca** até a chegada ao **mercado**.
+A solução tem como foco o monitoramento do **armazém, baú frigorífico (transporte) e geladeiras**, acompanhando a carga desde o **fornecedor ou marca** até a chegada ao **mercado**.
 
 O caminhão utilizado no transporte não é necessariamente controlado pela SafeMeat. O principal objetivo do sistema é monitorar as condições do ambiente refrigerado onde os produtos estão armazenados.
 
 ## 🎯 Objetivo
 
-- 🌡️ Monitorar a temperatura do baú frigorífico;
+- 🌡️ Monitorar a temperatura e umidade relativa do ar nos ambientes;
 - 📡 Coletar dados por meio de sensores;
 - 💾 Registrar e armazenar as leituras realizadas;
 - 📊 Apresentar os dados em um dashboard;
-- ⚠️ Identificar temperaturas fora dos limites definidos;
+- ⚠️ Identificar temperaturas e umidades fora dos limites definidos;
 - 🚨 Gerar alertas para alterações relevantes;
 - 🚚 Acompanhar a carga entre o fornecedor e o mercado.
 
@@ -56,14 +56,11 @@ monitorando        │
 ### 🏭 Fornecedor ou Marca
 Responsável pelo fornecimento dos produtos que serão transportados.
 
-### 🥩 Produto
-Representa os tipos de carne transportados e suas respectivas faixas de temperatura.
-
-### ❄️ Baú Frigorífico
-Principal elemento físico monitorado pela SafeMeat. É o ambiente onde a carga permanece durante o transporte.
+### ❄️ Ambiente
+Principal elemento físico monitorado pela SafeMeat.
 
 ### 🌡️ Sensor
-Responsável por realizar as leituras de temperatura dentro do baú frigorífico.
+Responsável por realizar as leituras de temperatura e umidade dentro dos ambientes.
 
 ### 🚚 Transporte
 Representa o deslocamento da carga entre o fornecedor e o mercado.
@@ -81,12 +78,10 @@ Recebe, armazena, analisa e apresenta os dados coletados pelos sensores.
 - Monitoramento da temperatura e umidade;
 - Registro das leituras dos sensores;
 - Histórico de temperaturas;
+- Histórico de umidades;
 - Identificação de valores fora do limite;
 - Geração de alertas;
 - Dashboard para visualização das informações;
-- Cadastro de fornecedores;
-- Cadastro de produtos;
-- Cadastro de mercados;
 - Controle dos baús frigoríficos;
 - Acompanhamento dos transportes;
 - Indicadores relacionados a possíveis perdas e economia.
@@ -100,19 +95,6 @@ Exemplos:
 - Valor total da carga;
 - Prejuízo estimado por perda de produtos;
 - Economia gerada pelo monitoramento;
-- Custo do sistema de monitoramento;
-- Economia líquida;
-- Retorno sobre investimento (ROI).
-
-## 🗄️ Estrutura do banco de dados
-
-Atualmente, a estrutura do projeto considera as seguintes entidades:
-
-```text
-Em construção🏗️
-```
-
-> No estágio atual do projeto, a estrutura não pode ter o uso de `FOREIGN KEY`.
 
 ## 🚫 Fora do escopo
 
@@ -133,6 +115,7 @@ Tecnologias previstas ou utilizadas no desenvolvimento:
 - HTML
 - CSS
 - JavaScript
+- NodeJS
 - MySQL
 - Sensores de temperatura
 - Dashboard para visualização dos dados
@@ -160,20 +143,17 @@ O projeto pode apresentar limitações relacionadas a:
 
 ## 👨‍💻 Desenvolvido por
 
-**Adrian Patrício da Silva**
+**Davi Augusto**
 
-**Brian Joel Duran Villca**
+**Daniel Ferreira**
 
-**Dayvid José da Silva Dias**
+**Gustavo Henrique**
 
-**Gabriel Alexander Lucena de Oliveira dos Santos**
+**Gustavo Weslley**
 
-**Gustavo Cerqueira Fernandes**
+**Lucas Corrêa**
 
-**João Pedro Sakamoto Murata Hashimoto**
-
-**Thiago Yashimura Torres**
-
+**Raquel dos Anjos**
 
 Projeto acadêmico desenvolvido para fins educacionais.
 
