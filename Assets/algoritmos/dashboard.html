@@ -12,7 +12,7 @@
 <body>
 
     <div class="conteiner">
-       <div class="sidebar">
+        <div class="sidebar">
             <div class="logo">
                 <span class="parte-logo-1">SAFE</span>
                 <span class="parte-logo-2">MEAT</span>
@@ -20,7 +20,8 @@
             <nav>
                 <ul>
                     <li>
-                        <a class="caminho_nav" href="dashboard.html" style="background-color: rgb(0, 0, 190);"><img src="img/dashboard.svg" alt="">Dashboard</a>
+                        <a class="caminho_nav" href="dashboard.html" style="background-color: rgb(0, 0, 190);"><img
+                                src="img/dashboard.svg" alt="">Dashboard</a>
                     </li>
                     <li>
                         <a class="caminho_nav" href="registros.html"><img src="img/registros.svg" alt="">Registros</a>
@@ -31,7 +32,7 @@
                     <li>
                         <a class="caminho_nav" href="viagens.html"><img src="img/viagens.svg" alt="">Viagens</a>
                     </li>
-                    
+
                     <div class="horas-perfil">
                         <a href="perfil.html"> <img src="img/user_white.svg" width="40px" alt="">Perfil</a>
                     </div>
@@ -42,18 +43,19 @@
         <div class="content">
             <div class="header-content">
                 <div class="titulo_dash">
-                    <h1>OVERVIEW (24hrs)</h1>
+                    <h1>OVERVIEW</h1>
                     <span>Olá, Brandão!</span>
                 </div>
             </div>
 
+            <div class="indicador-span">
+                <span>Os indicadores são atualizados em tempo real</span>
+            </div>
             <div class="card-conteiner">
                 <a href="registros.html">
                     <div class="card card-critico">
                         <span class="titulo">Ambientes Críticos</span>
                         <h1>2</h1>
-                        <span>Temperatura: abaixo de -2 °C ou acima de 6 °C. Umidade: abaixo de 80% ou acima de
-                            97%.</span>
                     </div>
                 </a>
 
@@ -61,24 +63,53 @@
                     <div class="card card-atencao">
                         <span class="titulo">Ambientes em atenção</span>
                         <h1>6</h1>
-                        <span>Temperatura: -2 °C a 0 °C | Umidade: 80% a 85% ou 95% a 97%</span>
                     </div>
                 </a>
 
-                <div class="card card-atencao">
-                    <span>Ambiente com maior quantidade de alertas</span>
-                    <h1>GEL-01</h1>
+                <div class="card card-ideal">
+                    <span class="titulo">Ambientes dentro do ideal</span>
+                    <h1>6</h1>
                 </div>
+
+                <div class="card card-total">
+                    <span class="titulo">Total de Ambientes monitorados</span>
+                    <h1>6</h1>
+                </div>
+
             </div>
 
             <div class="container-chart">
                 <div class="chart-container">
-                    <h4>Horários com alertas críticos de Temperatura</h4>
-                    <canvas id="chartTemperatura"></canvas>
+                    <h4>Ambientes com mais alertas críticos semanal</h4>
+                    <canvas id="chartAmbiente"></canvas>
                 </div>
                 <div class="chart-container-2">
-                    <h4>Horários com alertas críticos de Umidade </h4>
-                    <canvas id="chartUmidade"></canvas>
+                    <h4>Horários com maior concentração de alertas semanal </h4>
+                    <canvas id="chartAlerta"></canvas>
+                </div>
+            </div>
+
+            <div class="legenda-container">
+                <div class="box-legenda">
+                    <div class="referencia">
+                        <img src="img/alertas.svg" alt="alerta" width="20px">
+                        <h2>Faixas de referência</h2>
+                    </div>
+                    <div class="info-legenda">
+                        <h2 class="legenda-ideal">Ideal</h2>
+                        <span>Temperatura: 0 a 4°C</span>
+                        <span>Umidade: 85 a 95%</span>
+                    </div>
+                    <div class="info-legenda">
+                        <h2 class="legenda-atencao">Atenção</h2>
+                        <span>Temperatura: 4,1 a 6°C ou 0 a -2°C</span>
+                        <span>Umidade: 80 a 84,9% ou 95,1 a 97%</span>
+                    </div>
+                    <div class="info-legenda">
+                        <h2 class="legenda-critico">Crítico</h2>
+                        <span>Temperatura: acima de 6°C ou abaixo de -2°C</span>
+                        <span>Umidade: acima de 97% ou abaixo de 80%</span>
+                    </div>
                 </div>
             </div>
 
@@ -89,21 +120,20 @@
 
 </body>
 <script>
-    const chartTemperatura = document.getElementById('chartTemperatura');
-    const chartUmidade = document.getElementById('chartUmidade');
+    const chartAmbiente = document.getElementById('chartAmbiente');
+    const chartAlerta = document.getElementById('chartAlerta');
 
-    new Chart(chartTemperatura, {
+    new Chart(chartAmbiente, {
         type: 'bar',
         data: {
-            labels: ['12:00',
-                '13:00',
-                '14:00',
-                '15:00',
-                '16:00',
-                '17:00'],
+            labels: ['GELADEIRA-1',
+                'ARMAZEM-1',
+                'GELADEIRA-2',
+                'VEÍCULO-1',
+                'GELADEIRA-3'],
             datasets: [{
-                label: 'Temperatura',
-                data: [2, 5, 10, 1, 4, 8],
+                label: 'Alertas',
+                data: [10, 7, 6, 5, 1],
                 backgroundColor: 'rgb(255,44,44)',
                 borderColor: 'rgb(255,44,44)',
                 borderWidth: 1
@@ -119,8 +149,8 @@
         }
     });
 
-    new Chart(chartUmidade, {
-        type: 'bar',
+    new Chart(chartAlerta, {
+        type: 'line',
         data: {
             labels: ['12:00',
                 '13:00',
@@ -129,8 +159,8 @@
                 '16:00',
                 '17:00'],
             datasets: [{
-                label: 'Umidade',
-                data: [0, 0, 2, 4, 1, 0],
+                label: 'Alertas',
+                data: [2, 0, 2, 4, 1, 5],
                 backgroundColor: 'rgb(15,82,186)',
                 borderColor: 'rgb(15,82,186)',
                 borderWidth: 1
