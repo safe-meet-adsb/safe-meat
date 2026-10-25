@@ -478,16 +478,6 @@ html {
     justify-content: center;
 }
 
-.safe {
-    color: #278bd8;
-    font-weight: 300;
-}
-
-.meat {
-    color: #e21b23;
-    font-weight: bold;
-}
-
 /* Menu de navegação */
 .menu {
     display: flex;
@@ -555,16 +545,6 @@ html {
     margin-bottom: 12px;
 }
 
-.safe {
-    color: #278bd8;
-    font-weight: normal;
-}
-
-.meat {
-    color: #e21b23;
-    font-weight: bold;
-}
-
 /* Descrição */
 .footer-info p {
     font-size: 11px;
@@ -620,21 +600,3 @@ html {
     margin: 0;
 }
 
-/* Ajuste para telas menores */
-@media (max-width: 650px) {
-
-    .footer-conteudo {
-        flex-direction: column;
-        gap: 30px;
-    }
-
-    .footer-info {
-        width: 100%;
-    }
-
-    .footer-final {
-        flex-direction: column;
-        gap: 12px;
-    }
-
-}
