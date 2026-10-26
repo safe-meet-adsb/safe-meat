@@ -358,7 +358,7 @@ a {
 .cadastro_viagem a {
     color: white;
     padding: 10px;
-    background-color: #080e19;
+    background-color: rgb(1, 15, 91);
     border: solid rgb(3, 3, 90) 1px;
     border-radius: 8px;
     margin: 10px;
@@ -374,7 +374,7 @@ a {
     width: 50%;
     padding: 8px;
     border-radius: 8px;
-    border: solid #080e19 2px;
+    border: solid rgb(1, 15, 91) 2px;
 }
 
 .filtro select {
@@ -382,14 +382,14 @@ a {
     border-color: none;
     padding: 8px;
     border-radius: 8px;
-    border: solid #080e19 2px;
+    border: solid rgb(1, 15, 91) 2px;
     background-color: white;
 }
 
 .filtro input:focus,
 .filtro select:focus {
     outline: 1px solid blue;
-    border: 1px solid #080e19;
+    border: 1px solid rgb(1, 15, 91);
 }
 
 .container-registro {
@@ -412,7 +412,7 @@ thead th {
 }
 
 thead {
-    background-color: #080e19;
+    background-color: rgb(1, 15, 91);
     color: white;
     height: 16px;
 }
@@ -426,7 +426,7 @@ td {
     text-align: center;
     padding: 20px;
     background-color: white;
-    border-block-end: solid #080e19 1.6px;
+    border-block-end: solid rgb(1, 15, 91) 1.6px;
 }
 
 .container-perfil { 
