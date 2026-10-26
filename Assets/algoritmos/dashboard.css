@@ -455,12 +455,13 @@ td {
 
 .informacoes input {
     display: flex;
-    color: white;
+    color: black;
     padding: 12px 100px;
     background-color: rgb(251, 251, 255);
     border: solid rgb(196, 196, 255) 2px;
     border-radius: 15px;
     align-self: center;
+    align-items: center;
     margin: 10px;
 }
 
