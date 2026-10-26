@@ -291,6 +291,7 @@ Desafio: exiba somente sensores com pelo menos 2 leituras fora desses intervalos
 
 
 Dicas: 
+Faz a soma - SUM() 
 COUNT()
 Calcular a média de temperatura - AVG()
 Agrupar os resultados por ambiente ou empresa - GROUP BY
