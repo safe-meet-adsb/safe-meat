@@ -103,6 +103,7 @@ CREATE TABLE viagem (
 	id INT PRIMARY KEY AUTO_INCREMENT,
 	origem VARCHAR(45) 	NOT NULL,
 	destino VARCHAR(45) NOT NULL,
+    data_hora DATETIME DEFAULT CURRENT_TIMESTAMP,
 	fk_veiculo INT NOT NULL,
 	CONSTRAINT fk_viagem_veiculo FOREIGN KEY (fk_veiculo) REFERENCES veiculo(id)
 );
@@ -232,69 +233,21 @@ INSERT INTO alerta (nivel_severidade, fk_leitura_sensor) VALUES
     ('Alerta Amarelo', 17);
 
 /* CASE PARA PRATICA
-1. Sensores por ambiente e quantidade de alertas
-Mostre o nome de cada ambiente, a quantidade de sensores instalados nele e a quantidade de alertas registrados para esses sensores. Ordene pela quantidade de sensores, do maior para o menor.
+1 - Listar ambientes
+Mostre o nome e o tipo de todos os ambientes cadastrados.
 
-Tabelas: ambiente, sensor, leitura_sensor, alerta.
+2 - Filtrar umidade e temperatura
+Precisamos descobrir quais ambientes estão com umidade e temperatura acima ou abaixo do esperado
+Mostre as leituras que possuem umidade superior a 95% e inferior a  80%e temperatura superior que 6 e menor que -2.
 
-Desafio: ambientes sem sensores também devem aparecer.
+3 - Ordenar temperaturas
+Mostre todas as leituras ordenadas da menor para a maior temperatura.
 
+4 - Filtrar viagens
+Mostre todas as viagens que saíram do Frigorífico Boi Forte.
 
+5 - Contar sensores
+Descubra quantos sensores estão cadastrados usando COUNT().
 
-
-2. Empresas com mais sensores cadastrados
-Mostre o nome fantasia de cada empresa e a quantidade total de sensores associados aos seus ambientes. Exiba primeiro as empresas com mais sensores.
-
-Tabelas: empresa, ambiente, sensor.
-
-Desafio: mostre somente empresas que possuem pelo menos 2 sensores.
-
-
-
-
-3. Média de temperatura por ambiente
-Mostre o nome do ambiente e a média das temperaturas registradas pelos sensores instalados nele. Ordene da maior média para a menor.
-
-Tabelas: ambiente, sensor, leitura_sensor.
-
-Desafio: exiba apenas ambientes cuja média de temperatura seja superior a 4 °C.
-
-
-
-
-4. Ranking de ambientes com mais alertas críticos
-Mostre o nome do ambiente e a quantidade de alertas do tipo Crítico - Quebra de Frio associados às suas leituras. Ordene do maior para o menor número de alertas.
-
-Tabelas: ambiente, sensor, leitura_sensor, alerta.
-
-Desafio: exiba apenas ambientes com pelo menos 1 alerta crítico.
-
-
-
-
-5. Quantidade de viagens por veículo
-Mostre a placa de cada veículo e quantas viagens ele realizou. Ordene pela quantidade de viagens, da maior para a menor.
-
-Tabelas: veiculo, viagem.
-
-Desafio: mostre também quantos destinos diferentes cada veículo atendeu.
-
-
-
-
-6. Sensores com leituras fora do padrão
-Mostre o número de série de cada sensor e a quantidade de leituras que estão fora dos intervalos definidos para o teste: temperatura entre 0 °C e 4 °C e umidade entre 85% e 90%.
-
-Tabelas: sensor, leitura_sensor.
-
-Desafio: exiba somente sensores com pelo menos 2 leituras fora desses intervalos, ordenados pela maior quantidade.
-
-
-Dicas: 
-COUNT()
-Calcular a média de temperatura - AVG()
-Agrupar os resultados por ambiente ou empresa - GROUP BY
-Filtrar grupos pela quantidade ou média	- HAVING
-Ordenar do maior para o menor - ORDER BY ... DESC
-Manter ambientes sem sensores ou leituras - LEFT JOIN
-*/
+6 - Consultar endereços
+Mostre a cidade e o estado dos endereços cadastrados. */
