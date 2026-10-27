@@ -182,23 +182,23 @@ CREATE TABLE alerta (
 );
     
     SELECT * FROM leitura_sensor;
+    
+-- LISTA SELECT DEMONSTRATIVO
+-- 1. Quantidade geral de sensores cadastrados
+SELECT COUNT(*) AS 'Quantidade geral de Sensores' FROM sensor;
 
-/* CASE PARA PRATICA
-1 - Listar ambientes
-Mostre o nome e o tipo de todos os ambientes cadastrados.
+-- 2. Quantidade de sensores por ambiente
+SELECT ambiente.nome AS 'Ambiente',
+COUNT(*) AS 'Quantidade de sensores'
+FROM sensor JOIN ambiente
+ON fk_ambiente = ambiente.id
+GROUP BY fk_ambiente;
 
-2 - Filtrar umidade e temperatura
-Precisamos descobrir quais ambientes estão com umidade e temperatura acima ou abaixo do esperado
-Mostre as leituras que possuem umidade superior a 95% e inferior a  80%e temperatura superior que 6 e menor que -2.
-
-3 - Ordenar temperaturas
-Mostre todas as leituras ordenadas da menor para a maior temperatura.
-
-4 - Filtrar viagens
-Mostre todas as viagens que saíram do Frigorífico Boi Forte.
-
-5 - Contar sensores
-Descubra quantos sensores estão cadastrados usando COUNT().
-
-6 - Consultar endereços
-Mostre a cidade e o estado dos endereços cadastrados. */
+-- 3. Temperatura e umidade média por ambiente
+SELECT ambiente.nome AS 'ambiente',
+ROUND(AVG(temperatura)) AS 'temperatura média',
+ROUND(AVG(umidade)) AS 'umidade média'
+FROM ambiente JOIN sensor
+ON fk_ambiente = ambiente.id
+JOIN leitura_sensor ON fk_sensor = sensor.id
+GROUP BY fk_ambiente, fk_sensor;
