@@ -195,9 +195,9 @@ ON fk_ambiente = ambiente.id
 GROUP BY fk_ambiente;
 
 -- 3. Temperatura e umidade média por ambiente
-SELECT ambiente.nome AS 'ambiente',
-ROUND(AVG(temperatura)) AS 'temperatura média',
-ROUND(AVG(umidade)) AS 'umidade média'
+SELECT ambiente.nome AS 'Ambiente',
+ROUND(AVG(temperatura)) AS 'Temperatura média',
+ROUND(AVG(umidade)) AS 'Umidade média'	
 FROM ambiente JOIN sensor
 ON fk_ambiente = ambiente.id
 JOIN leitura_sensor ON fk_sensor = sensor.id
