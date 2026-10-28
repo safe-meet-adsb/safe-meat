@@ -160,7 +160,6 @@ INSERT INTO sensor (numero_serie, ativo, fk_ambiente) VALUES
     ('SM0000000006', 1, 6),
     ('SM0000000007', 0, 7);
 
-
 -- 9. DADOS E LEITURA COLETADOS PELOS SENSORES : dados recebidos pelo sensor
 
 CREATE TABLE leitura_sensor (
@@ -172,39 +171,6 @@ CREATE TABLE leitura_sensor (
     CONSTRAINT fk_leitura_sensor FOREIGN KEY (fk_sensor) REFERENCES sensor(id)
 );
 
--- Inserção das leituras 
-INSERT INTO leitura_sensor
-    (data_hora, temperatura, umidade, fk_sensor)
-VALUES
-    -- Leituras dentro do padrão
-    ('2026-10-22 09:15:00',  2.00, 87.00, 3),
-    ('2026-10-22 09:15:00',  3.20, 89.00, 3),
-    ('2026-10-22 09:15:00',  1.50, 86.00, 4),
-    ('2026-10-22 09:15:00',  3.80, 90.00, 4),
-    ('2026-10-22 09:15:00',  2.50, 88.00, 3),
-    ('2026-10-22 09:15:00',  0.50, 85.00, 4),
-
-    -- Temperatura acima do padrão
-    ('2026-10-22 09:30:00',  5.50, 87.00, 3),
-    ('2026-10-22 09:30:00',  8.00, 89.00, 4),
-    ('2026-10-22 09:30:00', 12.00, 86.00, 3),
-
-    -- Temperatura abaixo do padrão
-    ('2026-10-22 09:45:00', -2.00, 88.00, 4),
-    ('2026-10-22 09:45:00', -5.00, 87.00, 3),
-
-    -- Umidade abaixo do padrão
-    ('2026-10-22 10:00:00',  2.50, 75.00, 3),
-    ('2026-10-22 10:00:00',  3.00, 60.00, 4),
-
-    -- Umidade acima do padrão
-    ('2026-10-22 10:15:00',  2.00, 93.00, 3),
-    ('2026-10-22 10:15:00',  3.50, 97.00, 4),
-
-    -- Temperatura e umidade fora do padrão
-    ('2026-10-22 10:30:00', 10.00, 95.00, 3),
-    ('2026-10-22 10:30:00', -3.00, 70.00, 4);
-
 -- 10. HISTÓRICO DE ALERTAS (QUEBRA DA CADEIA DO FRIO) : dados capturados pelo sensor
 
 CREATE TABLE alerta (
@@ -214,40 +180,25 @@ CREATE TABLE alerta (
     fk_leitura_sensor INT NOT NULL,
     CONSTRAINT fk_alerta_leitura FOREIGN KEY (fk_leitura_sensor) REFERENCES leitura_sensor(id)
 );
+    
+    SELECT * FROM leitura_sensor;
+    
+-- LISTA SELECT DEMONSTRATIVO
+-- 1. Quantidade geral de sensores cadastrados
+SELECT COUNT(*) AS 'Quantidade geral de Sensores' FROM sensor;
 
--- inserção dos alertas
+-- 2. Quantidade de sensores por ambiente
+SELECT ambiente.nome AS 'Ambiente',
+COUNT(*) AS 'Quantidade de sensores'
+FROM sensor JOIN ambiente
+ON fk_ambiente = ambiente.id
+GROUP BY fk_ambiente;
 
-INSERT INTO alerta (nivel_severidade, fk_leitura_sensor) VALUES
-    ('Alerta Amarelo', 1),
-	('Alerta Amarelo', 2),
-    ('Alerta Amarelo', 7),
-    ('Crítico - Quebra de Frio', 8),
-    ('Alerta Amarelo', 11),
-    ('Alerta Amarelo', 13),
-    ('Crítico - Quebra de Frio', 15),
-    ('Crítico - Quebra de Frio', 16),
-    ('Alerta Amarelo', 9),
-    ('Crítico - Quebra de Frio', 3),
-    ('Crítico - Quebra de Frio', 5),
-    ('Alerta Amarelo', 6),
-    ('Alerta Amarelo', 17);
-
-/* CASE PARA PRATICA
-1 - Listar ambientes
-Mostre o nome e o tipo de todos os ambientes cadastrados.
-
-2 - Filtrar umidade e temperatura
-Precisamos descobrir quais ambientes estão com umidade e temperatura acima ou abaixo do esperado
-Mostre as leituras que possuem umidade superior a 95% e inferior a  80%e temperatura superior que 6 e menor que -2.
-
-3 - Ordenar temperaturas
-Mostre todas as leituras ordenadas da menor para a maior temperatura.
-
-4 - Filtrar viagens
-Mostre todas as viagens que saíram do Frigorífico Boi Forte.
-
-5 - Contar sensores
-Descubra quantos sensores estão cadastrados usando COUNT().
-
-6 - Consultar endereços
-Mostre a cidade e o estado dos endereços cadastrados. */
+-- 3. Temperatura e umidade média por ambiente
+SELECT ambiente.nome AS 'Ambiente',
+ROUND(AVG(temperatura)) AS 'Temperatura média',
+ROUND(AVG(umidade)) AS 'Umidade média'	
+FROM ambiente JOIN sensor
+ON fk_ambiente = ambiente.id
+JOIN leitura_sensor ON fk_sensor = sensor.id
+GROUP BY fk_ambiente, fk_sensor;
