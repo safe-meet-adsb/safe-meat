@@ -152,17 +152,16 @@
     });
 
     new Chart(chartAlerta, {
-        type: 'line',
+        type: 'bar',
         data: {
             labels: ['12:00',
-                '13:00',
-                '14:00',
-                '15:00',
+                '02:00',
                 '16:00',
-                '17:00'],
+                '17:00',
+                '13:00'],
             datasets: [{
                 label: 'Alertas',
-                data: [2, 0, 2, 4, 1, 5],
+                data: [20, 12, 9, 7, 5],
                 backgroundColor: 'rgb(15,82,186)',
                 borderColor: 'rgb(15,82,186)',
                 borderWidth: 1
