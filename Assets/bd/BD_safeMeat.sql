@@ -184,21 +184,21 @@ CREATE TABLE alerta (
     SELECT * FROM leitura_sensor;
     
 -- LISTA SELECT DEMONSTRATIVO
--- 1. Quantidade geral de sensores cadastrados
-SELECT COUNT(*) AS 'Quantidade geral de Sensores' FROM sensor;
 
--- 2. Quantidade de sensores por ambiente
+-- 1. Quantidade de sensores por ambiente
 SELECT ambiente.nome AS 'Ambiente',
 COUNT(*) AS 'Quantidade de sensores'
 FROM sensor JOIN ambiente
 ON fk_ambiente = ambiente.id
 GROUP BY fk_ambiente;
 
--- 3. Temperatura e umidade média por ambiente
+-- 2. Temperatura e umidade média por ambiente
 SELECT ambiente.nome AS 'Ambiente',
-ROUND(AVG(temperatura)) AS 'Temperatura média',
-ROUND(AVG(umidade)) AS 'Umidade média'	
+AVG(temperatura) AS 'Temperatura média',
+AVG(umidade) AS 'Umidade média'	
 FROM ambiente JOIN sensor
 ON fk_ambiente = ambiente.id
 JOIN leitura_sensor ON fk_sensor = sensor.id
 GROUP BY fk_ambiente, fk_sensor;
+
+SELECT * FROM leitura_sensor;
