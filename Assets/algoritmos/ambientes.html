@@ -47,21 +47,22 @@
                     <div class="filtro-ambiente">
                         <select id="">
                             <option disabled value="1">Selecione o tipo do ambiente</option>
-                            <option value="2">Geladeira (Gel)</option>
+                            <option value="2">Geladeira</option>
                             <option value="3">Armazém</option>
-                            <option value="4">Transporte</option>
+                            <option value="4">Veículo</option>
                         </select>
                         <select id="">
                             <option disabled value="1">Selecione o ambiente</option>
-                            <option value="2">GEL-01</option>
-                            <option value="3">GEL-02</option>
-                            <option value="4">GEL-03</option>
+                            <option value="2">GELADEIRA-01</option>
+                            <option value="3">GELADEIRA-02</option>
+                            <option value="4">GELADEIRA-03</option>
                         </select>
                         <select id="">
-                            <option value="1">24h</option>
+                            <option disabled value="1">Selecione o periodo</option>
+                            <option value="1">5min</option>
                             <option value="2">1hr</option>
-                            <option value="3">7 dias</option>
-                            <option value="4">30 dias</option>
+                            <option value="3">24hrs</option>
+                            <option value="4">7 dias</option>
                         </select>
                     </div>
                 </div>
@@ -164,7 +165,12 @@
             maintainAspectRatio: false,
             scales: {
                 y: {
-                    beginAtZero: true
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function (value) {
+                            return value + '°C';
+                        }
+                    }
                 }
             }
         }
