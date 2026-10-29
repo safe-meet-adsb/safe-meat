@@ -59,9 +59,9 @@
                         </select>
                         <select id="">
                             <option disabled value="1">Selecione o periodo</option>
+                            <option value="3">24hrs</option>
                             <option value="1">5min</option>
                             <option value="2">1hr</option>
-                            <option value="3">24hrs</option>
                             <option value="4">7 dias</option>
                         </select>
                     </div>
@@ -79,7 +79,7 @@
                     <h1>98%</h1>
                     <h6>Faixa ideal: 85% a 95%</h6>
                 </div>
-                <div class="card card-ambiente card-total">
+                <div class="card card-ambiente card-critico">
                     <span>Quantidade de alertas críticos</span>
                     <h1>1</h1>
                     <h6>(Nas últimas 24hrs)</h6>
@@ -188,7 +188,7 @@
             datasets: [
                 {
                     label: 'Umidade',
-                    data: [85, 95, 90, 91, 94, 98],
+                    data: [85, 88, 91, 94, 96, 98],
                     backgroundColor: 'rgb(15,82,186)',
                     borderColor: 'rgb(15,82,186)',
                     borderWidth: 1
