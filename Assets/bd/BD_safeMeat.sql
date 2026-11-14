@@ -2,6 +2,7 @@ CREATE DATABASE SafeMeat;
 
 USE SafeMeat;
 
+
 -- ATENÇÃO!!!!! Os dados cadastrados não são verdadeiros, apenas para testes e estudos
 
 -- 1. CADASTRO DA EMPRESA / MARCA : receber dados da empresa /  marca que vai comprar nosso produto
