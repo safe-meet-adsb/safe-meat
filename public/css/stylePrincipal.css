@@ -14,7 +14,7 @@ html {
     gap: 5px;
     justify-content: center;
     align-items: center;
-    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 22, 119, 0.40)), url(img/fundoEscuroHero.png);
+    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 22, 119, 0.40)), url(../assets/imgs/fundoEscuroHero.png);
     background-size: cover;
     flex-direction: column;
     color: white;
@@ -316,7 +316,7 @@ html {
     height: 55%;
     object-fit: contain;
     object-position: center;
-    background-image: url('img/blindagem.jpeg');
+    background-image: url('../assets/imgs/blindagem.jpeg');
     background-size: cover;
     background-position: center;
     border-radius: 18px;
@@ -327,7 +327,7 @@ html {
     height: 55%;
     object-fit: contain;
     object-position: center;
-    background-image: url('img/seguranca.jpeg ');
+    background-image: url('../assets/imgs/seguranca.jpeg ');
     background-size: cover;
     background-position: center;
     border-radius: 18px;
@@ -338,7 +338,7 @@ html {
     height: 55%;
     object-fit: contain;
     object-position: center;
-    background-image: url('img/mitigacao.jpeg');
+    background-image: url('../assets/imgs/mitigacao.jpeg');
     background-size: cover;
     background-position: center;
     border-radius: 18px;

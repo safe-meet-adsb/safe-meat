@@ -6,84 +6,67 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>AquaTech | Login</title>
+    <title>SafeMeat | Login</title>
 
     <script src="./js/sessao.js"></script>
 
-    <link rel="stylesheet" href="./css/estilo.css">
-    <link rel="icon" href="./assets/icon/favicon2.ico">
+    <link rel="stylesheet" href="css/styleCadastro.css">
     <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
 </head>
 
 <body>
 
-    <!--Header-->
+    <div class="div-foto"></div>
 
-    <div class="header">
-        <div class="container">
-            <h1 class="titulo">AquaTech</h1>
-            <ul class="navbar">
-                <li>
-                    <a href="index.html">Inicial</a>
-                </li>
-                <li>
-                    <a href="simulador.html">Simulador</a>
-                </li>
-                <li>|</li>
-                <li class="agora">
-                    <a href="#">Login</a>
-                </li>
-                <li>
-                    <a href="cadastro.html">Cadastro</a>
-                </li>
-            </ul>
+    <div class="div-formulario">
+        <div class="div-titulo">
+            <h2>Bem vindo ao SafeMeat</h2>
+            <h4>Preencha seu e-mail e sua senha para acessar sua conta.</h4><br>
+        </div>
+
+        <div class="div-campos">
+            <label for="ipt_email" class="label-inputs">Login</label><br>
+            <input type="text" id="ipt_email" placeholder="Login" class="ipt-info"><br>
+
+            <label for="ipt_senha" class="label-inputs">Senha</label><br>
+            <input type="password" id="ipt_senha" placeholder="Digite sua senha" class="ipt-info"><br>
+
+            <button onclick="login()">Entrar</button>
+            <p class="p-entrar"></p><a id="esqueceu_senha" style="color: #1978E4;">Esqueceu a senha?</a><br>
+
+            <a href="cadastro.html"><button onclick="criar_conta()">Criar uma conta</button></a>
+
         </div>
     </div>
-
-
-    <div class="login">
-        <div class="alerta_erro">
-            <div class="card_erro" id="cardErro">
-                <span id="mensagem_erro"></span>
-            </div>
-        </div>
-        <div class="container">
-            <div class="card card-login">
-                <h2>Olá de volta!</h2>
-                <div class="formulario">
-                    <div class="campo">
-                        <span>E-mail:</span>
-                        <input id="email_input" type="text" placeholder="Login">
-                    </div>
-                    <div class="campo">
-                        <span>Senha:</span>
-                        <input id="senha_input" type="password" placeholder="******">
-                    </div>
-                    <button class="botao" onclick="entrar()">Entrar</button>
-                </div>
-
-                <div id="div_aguardar" class="loading-div">
-                    <img src="./assets/circle-loading.gif" id="loading-gif">
-                </div>
-
-                <div id="div_erros_login"></div>
-            </div>
-        </div>
-    </div>
-
-    <!--footer inicio-->
-    <div class="footer">
-        <div class="container">
-            <h4>Feito com amor por aluno &hearts; SPTech &copy; 2023-2026</h4>
-        </div>
-    </div>
-    <!--footer fim-->
 
 </body>
 
 </html>
 
 <script>
+
+    let email = 'safemeat@gmail.com'
+    let senha = 'safemeat123'
+    let tentativas = 3
+
+    function login() {
+        let email_inserido = ipt_email.value
+        let senha_inserida = ipt_senha.value
+
+        if (tentativas > 0) {
+            if (email == email_inserido && senha == senha_inserida) {
+                window.location.href = "../dashboard.html";
+            } else {
+                alert('Email ou senha invalida')
+                tentativas--
+            }
+        } else {
+            alert('Bloqueado!')
+        }
+    }
 
 
     function entrar() {
