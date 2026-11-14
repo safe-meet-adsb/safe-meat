@@ -121,7 +121,7 @@ a {
 }
 
 .div-foto {
-    background-image: url(../img/background_cadastro.png);
+    background-image: url(../assets/imgs/background_cadastro.png);
     width: 40%;
     background-size: cover;
     background-position: center;
