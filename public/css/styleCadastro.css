@@ -126,3 +126,21 @@ a {
     background-size: cover;
     background-position: center;
 }
+
+.loading-div {
+    width: 50px;
+    display: none;
+}
+
+.loading-div img {
+    height: 50px;
+    width: 50px;
+}
+
+.card-erro {
+    display: none;
+    padding: 10px;
+    background-color: #e47e7e;
+    border-radius: 8px;
+    justify-content: center;
+}
