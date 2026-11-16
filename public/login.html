@@ -45,7 +45,7 @@
             </div>
 
             <button onclick="entrar()">Entrar</button>
-            <p class="p-entrar"></p><a id="esqueceu_senha" style="color: #1978E4;">Esqueceu a senha?</a><br>
+            <hr>
 
             <a href="cadastro.html"><button>Criar uma conta</button></a>
 
@@ -67,7 +67,7 @@
 
         if (emailVar == "" || senhaVar == "") {
             cardErro.style.display = "block"
-            mensagem_erro.innerHTML = "(Mensagem de erro para todos os campos em branco)";
+            msg_error.innerHTML = "Todos os campos devem ser preenchidos.";
             finalizarAguardar();
             return false;
         }
