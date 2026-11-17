@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil | SafeMeat</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="conteiner">
+        <div class="sidebar">
+            <div class="logo">
+                <span class="parte-logo-1">SAFE</span>
+                <span class="parte-logo-2">MEAT</span>
+            </div>
+            <nav>
+                <ul>
+                    <li>
+                        <a class="caminho_nav" href="dashboard.html"><img src="../assets/imgs/dashboard.svg" alt="">Dashboard</a>
+                    </li>
+                    <li>
+                        <a class="caminho_nav" href="registros.html"><img src="../assets/imgs/registros.svg" alt="">Registros</a>
+                    </li>
+                    <li>
+                        <a class="caminho_nav" href="ambientes.html"><img src="../assets/imgs/planner.svg" alt="">Ambientes</a>
+                    </li>
+                    <li>
+                        <a class="caminho_nav" href="viagens.html"><img src="../assets/imgs/viagens.svg" alt="">Viagens</a>
+                    </li>
+                    
+                    <li class="caminho_nav">
+                        <a href="perfil.html"> <img src="../assets/imgs/user_white.svg" width="40px" alt="">Perfil</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <div class="content">
+            <div class="header-content">
+                <h1>CADASTRE SEU LOTE</h1>
+            </div>
+
+            <div class="container-perfil">
+                <div class="informacoes">
+                    <label for="ipt_id" class="label-inputs"><h2>ID do lote</h2></label>
+                    <input type="text" id="ipt_id" placeholder="EX: SAFE0001" class="ipt-info">
+                    <label for="ipt_origem" class="label-inputs"><h2>Coloque o local de início</h2></label>
+                    <input type="text" id="ipt_incio" placeholder="ARMARZÉM-01" class="ipt-info">
+                    <button>Cadastrar lote</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
