@@ -14,27 +14,25 @@
     <div class="conteiner">
         <div class="sidebar">
             <div class="logo">
-                <span class="parte-logo-1">SAFE</span>
-                <span class="parte-logo-2">MEAT</span>
+                <img src="../assets/imgs/logo.svg" width="120" alt="">
             </div>
             <nav>
                 <ul>
                     <li>
-                        <a class="caminho_nav" href="dashboard.html"><img src="../assets/imgs/dashboard.svg" alt="">Dashboard</a>
+                        <a class="caminho_nav" href="dashboard.html"><img src="../assets/imgs/dashboard.svg"
+                                alt="">Dashboard</a>
                     </li>
                     <li>
-                        <a class="caminho_nav" href="registros.html"><img src="../assets/imgs/registros.svg" alt="">Registros</a>
+                        <a class="caminho_nav" href="registros.html"><img src="../assets/imgs/registros.svg"
+                                alt="">Registros</a>
                     </li>
                     <li>
                         <a class="caminho_nav" href="ambientes.html" style="background-color: rgb(0, 0, 190);"><img
                                 src="../assets/imgs/planner.svg" alt="">Ambientes</a>
                     </li>
                     <li>
-                        <a class="caminho_nav" href="viagens.html"><img src="../assets/imgs/viagens.svg" alt="">Viagens</a>
-                    </li>
-
-                    <li class="caminho_nav">
-                        <a href="perfil.html"> <img src="../assets/imgs/user_white.svg" width="40px" alt="">Perfil</a>
+                        <a class="caminho_nav" href="viagens.html"><img src="../assets/imgs/viagens.svg"
+                                alt="">Viagens</a>
                     </li>
                 </ul>
             </nav>
@@ -43,7 +41,7 @@
         <div class="content">
             <div class="header-content">
                 <div class="titulo_dash">
-                    <h1>AMBIENTES</h1>
+                    <h1>MONITORAMENTO DE AMBIENTES ESPECIFICO</h1>
                     <div class="filtro-ambiente">
                         <select id="">
                             <option disabled value="1">Selecione o tipo do ambiente</option>
@@ -57,13 +55,6 @@
                             <option value="3">GELADEIRA-2</option>
                             <option value="4">GELADEIRA-3</option>
                         </select>
-                        <select id="">
-                            <option disabled value="1">Selecione o periodo</option>
-                            <option value="3">24hrs</option>
-                            <option value="1">5min</option>
-                            <option value="2">1hr</option>
-                            <option value="4">7 dias</option>
-                        </select>
                     </div>
                 </div>
             </div>
@@ -73,11 +64,13 @@
                     <span>Temperatura média</span>
                     <h1>2.8°C</h1>
                     <h6>Faixa ideal: 0°C a 4°C</h6>
+                    <h6>(ultimos 5 min)</h6>
                 </div>
                 <div class="card card-ambiente card-ideal">
                     <span>Umidade média</span>
                     <h1>93.7%</h1>
                     <h6>Faixa ideal: 85% a 95%</h6>
+                    <h6>(ultimos 5 min)</h6>
                 </div>
                 <div class="card card-ambiente card-critico">
                     <span>Quantidade de alertas críticos</span>
@@ -89,18 +82,16 @@
             <div class="container-chart">
                 <div class="chart-container">
                     <h4>Medidas de Temperatura</h4>
-                    <h6>(Nas últimas 24hrs)</h6>
                     <canvas id="chartTemperatura"></canvas>
                 </div>
                 <div class="chart-container-2">
                     <h4>Medidas de Umidade</h4>
-                    <h6>(Nas últimas 24hrs)</h6>
                     <canvas id="chartUmidade"></canvas>
                 </div>
             </div>
-
+            
         </div>
-    </div>
+        </div>
 
 
 </body>
