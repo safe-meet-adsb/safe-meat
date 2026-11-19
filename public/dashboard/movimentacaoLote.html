@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viagens | SafeMeat</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="conteiner">
+        <div class="sidebar">
+            <div class="logo">
+                <img src="../assets/imgs/logo.svg" width="120" alt="">
+            </div>
+            <nav>
+                <ul>
+                    <li>
+                        <a class="caminho_nav" href="dashboard.html"><img src="../assets/imgs/dashboard.svg"
+                                alt="">Dashboard</a>
+                    </li>
+                    <li>
+                        <a class="caminho_nav" href="registros.html"><img src="../assets/imgs/registros.svg"
+                                alt="">Registros</a>
+                    </li>
+                    <li>
+                        <a class="caminho_nav" href="ambientes.html"><img src="../assets/imgs/planner.svg"
+                                alt="">Ambientes</a>
+                    </li>
+                    
+                    <li>
+                        <a class="caminho_nav" href="viagens.html"><img
+                                src="../assets/imgs/viagens.svg" alt="">Viagens</a>
+                    </li>
+                    <li>
+                        <a class="caminho_nav" href="movimentacaoLote.html" style="background-color: rgb(0, 0, 190);"><img src="../assets/imgs/planner.svg"
+                                alt="">Lotes</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <div class="content">
+            <div class="header-content">
+                <div>
+                    <h1>REGISTRO DA MOVIMENTAÇÃO DOS LOTES</h1>
+                </div>
+            </div>
+
+
+            <div class="container-registro">
+                <div class="cadastro_viagem">
+                    <h3>Registro de Viagens</h3>
+                    <div>
+                        <a href="cadastroLote.html">Cadastrar lote</a>
+                    </div>
+                </div>
+                <div class="filtro">
+                    <input type="text" placeholder="Buscar por placa" id="ipt_search">
+                    <select id="">
+                        <option value="1">24hrs</option>
+                        <option value="2">7 Dias</option>
+                        <option value="3">30 dias</option>
+                    </select>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>id do lote</th>
+                            <th>Origem</th>
+                            <th>Destino</th>
+                            <th>Data do Cadastro do lote</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>ABC1D23</td>
+                            <td>Pirituba</td>
+                            <td>Paulista</td>
+                            <td>26/10/2026</td>
+                        </tr>
+
+                        <tr>
+                            <td>FKF1D93</td>
+                            <td>Guaianases</td>
+                            <td>Ribeirão Pires</td>
+                            <td>05/05/2026</td>
+                        </tr>
+
+                        <tr>
+                            <td>ZMC1D73</td>
+                            <td>Cachoeirinha</td>
+                            <td>Indaiatuba</td>
+                            <td>24/08/2026</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
