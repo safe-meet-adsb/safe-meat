@@ -14,8 +14,7 @@
     <div class="conteiner">
         <div class="sidebar">
             <div class="logo">
-                <span class="parte-logo-1">SAFE</span>
-                <span class="parte-logo-2">MEAT</span>
+                <img src="../assets/imgs/logo.svg" width="120" alt="">
             </div>
             <nav>
                 <ul>
@@ -24,17 +23,16 @@
                                 src="../assets/imgs/dashboard.svg" alt="">Dashboard</a>
                     </li>
                     <li>
-                        <a class="caminho_nav" href="registros.html"><img src="../assets/imgs/registros.svg" alt="">Registros</a>
+                        <a class="caminho_nav" href="registros.html"><img src="../assets/imgs/registros.svg"
+                                alt="">Registros</a>
                     </li>
                     <li>
-                        <a class="caminho_nav" href="ambientes.html"><img src="../assets/imgs/planner.svg" alt="">Ambientes</a>
+                        <a class="caminho_nav" href="ambientes.html"><img src="../assets/imgs/planner.svg"
+                                alt="">Ambientes</a>
                     </li>
                     <li>
-                        <a class="caminho_nav" href="viagens.html"><img src="../assets/imgs/viagens.svg" alt="">Viagens</a>
-                    </li>
-
-                    <li class="caminho_nav">
-                        <a href="perfil.html"> <img src="../assets/imgs/user_white.svg" width="40px" alt="">Perfil</a>
+                        <a class="caminho_nav" href="viagens.html"><img src="../assets/imgs/viagens.svg"
+                                alt="">Viagens</a>
                     </li>
                 </ul>
             </nav>
@@ -42,9 +40,12 @@
 
         <div class="content">
             <div class="header-content">
-                <div class="titulo_dash">
-                    <h1>OVERVIEW</h1>
+                <div>
+                    <h1>DESEMPENHO GERAL DOS AMBIENTES</h1>
                 </div>
+                <a href="perfil.html">
+                    Perfil
+                </a>
             </div>
 
             <div class="indicador-span">
@@ -82,11 +83,11 @@
 
             <div class="container-chart">
                 <div class="chart-container">
-                    <h4>Ambientes com mais alertas - Semana Atual</h4>
+                    <h4>Ambientes com mais alertas - Últimos 7 dias</h4>
                     <canvas id="chartAmbiente"></canvas>
                 </div>
                 <div class="chart-container-2">
-                    <h4>Horários com mais alertas - Semana Atual </h4>
+                    <h4>Horários com mais alertas - Últimos 7 dias </h4>
                     <canvas id="chartAlerta"></canvas>
                 </div>
             </div>
@@ -99,18 +100,18 @@
                     </div>
                     <div class="info-legenda">
                         <h2 class="legenda-critico">Crítico</h2>
-                        <span>Temperatura: acima de <b>6°C</b> ou abaixo de <b>-2°C</b></span>
-                        <span>Umidade: acima de <b>97%</b> ou abaixo de <b>80%</b></span>
+                        <span>Temperatura: acima de <b>4°C</b> ou abaixo de <b>0°C</b></span>
+                        <span>Umidade: acima de <b>95%</b> ou abaixo de <b>85%</b></span>
                     </div>
                     <div class="info-legenda">
                         <h2 class="legenda-atencao">Atenção</h2>
-                        <span>Temperatura: <b>4,1</b> a <b>6°C</b> ou <b>0</b> a <b>-2°C</b></span>
-                        <span>Umidade: <b>80</b> a <b>84,9%</b> ou <b>95,1</b> a <b>97%</b></span>
+                        <span>Temperatura: <b>0</b> a <b>0,2°C</b> ou <b>3,8</b> a <b>4.0°C</b></span>
+                        <span>Umidade: <b>85</b> a <b>85,9%</b> ou <b>94,1</b> a <b>95.9%</b></span>
                     </div>
                     <div class="info-legenda">
                         <h2 class="legenda-ideal">Ideal</h2>
-                        <span>Temperatura: <b>0</b> a <b>4°C</b></span>
-                        <span>Umidade: <b>85</b> a <b>95%</b></span>
+                        <span>Temperatura: <b>0,3</b> a <b>3,7°C</b></span>
+                        <span>Umidade: <b>86</b> a <b>94%</b></span>
                     </div>
                 </div>
             </div>
