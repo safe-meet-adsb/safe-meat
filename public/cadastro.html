@@ -106,11 +106,16 @@
             idEmpresaVincular = listaEmpresasCadastradas[i].id
             console.log("Código de ativação válido.");
             break;
-          } else {
-            div_camposNull.innerHTML = `<p style="color: red">Código de ativação inválido!</p>`
-            finalizarAguardar();
           }
         }
+
+        if (idEmpresaVincular == undefined) {
+          div_camposNull.innerHTML = `<p style="color: red">Código de ativação inválido!</p>`
+          finalizarAguardar();
+          return false;
+        }
+
+        div_camposNull.innerHTML = ''
 
         fetch("/usuarios/cadastrar", {
           method: "POST",
