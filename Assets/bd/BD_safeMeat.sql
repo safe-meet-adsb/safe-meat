@@ -405,3 +405,21 @@ ON ad.id = m.fk_ambiente_destino
 WHERE ad.fk_empresa = 1
 AND l.codigo = 'LOTE-0003'
 ORDER BY m.data_hora DESC;
+
+-- LISTA SELECT DEMONSTRATIVO
+
+-- 1. Quantidade de sensores por ambiente
+SELECT ambiente.nome AS 'Ambiente',
+COUNT(*) AS 'Quantidade de sensores'
+FROM sensor JOIN ambiente
+ON fk_ambiente = ambiente.id
+GROUP BY fk_ambiente;
+
+-- 2. Temperatura e umidade média por ambiente
+SELECT ambiente.nome AS 'Ambiente',
+AVG(temperatura) AS 'Temperatura média',
+AVG(umidade) AS 'Umidade média'	
+FROM ambiente JOIN sensor
+ON fk_ambiente = ambiente.id
+JOIN leitura_sensor ON fk_sensor = sensor.id
+GROUP BY fk_ambiente, fk_sensor;
