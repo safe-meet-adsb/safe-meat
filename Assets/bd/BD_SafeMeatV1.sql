@@ -108,6 +108,24 @@ CREATE TABLE viagem (
 	CONSTRAINT fk_viagem_veiculo FOREIGN KEY (fk_veiculo) REFERENCES veiculo(id)
 );
 
+-- SELECTS -> REGISTROS DE VIAGENS
+
+CREATE VIEW registro_viagem AS
+SELECT placa_veiculo, origem, destino, data_hora
+FROM veiculo JOIN viagem
+ON fk_veiculo = veiculo.id;
+
+SELECT * FROM registro_viagem
+WHERE data_hora >= NOW() - INTERVAL 24 HOUR; -- Últimas 24h
+
+SELECT * FROM registro_viagem
+WHERE data_hora >= NOW() - INTERVAL 7 DAY; -- Útimos 7 dias
+
+SELECT * FROM registro_viagem
+WHERE data_hora >= NOW() - INTERVAL 30 DAY; -- Útimos 30 dias
+
+
+
 -- inserção das viagens
 INSERT INTO viagem (origem, destino, fk_veiculo) VALUES
     ('Frigorífico Boi Forte', 'Mercado Central', 1),
