@@ -9,7 +9,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
-<body>
+<body onload="carregarDashboard()">
 
     <div class="conteiner">
         <div class="sidebar">
@@ -59,28 +59,28 @@
                 <a href="registros.html">
                     <div class="card card-critico">
                         <span class="titulo">Ambientes Críticos</span>
-                        <h1>6</h1>
-                        <h6>30% dos ambientes</h6>
+                        <h1 id="ambientes-criticos"></h1>
+                        <h6 id="percentual-critico"></h6>
                     </div>
                 </a>
 
                 <a href="registros.html">
                     <div class="card card-atencao">
                         <span class="titulo">Ambientes em atenção</span>
-                        <h1>4</h1>
-                        <h6>20% dos ambientes</h6>
+                        <h1 id="ambientes-atencao"></h1>
+                        <h6 id="percentual-atencao"></h6>
                     </div>
                 </a>
 
                 <div class="card card-ideal">
                     <span class="titulo">Ambientes dentro do ideal</span>
-                    <h1>10</h1>
-                    <h6>50% dos ambientes</h6>
+                    <h1 id="ambientes-ideal"></h1>
+                    <h6 id="percentual-ideal"></h6>
                 </div>
 
                 <div class="card card-total">
                     <span class="titulo">Total de Ambientes monitorados</span>
-                    <h1>20</h1>
+                    <h1 id="ambientes-total"></h1>
                 </div>
 
             </div>
@@ -109,13 +109,14 @@
                     </div>
                     <div class="info-legenda">
                         <h2 class="legenda-atencao">Atenção</h2>
-                        <span>Temperatura: <b>0</b> a <b>0,2°C</b> ou <b>3,8</b> a <b>4.0°C</b></span>
-                        <span>Umidade: <b>85</b> a <b>85,9%</b> ou <b>94,1</b> a <b>95.9%</b></span>
+                        <span>Temperatura: <b>0</b> até menos de <b>0,5°C</b> ou mais de <b>3,5</b> até
+                            <b>4°C</b></span>
+                        <span>Umidade: <b>85</b> até menos de <b>87%</b> ou mais de <b>93</b> até <b>95%</b></span>
                     </div>
                     <div class="info-legenda">
                         <h2 class="legenda-ideal">Ideal</h2>
-                        <span>Temperatura: <b>0,3</b> a <b>3,7°C</b></span>
-                        <span>Umidade: <b>86</b> a <b>94%</b></span>
+                        <span>Temperatura: <b>0,5</b> a <b>3,5°C</b></span>
+                        <span>Umidade: <b>87</b> a <b>93%</b></span>
                     </div>
                 </div>
             </div>
@@ -130,57 +131,113 @@
     const chartAmbiente = document.getElementById('chartAmbiente');
     const chartAlerta = document.getElementById('chartAlerta');
 
-    new Chart(chartAmbiente, {
-        type: 'bar',
-        data: {
-            labels: ['GELADEIRA-1',
-                'ARMAZEM-1',
-                'GELADEIRA-2',
-                'VEÍCULO-1',
-                'GELADEIRA-3'],
-            datasets: [{
-                label: 'Alertas',
-                data: [10, 7, 6, 5, 1],
-                backgroundColor: 'rgb(255,44,44)',
-                borderColor: 'rgb(255,44,44)',
-                borderWidth: 1
-            }]
-        },
-        options: {
-            maintainAspectRatio: false,
-            scales: {
-                y: {
-                    beginAtZero: true
-                }
-            }
-        }
-    });
+    var graficoAmbiente;
+    var graficoHorario;
 
-    new Chart(chartAlerta, {
-        type: 'bar',
-        data: {
-            labels: ['12:00',
-                '02:00',
-                '16:00',
-                '17:00',
-                '13:00'],
-            datasets: [{
-                label: 'Alertas',
-                data: [20, 12, 9, 7, 5],
-                backgroundColor: 'rgb(15,82,186)',
-                borderColor: 'rgb(15,82,186)',
-                borderWidth: 1
-            }]
-        },
-        options: {
-            maintainAspectRatio: false,
-            scales: {
-                y: {
-                    beginAtZero: true
+    var fkEmpresa = sessionStorage.FK_EMPRESA;
+
+    function carregarDashboard() {
+
+        fetch(`/dashboard/buscarDadosOverview?id=${fkEmpresa}`, { method: 'GET', cache: 'no-store' })
+            .then(function (res) {
+                if (res.ok) {
+                    return res.json();
                 }
-            }
-        }
-    });
+                throw new Error('Erro ao buscar dados');
+            })
+            .then(function (dados) {
+
+                var total = Number(dados.kpis.total);
+
+                var ideais = Number(dados.kpis.ideais) || 0;
+                var pctIdeal = ideais / total * 100;
+
+                var atencao = Number(dados.kpis.atencao) || 0;
+                var pctAtencao = atencao / total * 100;
+
+                var critico = Number(dados.kpis.criticos) || 0;
+                var pctCritico = critico / total * 100;
+
+                document.getElementById("ambientes-criticos").textContent = critico;
+                document.getElementById("percentual-critico").textContent = pctCritico.toFixed(0) + "% dos ambientes";
+                document.getElementById("ambientes-atencao").textContent = atencao;
+                document.getElementById("percentual-atencao").textContent = pctAtencao.toFixed(0) + "% dos ambientes";
+                document.getElementById("ambientes-ideal").textContent = ideais;
+                document.getElementById("percentual-ideal").textContent = pctIdeal.toFixed(0) + "% dos ambientes";
+                document.getElementById("ambientes-total").textContent = total;
+
+                // DADOS DOS GRÁFICOS
+                var labelsAmbientes = [];
+                var valoresAmbientes = [];
+                for (let i = 0; i < dados.ambientes.length; i++) {
+                    labelsAmbientes.push(dados.ambientes[i].ambiente);
+                    valoresAmbientes.push(dados.ambientes[i].total_alertas);
+                }
+
+                var labelsHorarios = [];
+                var valoresHorarios = [];
+                for (let i = 0; i < dados.horarios.length; i++) {
+                    labelsHorarios.push(dados.horarios[i].horario + ":00");
+                    valoresHorarios.push(dados.horarios[i].total_alertas);
+                }
+
+                // GRÁFICOS: cria na primeira vez, atualiza nas próximas
+                if (graficoAmbiente == undefined) {
+
+                    graficoAmbiente = new Chart(chartAmbiente, {
+                        type: 'bar',
+                        data: {
+                            labels: labelsAmbientes,
+                            datasets: [{
+                                label: 'Alertas',
+                                data: valoresAmbientes,
+                                backgroundColor: 'rgb(255,44,44)',
+                                borderColor: 'rgb(255,44,44)',
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            maintainAspectRatio: false,
+                            scales: { y: { beginAtZero: true } }
+                        }
+                    });
+
+                    graficoHorario = new Chart(chartAlerta, {
+                        type: 'bar',
+                        data: {
+                            labels: labelsHorarios,
+                            datasets: [{
+                                label: 'Alertas',
+                                data: valoresHorarios,
+                                backgroundColor: 'rgb(15,82,186)',
+                                borderColor: 'rgb(15,82,186)',
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            maintainAspectRatio: false,
+                            scales: { y: { beginAtZero: true } }
+                        }
+                    });
+
+                } else {
+                    graficoAmbiente.data.labels = labelsAmbientes;
+                    graficoAmbiente.data.datasets[0].data = valoresAmbientes;
+                    graficoAmbiente.update();
+
+                    graficoHorario.data.labels = labelsHorarios;
+                    graficoHorario.data.datasets[0].data = valoresHorarios;
+                    graficoHorario.update();
+                }
+
+                setTimeout(carregarDashboard, 60000);
+            })
+            .catch(function (erro) {
+                console.log(erro);
+                setTimeout(carregarDashboard, 60000);
+            });
+    }
+
 
 </script>
 
