@@ -3,13 +3,19 @@ var client = require('../config/jira');
 
 async function criarTask(req, res) {
     // campos para requisição
-    var titulo = req.body.titulo;
+    var assunto = req.body.assunto;
     var tipo = req.body.tipo;
+    var nome_solicitante = req.body.nome;
+    var empresa = req.body.empresa;
+    var email = req.body.email;
+    var mensagem = req.body.mensagem;
+
+    var descricao = req.body.descricao;
 
     // este é o body que o jira espera receber
     var novaTask = {
         fields: {
-            summary: titulo,
+            summary: assunto,
             issuetype: { name: tipo },
             project: { key: 'KAN' },
             description: {
@@ -19,7 +25,7 @@ async function criarTask(req, res) {
                     type: 'paragraph',
                     content: [{
                         type: 'text',
-                        text: "desc"
+                        text: descricao
                     }]
                 }]
             }
