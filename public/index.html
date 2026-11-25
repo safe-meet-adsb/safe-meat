@@ -246,7 +246,7 @@
                 </div>
             </div>
 
-            <form class="form-style">
+            <div class="form-style">
 
                 <div class="form-grupo-duplo">
 
@@ -272,10 +272,10 @@
 
                     <select name="tipo" id="select_tipo" required>
                         <option value="" selected disabled>Selecione uma opção</option>
-                        <option value="Incidente">Incidente</option>
-                        <option value="Duvida">Dúvida</option>
-                        <option value="Suporte">Suporte</option>
-                        <option value="Outro">Outro</option>
+                        <option value="Incident">Incidente</option>
+                        <option value="Service Request">Dúvida</option>
+                        <option value="Service Request">Suporte</option>
+                        <option value="Service Request">Outro</option>
                     </select>
                 </div>
 
@@ -290,8 +290,8 @@
                     <textarea name="mensagem" id="ipt_mensagem" required></textarea>
                 </div>
 
-                <button type="submit">Enviar</button>
-            </form>
+                <button onclick="registrarChamado()">Enviar</button>
+            </div>
         </div>
     </div>
 
@@ -338,5 +338,61 @@
 
     </footer>
 </body>
+<script>
+    function registrarChamado() {
+        let nomeVar = ipt_nome.value;
+        let empresaVar = ipt_empresa.value;
+        let emailVar = ipt_email.value;
+        let tipoVar = select_tipo.value;
+        let assuntoVar = ipt_assunto.value;
+        let mensagemVar = ipt_mensagem.value;
+
+        var descricao = `
+SOLICITANTE
+Nome: ${nomeVar}
+Empresa: ${empresaVar}
+E-mail: ${emailVar}
+
+TIPO DE SOLICITAÇÃO
+${tipoVar}
+
+MENSAGEM
+${mensagemVar}
+`;
+        if (nomeVar == '' || empresaVar == '' || emailVar == '' || tipoVar == '' || assuntoVar == '' || mensagemVar == '') {
+            alert('Todos os campos devem ser preenchidos para abrir o chamado!')
+        } else {
+
+            fetch('/chamados', {
+                method: 'POST',
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    assunto: assuntoVar,
+                    tipo: tipoVar,
+                    nome_solicitante: nomeVar,
+                    empresa: empresaVar,
+                    email: emailVar,
+                    mensagem: mensagemVar,
+                    descricao: descricao
+                })
+            })
+                .then(function (resposta) {
+                    console.log("respota: ", resposta)
+
+                    if (resposta.ok) {
+                        alert('Chamado Enviado com sucesso')
+                    }
+                })
+                .catch(function (resposta) {
+                    console.log(`#ERRO: ${resposta}`)
+                })
+
+
+
+        }
+    }
+</script>
 
 </html>
