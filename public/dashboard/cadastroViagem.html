@@ -9,7 +9,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
-<body>
+<body onload="listar()">
 
     <div class="conteiner">
         <div class="sidebar">
@@ -43,19 +43,19 @@
 
             <div class="container-perfil">
                 <div class="informacoes">
-                    <label for="ipt_email" class="label-inputs">
+                    <label for="ipt_placa" class="label-inputs">
                         <h2>Placa do veículo</h2>
                     </label>
-                    <input type="text" id="ipt_nome" placeholder="EX: ABDC679" class="ipt-info">
-                    <label for="ipt_email" class="label-inputs">
+                    <input type="text" id="ipt_placa" placeholder="EX: ABDC679" class="ipt-info">
+                    <label for="ipt_saida" class="label-inputs">
                         <h2>Origem</h2>
                     </label>
-                    <input type="text" id="ipt_nome" placeholder="Local de saída" class="ipt-info">
-                    <label for="ipt_email" class="label-inputs">
+                    <input type="text" id="ipt_saida" placeholder="Local de saída" class="ipt-info">
+                    <label for="ipt_chegada" class="label-inputs">
                         <h2>Destino</h2>
                     </label>
-                    <input type="text" id="ipt_nome" placeholder="Local de chegada" class="ipt-info">
-                    <button>Cadastrar Veiculo</button>
+                    <input type="text" id="ipt_chegada" placeholder="Local de chegada" class="ipt-info">
+                    <button onclick="cadastrar()">Cadastrar Veiculo</button>
                 </div>
             </div>
         </div>
@@ -63,3 +63,81 @@
 </body>
 
 </html>
+
+<script>
+
+    function cadastrar() {
+
+        var placa = ipt_placa.value;
+        var origem = ipt_saida.value;
+        var destino = ipt_chegada.value;
+        var idveiculoVincular
+
+        for (let i = 0; i < listaveiculosCadastradas.length; i++) {
+            if (listaveiculosCadastradas[i].codigo_ativacao == codigoveiculo) {
+                idVeiculoVincular = listaveiculosCadastradas[i].id
+                console.log("Placa de Veículo existente.");
+                break;
+            }
+        }
+
+
+        if (placa == "" || origem == "" || destino == "") {
+            alert("Preencha todos os campos!")
+        } else if (placa.length != 8) {
+            alert("Placa do veículo inválida!")
+        }
+        else {
+
+            fetch("/lote/cadastrar", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    placaServer: placa,
+                    origemServer: origem,
+                    destinoServer: destino
+                }),
+            })
+                .then(function (resposta) {
+                    console.log("resposta: ", resposta);
+
+                    if (resposta.ok) {
+                        alert("Veiculo cadastrado com sucesso!")
+                    } else {
+                        alert("Placa já cadastrado na plataforma.")
+                        throw "Houve um erro ao tentar realizar o cadastro!";
+                    }
+                })
+                .catch(function (resposta) {
+                    console.log(`#ERRO: ${resposta}`);
+                });
+
+            return false;
+        }
+    }
+
+    function listar() {
+
+        fetch("/lote/listar", {
+            method: "GET",
+        })
+            .then(function (resposta) {
+                resposta.json().then((veiculos) => {
+                    veiculos.forEach((veiculo) => {
+                        listaveiculosCadastradas.push(veiculo);
+                    });
+
+                    console.log("Lista das placas cadastradas: ")
+                    for (let i = 0; i < listaveiculosCadastradas.length; i++) {
+                        console.log(listaveiculosCadastradas[i].placa)
+                    }
+
+                });
+            })
+            .catch(function (resposta) {
+                console.log(`#ERRO: ${resposta}`);
+            });
+    }
+</script>
