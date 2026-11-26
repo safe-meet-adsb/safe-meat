@@ -27,10 +27,6 @@
                                 src="../assets/imgs/registros.svg" alt="">Registros</a>
                     </li>
                     <li>
-                        <a class="caminho_nav" href="ambientes.html"><img src="../assets/imgs/planner.svg"
-                                alt="">Ambientes</a>
-                    </li>
-                    <li>
                         <a class="caminho_nav" href="viagens.html"><img src="../assets/imgs/viagens.svg"
                                 alt="">Viagens</a>
                     </li>
@@ -44,14 +40,13 @@
 
         <div class="content">
             <div class="header-content">
-                <div>
-                    <h1>REGISTROS DOS AMBIENTES</h1>
-                </div>
+                <h1>REGISTROS DOS AMBIENTES</h1>
+                <a href="perfil.html">
+                    <img src="../assets/imgs/user-round.svg" alt="">
+                </a>
             </div>
 
             <div class="container-registro">
-                <h3>Registros de Temperatura e Umidade - Ambientes</h3>
-
                 <div class="filtro">
                     <input type="text" placeholder="Buscar por ambiente" id="ipt_search">
                     <select id="">
@@ -60,12 +55,6 @@
                         <option value="3">Ideal</option>
                         <option value="4">Todas as gravidades</option>
                     </select>
-                    <select id="">
-                        <option value="1">5 Min</option>
-                        <option value="2">1hr</option>
-                        <option value="3">24h</option>
-                        <option value="4">7 dias</option>
-                    </select>
                 </div>
 
                 <table>
@@ -73,65 +62,20 @@
                         <tr>
                             <th>Nome</th>
                             <th>Tipo</th>
-                            <th>Data/Hora</th>
-                            <th>Temperatura (°C)</th>
-                            <th>Umidade (%)</th>
+                            <th>Data/Hora ultima leitura</th>
+                            <th>Temperatura (°C) Atual</th>
+                            <th>Umidade (%) Atual</th>
                             <th>Status</th>
                         </tr>
                     </thead>
 
                     <tbody>
-                        <tr>
+                        <tr onclick="abrirAmbiente()">
                             <td>GELADEIRA-1</td>
                             <td>Geladeira</td>
-                            <td class="format-hora-tabela">12/10/2026 <span>08:30</span></td>
-                            <td>2.5</td>
-                            <td>98</td>
-                            <td class="registro-critico">Crítico</td>
-                        </tr>
-
-                        <tr>
-                            <td>VEICULO-1</td>
-                            <td>Veículo</td>
-                            <td class="format-hora-tabela">12/10/2026 <span>08:30</span></td>
-                            <td>6.2</td>
-                            <td>88</td>
-                            <td class="registro-critico">Crítico</td>
-                        </tr>
-
-                        <tr>
-                            <td>ARMAZEM-1</td>
-                            <td>Armazém</td>
-                            <td class="format-hora-tabela">12/10/2026 <span>08:30</span></td>
-                            <td>3.1</td>
-                            <td>72</td>
-                            <td class="registro-critico">Crítico</td>
-                        </tr>
-
-                        <tr>
-                            <td>ARMAZEM-2</td>
-                            <td>Armazém</td>
-                            <td class="format-hora-tabela">12/10/2026 <span>08:30</span></td>
-                            <td>7.4</td>
-                            <td>89</td>
-                            <td class="registro-critico">Crítico</td>
-                        </tr>
-
-                        <tr>
-                            <td>VEICULO-02</td>
-                            <td>Veículo</td>
-                            <td class="format-hora-tabela">12/10/2026 <span>08:30</span></td>
-                            <td>3.8</td>
-                            <td>98</td>
-                            <td class="registro-critico">Crítico</td>
-                        </tr>
-
-                        <tr>
-                            <td>GELADEIRA-03</td>
-                            <td>Geladeira</td>
-                            <td class="format-hora-tabela">12/10/2026 <span>08:30</span></td>
-                            <td>-0.8</td>
-                            <td>87</td>
+                            <td class="format-hora-tabela">12/10/2026 08:30</span></td>
+                            <td>2.5 °C</td>
+                            <td>98%</td>
                             <td class="registro-critico">Crítico</td>
                         </tr>
                     </tbody>
@@ -139,6 +83,11 @@
             </div>
         </div>
     </div>
-</body>
+</body> 
+<script>
+    function abrirAmbiente(){
+        window.location.href =  'ambientes.html'
+    }
+</script>
 
 </html>
