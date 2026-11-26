@@ -35,7 +35,38 @@ function buscarDadosOverview(req, res) {
     }
 }
 
+function buscarDadosKpiAmbientes(req, res) {
+    var fkAmbiente = req.query.id_ambiente
+    var fkEmpresa = req.query.id;
+
+    if (fkEmpresa == undefined) {
+        res.status(400).send('Sua FkEmpresa está undefined')
+    } else if(fkAmbiente == undefined){
+        res.status(400).send('Sua FkAmbiente está undefined')
+    }else {
+        Promise.all([
+            dashboardModel.buscarKpiAmbientes(fkEmpresa),
+            dashboardModel.buscarQtdAlertasPorAmbiente(fkAmbiente, fkEmpresa)
+        ])
+
+            .then(function (resultados) {
+                res.status(200).send({
+                    kpis: resultados[0],
+                    ambientes: resultados[1]
+                })
+            }).catch(function (erro) {
+                console.log(erro);
+                console.log(
+                    "\nHouve um erro ao obter os dados! Erro: ",
+                    erro.sqlMessage
+                );
+                res.status(500).json(erro.sqlMessage);
+            })
+    }
+}
+
 
 module.exports = {
     buscarDadosOverview,
+    buscarDadosKpiAmbientes
 }
