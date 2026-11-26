@@ -27,10 +27,6 @@
                                 alt="">Registros</a>
                     </li>
                     <li>
-                        <a class="caminho_nav" href="ambientes.html" style="background-color: rgb(0, 0, 190);"><img
-                                src="../assets/imgs/planner.svg" alt="">Ambientes</a>
-                    </li>
-                    <li>
                         <a class="caminho_nav" href="viagens.html"><img src="../assets/imgs/viagens.svg"
                                 alt="">Viagens</a>
                     </li>
@@ -44,37 +40,23 @@
 
         <div class="content">
             <div class="header-content">
-                <div class="titulo_dash">
-                    <h1>MONITORAMENTO DE AMBIENTES ESPECIFICO</h1>
-                    <div class="filtro-ambiente">
-                        <select id="">
-                            <option disabled value="1">Selecione o tipo do ambiente</option>
-                            <option value="2">Geladeira</option>
-                            <option value="3">Armazém</option>
-                            <option value="4">Veículo</option>
-                        </select>
-                        <select id="">
-                            <option disabled value="1">Selecione o ambiente</option>
-                            <option value="2">GELADEIRA-1</option>
-                            <option value="3">GELADEIRA-2</option>
-                            <option value="4">GELADEIRA-3</option>
-                        </select>
-                    </div>
-                </div>
+                <h1>MONITORAMENTO ESPECÍFICO DOS AMBIENTES</h1>
+                <a href="perfil.html">
+                    <img src="../assets/imgs/user-round.svg" alt="">
+                </a>
             </div>
 
+            <p>As médidas são atualizadas a cada 5 minutos</p>
             <div class="card-conteiner">
                 <div class="card card-ambiente card-ideal">
-                    <span>Temperatura média</span>
+                    <span>Temperatura Atual</span>
                     <h1>2.8°C</h1>
                     <h6>Faixa ideal: 0°C a 4°C</h6>
-                    <h6>(ultimos 5 min)</h6>
                 </div>
                 <div class="card card-ambiente card-ideal">
-                    <span>Umidade média</span>
+                    <span>Umidade Atual</span>
                     <h1>93.7%</h1>
                     <h6>Faixa ideal: 85% a 95%</h6>
-                    <h6>(ultimos 5 min)</h6>
                 </div>
                 <div class="card card-ambiente card-critico">
                     <span>Quantidade de alertas críticos</span>
@@ -85,17 +67,17 @@
 
             <div class="container-chart">
                 <div class="chart-container">
-                    <h4>Medidas de Temperatura</h4>
+                    <h4>Temperatura média capturada por hora durante o dia</h4>
                     <canvas id="chartTemperatura"></canvas>
                 </div>
                 <div class="chart-container-2">
-                    <h4>Medidas de Umidade</h4>
+                    <h4>Umidade média capturada por hora durante o dia</h4>
                     <canvas id="chartUmidade"></canvas>
                 </div>
             </div>
-            
+
         </div>
-        </div>
+    </div>
 
 
 </body>

@@ -10,7 +10,6 @@ body {
     min-height: 100vh;
     background-color: #f5f9ff;
     overflow-x: hidden;
-
 }
 
 .conteiner {
@@ -120,15 +119,13 @@ a {
     padding-left: 47px;
     padding-right: 47px;
     margin-left: 249px;
-    align-content: center;
+    margin-top: 16px;
 }
 
 .header-content {
     display: flex;
     justify-content: space-between;
-    align-items: center;
     margin-bottom: 20px;
-    flex-direction: column;
 }
 
 .titulo_dash {
@@ -333,6 +330,10 @@ thead {
 .format-hora-tabela {
     display: flex;
     flex-direction: column;
+}
+
+tr {
+    cursor: pointer;
 }
 
 td {
