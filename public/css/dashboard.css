@@ -105,6 +105,11 @@ a {
     list-style-type: none;
 }
 
+ul li a:hover{
+    background-color: #1978e4;
+    transition: 0.2s;
+}
+
 .horas-perfil {
     margin-top: 150px;
     
