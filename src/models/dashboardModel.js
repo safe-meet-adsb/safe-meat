@@ -24,44 +24,40 @@ function buscarKpi(fkEmpresa) {
 
 function buscarAlertaAmbiente(fkEmpresa) {
     var instrucaoSql = `
-        SELECT
-            am.nome AS ambiente,
-            COUNT(*) AS total_alertas
-            FROM alerta a 
-            JOIN leitura_sensor l
-            ON a.fk_leitura_sensor = l.id
-            JOIN sensor s
-            ON s.id = l.fk_sensor 
-            JOIN ambiente am
-            ON am.id = s.fk_ambiente
-            WHERE am.fk_empresa = ${fkEmpresa}
-            AND DATEDIFF(NOW(), l.data_hora) < 7
-            AND a.nivel_severidade = 'Crítico - Quebra de Frio'
-        GROUP BY am.nome, am.id
-        ORDER BY total_alertas DESC
-        LIMIT 5;
+        SELECT 
+	a.nome AS ambiente,
+	COUNT(*) AS total_alertas 
+    FROM leitura_sensor l 
+    JOIN sensor s 
+    ON s.id = l.fk_sensor
+    JOIN ambiente a 
+    ON a.id = s.fk_ambiente
+    WHERE (l.temperatura > 4 OR l.temperatura < 0 OR l.umidade > 95 OR l.umidade < 85) 
+    AND a.fk_empresa = 1
+    AND DATEDIFF(NOW(), l.data_hora) < 7
+    GROUP BY a.nome, a.id
+    ORDER BY total_alertas DESC
+    LIMIT 5;
     `;
     return database.executar(instrucaoSql);
 }
 
 function buscarAlertaHorario(fkEmpresa) {
     var instrucaoSql = `
-        SELECT
-            HOUR(l.data_hora)AS horario,
-            COUNT(*) AS total_alertas
-            FROM alerta a 
-            JOIN leitura_sensor l
-            ON a.fk_leitura_sensor = l.id
-            JOIN sensor s
-            ON s.id = l.fk_sensor 
-            JOIN ambiente am
-            ON am.id = s.fk_ambiente
-            WHERE am.fk_empresa = ${fkEmpresa}
-            AND DATEDIFF(NOW(), l.data_hora) < 7
-            AND a.nivel_severidade = 'Crítico - Quebra de Frio'
-        GROUP BY HOUR(l.data_hora)
-        ORDER BY total_alertas DESC, horario
-        LIMIT 5;
+        SELECT 
+		HOUR(l.data_hora) AS horario,
+		COUNT(*) AS total_alertas 
+		FROM leitura_sensor l 
+		JOIN sensor s 
+		ON s.id = l.fk_sensor
+		JOIN ambiente a 
+		ON a.id = s.fk_ambiente
+		WHERE (l.temperatura > 4 OR l.temperatura < 0 OR l.umidade > 95 OR l.umidade < 85) 
+		AND a.fk_empresa = 1
+		AND DATEDIFF(NOW(), l.data_hora) < 7
+		GROUP BY HOUR(l.data_hora)
+		ORDER BY total_alertas DESC, horario DESC
+		LIMIT 5;
     `;
     return database.executar(instrucaoSql);
 }

@@ -313,14 +313,14 @@ CREATE TABLE alerta (
 INSERT INTO alerta (nivel_severidade, fk_leitura_sensor)
 SELECT
     CASE
-        WHEN temperatura < -2 OR temperatura > 6
-          OR umidade < 80 OR umidade > 97
+        WHEN temperatura < 0 OR temperatura > 4
+          OR umidade < 85 OR umidade > 95
         THEN 'Crítico - Quebra de Frio'
         ELSE 'Alerta Amarelo'
     END,
     id
 FROM leitura_sensor
-WHERE NOT (temperatura BETWEEN 0 AND 4 AND umidade BETWEEN 85 AND 95);
+WHERE NOT (temperatura BETWEEN 0.5 AND 3.5 AND umidade BETWEEN 87 AND 93);
     
 SELECT * FROM movimentacao_lote;
 
@@ -362,23 +362,56 @@ GROUP BY am.nome, am.id
 ORDER BY total_alertas DESC
 LIMIT 5;
 
--- GRÁFICO HORÁRIOS COM MAIS ALERTAS
-SELECT
-	HOUR(l.data_hora)AS horario,
-	COUNT(*) AS total_alertas
-    FROM alerta a 
-    JOIN leitura_sensor l
-    ON a.fk_leitura_sensor = l.id
-    JOIN sensor s
-    ON s.id = l.fk_sensor 
-    JOIN ambiente am
-    ON am.id = s.fk_ambiente
-    WHERE am.fk_empresa = 1
+
+-- AMBIENTES COM ALERTAS SEM USAR TABELA ALERTAS
+SELECT 
+	a.nome AS ambiente,
+	COUNT(*) AS total_alertas 
+    FROM leitura_sensor l 
+    JOIN sensor s 
+    ON s.id = l.fk_sensor
+    JOIN ambiente a 
+    ON a.id = s.fk_ambiente
+    WHERE (l.temperatura > 4 OR l.temperatura < 0 OR l.umidade > 95 OR l.umidade < 85) 
+    AND a.fk_empresa = 1
     AND DATEDIFF(NOW(), l.data_hora) < 7
-    AND a.nivel_severidade = 'Crítico - Quebra de Frio'
-GROUP BY HOUR(l.data_hora)
-ORDER BY total_alertas DESC, horario
-LIMIT 5;
+    GROUP BY a.nome, a.id
+    ORDER BY total_alertas DESC
+    LIMIT 5;
+
+-- GRÁFICO HORÁRIOS COM MAIS ALERTAS
+	SELECT
+		HOUR(l.data_hora)AS horario,
+		COUNT(*) AS total_alertas
+		FROM alerta a 
+		JOIN leitura_sensor l
+		ON a.fk_leitura_sensor = l.id
+		JOIN sensor s
+		ON s.id = l.fk_sensor 
+		JOIN ambiente am
+		ON am.id = s.fk_ambiente
+		WHERE am.fk_empresa = 1
+		AND DATEDIFF(NOW(), l.data_hora) < 7
+		AND a.nivel_severidade = 'Crítico - Quebra de Frio'
+	GROUP BY HOUR(l.data_hora)
+	ORDER BY total_alertas DESC, horario DESC
+	LIMIT 5;
+
+	-- HORARIOS COM MAIS ALERTA SEM USAR TABELA ALERTA
+	SELECT 
+		HOUR(l.data_hora) AS horario,
+		COUNT(*) AS total_alertas 
+		FROM leitura_sensor l 
+		JOIN sensor s 
+		ON s.id = l.fk_sensor
+		JOIN ambiente a 
+		ON a.id = s.fk_ambiente
+		WHERE (l.temperatura > 4 OR l.temperatura < 0 OR l.umidade > 95 OR l.umidade < 85) 
+		AND a.fk_empresa = 1
+		AND DATEDIFF(NOW(), l.data_hora) < 7
+		GROUP BY HOUR(l.data_hora)
+		ORDER BY total_alertas DESC, horario DESC
+		LIMIT 5;
 
 
 
