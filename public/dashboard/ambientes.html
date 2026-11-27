@@ -49,21 +49,32 @@
                 </a>
             </div>
 
-            <p>As médidas são atualizadas a cada 5 minutos</p>
+            <div class="indicador-span">
+                <span>Dados atualizados automaticamente a cada 5 minutos.</span>
+            </div>
             <div class="card-conteiner">
                 <div class="card card-ambiente card-ideal">
                     <span>Temperatura Atual</span>
-                    <h1>2.8°C</h1>
+                    <div>
+                        <img src="../assets/imgs/temperatura.svg" width="50" alt="Temperatura">
+                        <h1>2.8°C</h1>
+                    </div>
                     <h6>Faixa ideal: 0°C a 4°C</h6>
                 </div>
                 <div class="card card-ambiente card-ideal">
                     <span>Umidade Atual</span>
-                    <h1>93.7%</h1>
+                    <div>
+                        <img src="../assets/imgs/umidade.svg" width="50" alt="Temperatura">
+                        <h1>93.7%</h1>
+                    </div>
                     <h6>Faixa ideal: 85% a 95%</h6>
                 </div>
                 <div class="card card-ambiente card-critico">
                     <span>Quantidade de alertas críticos</span>
-                    <h1>1</h1>
+                    <div>
+                        <img src="../assets/imgs/alerta-card.svg" width="50" alt="Temperatura">
+                        <h1>1</h1>
+                    </div>
                     <h6>(Nas últimas 24hrs)</h6>
                 </div>
             </div>
@@ -79,6 +90,77 @@
                 </div>
             </div>
 
+
+            <section class="lote-transferencia">
+                <div class="lote-transferencia-header">
+                    <div class="titulo-transferencia">
+                        <img src="../assets/imgs/alertas.svg" alt="" width="22">
+                        <h2>Transferência de Lote</h2>
+                    </div>
+
+                    <span>Movimente o lote de um ambiente para outro.</span>
+                </div>
+
+                <div class="transferencia-conteudo">
+
+                    <div class="lote-atual">
+                        <div class="lote-identificacao">
+                            <div class="icone-lote">
+                                <img src="../assets/imgs/alertas.svg" alt="">
+                            </div>
+
+                            <div class="lote-detalhes">
+                                <h3>Lote #LOTE-0101</h3>
+                                <span>
+                                    Atualmente no:
+                                    <strong>Veículo Refrigerado 01</strong>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="lote-data">
+                            <span>Desde</span>
+                            <strong>25/11/2026 - 14:32</strong>
+                        </div>
+                    </div>
+
+                    <div class="fluxo-transferencia">
+
+                        <div class="etapa-fluxo concluido">
+                            <div class="etapa-icone">
+                                <img src="../assets/imgs/armazem.svg" alt="Armazém">
+                            </div>
+
+                            <span>Armazém</span>
+                        </div>
+
+                        <img class="seta-fluxo" src="../assets/imgs/setinha.svg" alt="">
+
+                        <div class="etapa-fluxo atual">
+                            <div class="etapa-icone">
+                                <img src="../assets/imgs/caminhao.svg" alt="Veículo">
+                            </div>
+
+                            <span>Veículo refrigerado 01</span>
+                        </div>
+
+                        <img class="seta-fluxo" src="../assets/imgs/setinha.svg" alt="">
+
+                        <div class="etapa-fluxo futuro">
+                            <div class="etapa-icone">
+                                <img src="../assets/imgs/geladeira.svg" alt="Geladeira">
+                            </div>
+
+                            <span>Geladeira do mercado 01</span>
+                        </div>
+
+                        <button class="btn-transferir" type="button">
+                            <span>↔</span>
+                            Transferir Lote
+                        </button>
+                    </div>
+                </div>
+            </section>
         </div>
     </div>
 
@@ -99,32 +181,32 @@
                 '17:00'],
             datasets: [{
                 label: 'Temperatura',
-                data: [0, 2.67, 1.33, 2, 4, 2.47],
+                data: [-1, 2.67, 1.33, 2, 4, 2.47],
                 backgroundColor: 'rgb(255,44,44)',
                 borderColor: 'rgb(255,44,44)',
                 borderWidth: 1
             },
             {
-                label: 'Faixa Ideal (0 °C)',
+                label: 'Faixa Ideal (0,2 °C)',
+                data: [0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+                borderColor: '#16A34A',
+                borderWidth: 2,
+                borderDash: [6, 4],
+                pointRadius: 0,
+                pointHoverRadius: 0
+            },
+            {
+                label: 'Faixa Ideal (3,8 °C)',
+                data: [3.8, 3.8, 3.8, 3.8, 3.8, 3.8],
+                borderColor: '#16A34A',
+                borderWidth: 2,
+                borderDash: [6, 4],
+                pointRadius: 0,
+                pointHoverRadius: 0
+            },
+            {
+                label: 'Faixa em atenção (0 °C)',
                 data: [0, 0, 0, 0, 0, 0],
-                borderColor: '#16A34A',
-                borderWidth: 2,
-                borderDash: [6, 4],
-                pointRadius: 0,
-                pointHoverRadius: 0
-            },
-            {
-                label: 'Faixa Ideal (4 °C)',
-                data: [4, 4, 4, 4, 4, 4],
-                borderColor: '#16A34A',
-                borderWidth: 2,
-                borderDash: [6, 4],
-                pointRadius: 0,
-                pointHoverRadius: 0
-            },
-            {
-                label: 'Faixa em atenção (-2 °C)',
-                data: [-2, -2, -2, -2, -2, -2],
                 borderColor: '#F59E0B',
                 borderWidth: 2,
                 borderDash: [6, 4],
@@ -133,7 +215,7 @@
             },
             {
                 label: 'Faixa em atenção (6 °C)',
-                data: [6, 6, 6, 6, 6, 6],
+                data: [4, 4, 4, 4, 4, 4],
                 borderColor: '#F59E0B',
                 borderWidth: 2,
                 borderDash: [6, 4],
@@ -174,26 +256,26 @@
                     borderWidth: 1
                 },
                 {
-                    label: 'Faixa Ideal (85%)',
+                    label: 'Faixa Ideal (86%)',
+                    data: [86, 86, 86, 86, 86, 86],
+                    borderColor: '#16A34A',
+                    borderWidth: 2,
+                    borderDash: [6, 4],
+                    pointRadius: 0,
+                    pointHoverRadius: 0
+                },
+                {
+                    label: 'Faixa Ideal (94%)',
+                    data: [94, 94, 94, 94, 94, 94],
+                    borderColor: '#16A34A',
+                    borderWidth: 2,
+                    borderDash: [6, 4],
+                    pointRadius: 0,
+                    pointHoverRadius: 0
+                },
+                {
+                    label: 'Faixa em atenção (85%)',
                     data: [85, 85, 85, 85, 85, 85],
-                    borderColor: '#16A34A',
-                    borderWidth: 2,
-                    borderDash: [6, 4],
-                    pointRadius: 0,
-                    pointHoverRadius: 0
-                },
-                {
-                    label: 'Faixa Ideal (95%)',
-                    data: [95, 95, 95, 95, 95, 95],
-                    borderColor: '#16A34A',
-                    borderWidth: 2,
-                    borderDash: [6, 4],
-                    pointRadius: 0,
-                    pointHoverRadius: 0
-                },
-                {
-                    label: 'Faixa em atenção (80%)',
-                    data: [80, 80, 80, 80, 80, 80],
                     borderColor: '#F59E0B',
                     borderWidth: 2,
                     borderDash: [6, 4],
@@ -201,8 +283,8 @@
                     pointHoverRadius: 0
                 },
                 {
-                    label: 'Faixa em atenção (97%)',
-                    data: [97, 97, 97, 97, 97, 97],
+                    label: 'Faixa em atenção (95%)',
+                    data: [95, 95, 95, 95, 95, 95],
                     borderColor: '#F59E0B',
                     borderWidth: 2,
                     borderDash: [6, 4],
