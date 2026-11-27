@@ -66,10 +66,86 @@ function buscarAlertaHorario(fkEmpresa) {
     return database.executar(instrucaoSql);
 }
 
+function buscarKpiAmbientes(fkEmpresa) {
+    var instrucaoSql = `
+        SELECT
+        ROUND(temperatura, 2) AS temperatura_media,
+        ROUND(umidade, 2) AS umidade_media,
+        a.fk_empresa -- deixei a fk_empresa para controle no bd, no back n precisa
+        FROM leitura_sensor AS l
+        JOIN sensor AS s
+        ON l.fk_sensor = s.id
+        JOIN ambiente AS a
+        ON s.fk_ambiente = a.id
+        WHERE data_hora < NOW() - interval 5 minute
+        AND fk_empresa = ${fkEmpresa}
+        ORDER BY data_hora DESC
+        LIMIT 1;`
 
+    return database.executar(instrucaoSql)
+}
+
+function buscarQtdAlertasPorAmbiente(fkAmbiente, fkEmpresa) {
+    var instrucaoSql =
+        `SELECT 
+            a.id,
+            a.tipo_ambiente,
+            COUNT(*) quantidade_alertas
+            FROM leitura_sensor AS l
+            JOIN sensor AS s
+            ON l.fk_sensor = s.id
+            JOIN ambiente AS a
+            ON s.fk_ambiente = a.id
+            WHERE 
+                a.id = ${fkAmbiente}
+                AND a.fk_empresa = ${fkEmpresa}
+                AND (
+                    l.temperatura >= 4
+                    OR l.temperatura < 0
+                    OR l.umidade < 85
+                    OR l.umidade >= 95
+                    AND l.data_hora < NOW() - INTERVAL 24 HOUR 
+                )
+            GROUP BY a.id;
+`
+
+    return database.executar(instrucaoSql);
+}
+
+function buscarMedidasPorHoraDuranteDia(fkAmbiente, fkEmpresa){
+    var instrucaoSql = 
+    `
+    SELECT
+    ROUND(AVG(l.temperatura), 2) AS temperatura_media,
+    ROUND(AVG(l.umidade), 2) AS umidade_media,
+    HOUR(l.data_hora) AS horario,
+    a.fk_empresa
+FROM leitura_sensor AS l
+JOIN sensor AS s
+    ON l.fk_sensor = s.id
+JOIN ambiente AS a
+    ON s.fk_ambiente = a.id
+WHERE
+    a.fk_empresa = ${fkEmpresa}
+    AND a.id = ${fkAmbiente}
+    AND DATE(l.data_hora) = CURDATE()
+GROUP BY
+    HOUR(l.data_hora),
+    a.fk_empresa
+ORDER BY
+    horario;
+    `
+
+    return database.executar(instrucaoSql);
+}
 
 module.exports = {
+    // dashboard principal
     buscarKpi,
     buscarAlertaAmbiente,
-    buscarAlertaHorario
+    buscarAlertaHorario,
+    // tela ambientes
+    buscarKpiAmbientes,
+    buscarQtdAlertasPorAmbiente,
+    buscarMedidasPorHoraDuranteDia
 };
