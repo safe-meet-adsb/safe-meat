@@ -8,7 +8,7 @@ router.get("/buscarDadosOverview", function (req, res) {
 })
 
 router.get('/buscarDadosAmbiente', function(req, res){
-  dashboardController.buscarDadosKpiAmbientes(req, res)
+  dashboardController.buscarDadosAmbientes(req, res)
 })
 
 module.exports = router;

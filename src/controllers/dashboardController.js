@@ -35,7 +35,7 @@ function buscarDadosOverview(req, res) {
     }
 }
 
-function buscarDadosKpiAmbientes(req, res) {
+function buscarDadosAmbientes(req, res) {
     var fkAmbiente = req.query.id_ambiente
     var fkEmpresa = req.query.id;
 
@@ -46,13 +46,15 @@ function buscarDadosKpiAmbientes(req, res) {
     }else {
         Promise.all([
             dashboardModel.buscarKpiAmbientes(fkEmpresa),
-            dashboardModel.buscarQtdAlertasPorAmbiente(fkAmbiente, fkEmpresa)
+            dashboardModel.buscarQtdAlertasPorAmbiente(fkAmbiente, fkEmpresa),
+            dashboardModel.buscarMedidasPorHoraDuranteDia(fkAmbiente, fkEmpresa)
         ])
 
             .then(function (resultados) {
                 res.status(200).send({
                     kpis: resultados[0],
-                    ambientes: resultados[1]
+                    ambientes: resultados[1],
+                    medidas: resultados[2]
                 })
             }).catch(function (erro) {
                 console.log(erro);
@@ -68,5 +70,5 @@ function buscarDadosKpiAmbientes(req, res) {
 
 module.exports = {
     buscarDadosOverview,
-    buscarDadosKpiAmbientes
+    buscarDadosAmbientes
 }

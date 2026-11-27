@@ -87,7 +87,7 @@ function buscarKpiAmbientes(fkEmpresa) {
 
 function buscarQtdAlertasPorAmbiente(fkAmbiente, fkEmpresa) {
     var instrucaoSql =
-                    `SELECT 
+        `SELECT 
             a.id,
             a.tipo_ambiente,
             COUNT(*) quantidade_alertas
@@ -104,9 +104,37 @@ function buscarQtdAlertasPorAmbiente(fkAmbiente, fkEmpresa) {
                     OR l.temperatura < 0
                     OR l.umidade < 85
                     OR l.umidade >= 95
+                    AND l.data_hora < NOW() - INTERVAL 24 HOUR 
                 )
             GROUP BY a.id;
 `
+
+    return database.executar(instrucaoSql);
+}
+
+function buscarMedidasPorHoraDuranteDia(fkAmbiente, fkEmpresa){
+    var instrucaoSql = 
+    `
+    SELECT
+    ROUND(AVG(l.temperatura), 2) AS temperatura_media,
+    ROUND(AVG(l.umidade), 2) AS umidade_media,
+    HOUR(l.data_hora) AS horario,
+    a.fk_empresa
+FROM leitura_sensor AS l
+JOIN sensor AS s
+    ON l.fk_sensor = s.id
+JOIN ambiente AS a
+    ON s.fk_ambiente = a.id
+WHERE
+    a.fk_empresa = ${fkEmpresa}
+    AND a.id = ${fkAmbiente}
+    AND DATE(l.data_hora) = CURDATE()
+GROUP BY
+    HOUR(l.data_hora),
+    a.fk_empresa
+ORDER BY
+    horario;
+    `
 
     return database.executar(instrucaoSql);
 }
@@ -118,5 +146,6 @@ module.exports = {
     buscarAlertaHorario,
     // tela ambientes
     buscarKpiAmbientes,
-    buscarQtdAlertasPorAmbiente
+    buscarQtdAlertasPorAmbiente,
+    buscarMedidasPorHoraDuranteDia
 };
