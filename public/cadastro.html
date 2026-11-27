@@ -38,7 +38,10 @@
       <div id="div_senha"></div>
 
       <label for="ipt_confirmacaoSenha" class="label-inputs">Confirmação senha</label><br>
-      <input type="password" id="ipt_confirmacaoSenha" placeholder="Repita a senha" class="ipt-info"><br>
+      <input type="password" id="ipt_confirmacaoSenha" onkeyup="mostrarSenha()" placeholder="Repita a senha"
+        class="ipt-info"><br>
+
+      <div id="div_confirmacao"></div>
 
       <label for="ipt_codigoEmpresa" class="label-inputs">Código empresa</label><br>
       <input type="text" id="ipt_codigoEmpresa" placeholder="Código de sua empresa" class="ipt-info"><br>
@@ -157,6 +160,7 @@
   }
 
   function mostrarSenha() {
+    let confirmaSenha = ipt_confirmacaoSenha.value.trim();
     let senha = ipt_senha.value.trim();
     let temEspecial = senha.includes('!') || senha.includes('@') || senha.includes('#') || senha.includes('$') || senha.includes('.') || senha.includes('*')
     let senhaUpper = senha.toUpperCase();
@@ -185,6 +189,12 @@
       div_senha.innerHTML = `Senha <b style="color: #FFD700">Média</b>`
     } else {
       div_senha.innerHTML = `Senha <b style="color: red">Fraca</b>`
+    }
+
+    if (senha != confirmaSenha) {
+      div_confirmacao.innerHTML = `Senha <b style="color: red">Senha não coincidem</b>`
+    } else {
+      div_confirmacao.innerHTML = '';
     }
   }
 
