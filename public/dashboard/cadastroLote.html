@@ -10,7 +10,7 @@
     <link rel="icon" type="image/svg" href="../assets/imgs/logo.svg"> 
 </head>
 
-<body>
+<body onload="exibir()">
 
     <div class="conteiner">
         <div class="sidebar">
@@ -48,25 +48,25 @@
 
             <div class="container-perfil">
                 <div class="informacoes">
-                    <label for="ipt_id" class="label-inputs">
+                    <label for="ipt_codigo" class="label-inputs">
                         <h2>Código do lote</h2>
                     </label>
-                    <input type="text" id="ipt_id" placeholder="EX: SAFE0001" class="ipt-info">
+                    <input type="text" id="ipt_codigo" placeholder="EX: SAFE0001" class="ipt-info">
 
-                    <label for="ipt_origem" class="label-inputs">
+                    <label for="ipt_ambienteAtual" class="label-inputs">
                         <h2>Coloque o local de início</h2>
                     </label>
-                    <input type="text" id="ipt_origem" placeholder="EX: ARMARZÉM-01" class="ipt-info">
+                    <input type="text" id="ipt_ambienteAtual" placeholder="EX: ARMARZÉM-01" class="ipt-info">
 
                     <label for="ipt_peso" class="label-inputs">
                         <h2>Coloque o peso do lote</h2>
                     </label>
-                    <input type="text" id="ipt_peso" placeholder="EX: 100kg" class="ipt-info">
+                    <input type="number" id="ipt_peso" placeholder="EX: 100kg" class="ipt-info">
 
-                    <label for="ipt_primario" class="label-inputs">
+                    <label for="ipt_loteOrigem" class="label-inputs">
                         <h2>Lote de Origem:</h2>
                     </label>
-                    <input type="text" id="ipt_primario" placeholder="Código lote de origem" class="ipt-info">
+                    <input type="text" id="ipt_loteOrigem" placeholder="Código lote de origem" class="ipt-info">
                     <button>Cadastrar lote</button>
                 </div>
             </div>
@@ -77,5 +77,82 @@
 </html>
 
 <script>
+
+    function registrar(){
+
+        var codigo = ipt_codigo.value //unique - não pode ser registrado mais de uma vez
+        var ambienteAtual = ipt_ambienteAtual.value
+        var peso = Number(ipt_peso.value)
+        var loteOrigem = ipt_loteOrigem.value
+
+        //compreender a lógica por traz deste bloco de verificação
+        for (let i = 0; i < listaLotesRegistrados.length; i++) {
+            if (listaLotesRegistrados[i].codigo == codigo) { 
+                // idVeiculoVincular = listaLotesRegistrados[i].id
+                console.log("Erro: Lote já registrado!");
+                break;
+            } //modificar a partir de .codigo_ativacao + conteúdo do if
+        }
+
+
+        if (codigo == "" || ambienteAtual == "" || peso == "" || loteOrigem == "") {
+            alert("Preencha todos os campos!")
+        } else if (peso <= 0) {
+            alert("Peso Inválido!")
+        }
+        else {
+
+            fetch("/lote/registrar", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    codigoServer: codigo,
+                    ambienteAtualServer: ambienteAtual,
+                    pesoServer: peso,
+                    loteOrigemServer: loteOrigem 
+                }),
+            })
+                .then(function (resposta) {
+                    console.log("resposta: ", resposta);
+
+                    if (resposta.ok) {
+                        alert("Lote cadastrado com sucesso!")
+                    } else {
+                        alert("Lote já cadastrado na plataforma.") //que mensagem faria mais sentido? pois já validei anteriormente se o lote já está registrado no sistema
+                        throw "Houve um erro ao tentar realizar o registro!";
+                    }
+                })
+                .catch(function (resposta) {
+                    console.log(`#ERRO: ${resposta}`);
+                });
+
+            return false;
+        }
+    }
+
+    function exibir() {
+
+        fetch("/lote/exibir", {
+            method: "GET",
+        })
+            .then(function (resposta) {
+                resposta.json().then((lotes) => {
+                    veiculos.forEach((lotes) => {
+                        listaLotesRegistrados.push(lotes);
+                    });
+
+                    console.log("Lista de lotes registrados: ")
+                    for (let i = 0; i < listaLotesRegistrados.length; i++) {
+                        console.log(listaLotesRegistrados[i].codigo)
+                    }
+
+                });
+            })
+            .catch(function (resposta) {
+                console.log(`#ERRO: ${resposta}`);
+            });
+    }
 
 </script>

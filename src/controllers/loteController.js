@@ -7,11 +7,11 @@ function cadastrar(req, res) {
 
     // Faça as validações dos valores
     if (placa == undefined) {
-        res.status(400).send("Seu placa está undefined!");
+        res.status(400).send("placa está undefined!");
     } else if (origem == undefined) {
-        res.status(400).send("Seu origem está undefined!");
+        res.status(400).send("origem está undefined!");
     } else if (destino == undefined) {
-        res.status(400).send("Sua destino está undefined!");
+        res.status(400).send("destino está undefined!");
     } else {
 
         loteModel.cadastrar(placa, origem, destino)
@@ -38,7 +38,51 @@ function listar(req, res) {
     });
 }
 
+//Para registrar e exibir os lotes
+
+function registrar(req, res) {
+    var codigo = req.body.codigoServer;
+    var ambienteAtual = req.body.ambienteAtualServer;
+    var peso = req.body.pesoServer;
+    var loteOrigem = req.body.loteOrigemServer;
+
+    if (codigo == undefined) {
+        res.status(400).send("codigo está undefined!");
+    } else if (ambienteAtual == undefined) {
+        res.status(400).send("ambienteAtual está undefined!");
+    } else if (peso == undefined) {
+        res.status(400).send("peso está undefined!");
+    } else if (loteOrigem == undefined) {
+        res.status(400).send("loteOrigem está undefined!");
+    } else {
+
+        loteModel.registrar(codigo, ambienteAtual, peso, loteOrigem)
+            .then(
+                function (resultado) {
+                    res.json(resultado);
+                }
+            ).catch(
+                function (erro) {
+                    console.log(erro);
+                    console.log(
+                        "\nHouve um erro ao realizar o registro! Erro: ",
+                        erro.sqlMessage
+                    );
+                    res.status(500).json(erro.sqlMessage);
+                }
+            );
+    }
+}
+
+function exibir(req, res) {
+    loteModel.exibir().then((resultado) => {
+        res.status(200).json(resultado);
+    });
+}
+
 module.exports = {
     cadastrar,
-    listar
+    listar,
+    registrar,
+    exibir
 }
