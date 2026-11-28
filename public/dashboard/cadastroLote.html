@@ -7,6 +7,7 @@
     <title>Perfil | SafeMeat</title>
     <link rel="stylesheet" href="../css/dashboard.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="icon" type="image/svg" href="../assets/imgs/logo.svg"> 
 </head>
 
 <body>
@@ -33,9 +34,9 @@
                     <li>
                         <a class="caminho_nav" href="movimentacaoLote.html" style="background-color: #1978e4"><img
                                 src="../assets/imgs/planner.svg" alt="">Lotes</a>
-                    </li>
+                    </li><br><br>
                     <li>
-                        <a class="caminho_nav" href="index.html"><img src="../assets/imgs/planner.svg" alt="">Sair</a>
+                        <a class="caminho_nav" href="../index.html"><img src="../assets/imgs/sair.png" alt="">Sair</a>
                     </li>
                 </ul>
             </nav>
@@ -43,29 +44,29 @@
         <div class="content">
             <div class="header-content">
                 <h1>CADASTRE SEU LOTE</h1>
-            </div>
+            </div><br><br>
 
             <div class="container-perfil">
                 <div class="informacoes">
                     <label for="ipt_id" class="label-inputs">
-                        <h2>ID do lote</h2>
+                        <h2>Código do lote</h2>
                     </label>
                     <input type="text" id="ipt_id" placeholder="EX: SAFE0001" class="ipt-info">
 
                     <label for="ipt_origem" class="label-inputs">
                         <h2>Coloque o local de início</h2>
                     </label>
-                    <input type="text" id="ipt_origem" placeholder="ARMARZÉM-01" class="ipt-info">
+                    <input type="text" id="ipt_origem" placeholder="EX: ARMARZÉM-01" class="ipt-info">
 
                     <label for="ipt_peso" class="label-inputs">
                         <h2>Coloque o peso do lote</h2>
                     </label>
-                    <input type="text" id="ipt_peso" placeholder="100kg" class="ipt-info">
+                    <input type="text" id="ipt_peso" placeholder="EX: 100kg" class="ipt-info">
 
                     <label for="ipt_primario" class="label-inputs">
-                        <h2>Esse lote é primario?</h2>
+                        <h2>Lote de Origem:</h2>
                     </label>
-                    <input type="text" id="ipt_primario" placeholder="Primeira parte do lote??" class="ipt-info">
+                    <input type="text" id="ipt_primario" placeholder="Código lote de origem" class="ipt-info">
                     <button>Cadastrar lote</button>
                 </div>
             </div>

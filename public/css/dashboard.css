@@ -306,7 +306,7 @@ ul li a:hover {
 
 .cadastro_viagem {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
 }
 
 .cadastro_viagem a {

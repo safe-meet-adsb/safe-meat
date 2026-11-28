@@ -212,7 +212,7 @@ a {
     align-items: center;
     justify-content: space-between;
 
-    padding: 20px 40px;
+    padding: 2px 30px;
     border-bottom: 1px solid #1b2432;
 }
 
@@ -309,7 +309,7 @@ a {
 .footer-info p {
     font-size: 11px;
     line-height: 1.5;
-    margin-bottom: 12px;
+    margin: 0 0 12px 0;
 }
 
 /* E-mail */
