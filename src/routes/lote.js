@@ -11,4 +11,14 @@ router.post("/cadastrar", function (req, res) {
 router.get("/listar", function (req, res) {
     loteController.listar(req, res);
 });
+
+//Para registrar e exibir os lotes
+router.get("/resgistrar", function (req, res) {
+    loteController.registrar(req, res);
+});
+
+router.get("/exibir", function (req, res) {
+    loteController.exibir(req, res);
+});
+
 module.exports = router;
