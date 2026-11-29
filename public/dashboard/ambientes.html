@@ -114,7 +114,7 @@
                                 <h3>Lote #LOTE-0101</h3>
                                 <span>
                                     Atualmente no:
-                                    <strong>Veículo Refrigerado 01</strong>
+                                    <strong id="ambienteLoteAtual">Veículo Refrigerado 01</strong>
                                 </span>
                             </div>
                         </div>
@@ -142,7 +142,7 @@
                                 <img src="../assets/imgs/caminhao.svg" alt="Veículo">
                             </div>
 
-                            <span>Veículo refrigerado 01</span>
+                            <span id="ambienteFluxoAtual">Veículo refrigerado 01</span>
                         </div>
 
                         <img class="seta-fluxo" src="../assets/imgs/setinha.svg" alt="">
@@ -155,7 +155,7 @@
                             <span>Geladeira do mercado 01</span>
                         </div>
 
-                        <button class="btn-transferir" type="button">
+                        <button class="btn-transferir" type="button" onclick="transferir()">
                             <span>↔</span>
                             Transferir Lote
                         </button>
@@ -164,6 +164,108 @@
             </section>
         </div>
     </div>
+
+<div class="modal-overlay" id="modalTransferencia">
+
+    <!-- Card principal do modal -->
+    <div class="modal-transferencia">
+
+        <!-- Cabeçalho -->
+        <div class="modal-header">
+            <div class="modal-titulo">
+                <span>↔</span>
+                <h2>Transferir Lote</h2>
+            </div>
+
+            <button type="button" class="btn-fechar-modal" onclick="fecharModal()">
+                &times;
+            </button>
+        </div>
+
+        <p class="modal-descricao">
+            Selecione o ambiente para o lote.
+        </p>
+
+        <div class="modal-lote-atual">
+            <div class="modal-icone-lote">
+                <img src="../assets/imgs/alertas.svg" alt="">
+            </div>
+
+            <div class="modal-lote-info">
+                <strong id="modalNumeroLote">Lote #LOTE-0101</strong>
+
+                <span>
+                    Ambiente atual:
+                    <strong id="modalAmbienteAtual">Veículo Refrigerado 01</strong>
+                </span>
+            </div>
+        </div>
+
+        <div class="modal-ambientes">
+
+            <h3>Novo Ambiente</h3>
+
+            <label class="opcao-ambiente">
+                <input type="radio" name="ambienteDestino" value="Armazém Principal">
+
+                <div class="opcao-icone">
+                    <img src="../assets/imgs/armazem.svg" alt="">
+                </div>
+
+                <div class="opcao-info">
+                    <strong>Armazém Principal</strong>
+                    <span>Armazenamento</span>
+                </div>
+
+                <span class="radio-visual"></span>
+            </label>
+
+            <label class="opcao-ambiente">
+                <input type="radio" name="ambienteDestino" value="Veículo Refrigerado 01">
+
+                <div class="opcao-icone">
+                    <img src="../assets/imgs/caminhao.svg" alt="">
+                </div>
+
+                <div class="opcao-info">
+                    <strong>Veículo Refrigerado 01</strong>
+                    <span>Transporte</span>
+                </div>
+
+                <span class="radio-visual"></span>
+            </label>
+
+            <label class="opcao-ambiente">
+                <input type="radio" name="ambienteDestino" value="Geladeira do Mercado 01">
+
+                <div class="opcao-icone">
+                    <img src="../assets/imgs/geladeira.svg" alt="">
+                </div>
+
+                <div class="opcao-info">
+                    <strong>Geladeira do Mercado 01</strong>
+                    <span>Comercialização</span>
+                </div>
+
+                <span class="radio-visual"></span>
+            </label>
+
+        </div>
+
+        <div class="modal-acoes">
+            <button type="button" class="btn-cancelar-modal" onclick="fecharModal()">
+                Cancelar
+            </button>
+
+            <button type="button" class="btn-confirmar-modal" onclick="confirmarTransferencia()">
+                <span>↔</span>
+                Confirmar Transferência
+            </button>
+        </div>
+
+    </div>
+</div>
+
 
 
 </body>
@@ -309,6 +411,64 @@
         }
     });
 
+
+function transferir() {
+
+
+    console.log("Modal:", document.getElementById("modalTransferencia"));
+    console.log("Ambiente atual:", document.getElementById("ambienteLoteAtual"));
+    console.log("Ambiente do modal:", document.getElementById("modalAmbienteAtual"));
+
+
+
+    var modal = document.getElementById("modalTransferencia");
+
+    var ambienteAtual = document.getElementById("ambienteLoteAtual").innerText;
+
+    var opcoesAmbientes = document.querySelectorAll('input[name="ambienteDestino"]');
+
+    opcoesAmbientes.forEach(function (opcao) {
+
+        opcao.checked = false;
+
+        opcao.disabled = opcao.value === ambienteAtual;
+
+    });
+
+
+    modal.classList.add("ativo");
+}
+
+
+function fecharModal() {
+
+    var modal = document.getElementById("modalTransferencia");
+
+    modal.classList.remove("ativo");
+}
+
+
+function confirmarTransferencia() {
+
+    var ambienteSelecionado = document.querySelector('input[name="ambienteDestino"]:checked');
+
+    if (ambienteSelecionado == null) {
+
+        alert("Selecione um ambiente de destino para continuar.");
+
+        return;
+    }
+
+    var novoAmbiente = ambienteSelecionado.value;
+
+    document.getElementById("ambienteLoteAtual").innerText = novoAmbiente;
+
+    document.getElementById("ambienteFluxoAtual").innerText = novoAmbiente;
+
+    fecharModal();
+
+    alert("Lote transferido com sucesso para: " + novoAmbiente);
+}
 
 </script>
 
