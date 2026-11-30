@@ -23,17 +23,19 @@ function listar() {
     return database.executar(instrucaoSql);
 }
 
-//para registrar e exibir lotes
+// LOTES 
 
 function registrar(codigo, ambienteAtual, peso, loteOrigem) {
 
     var instrucaoSql = `
 
-        INSERT INTO viagem (origem, destino, fk_veiculo)
-        SELECT '${origem}', '${destino}', id
-        FROM veiculo
-        WHERE placa_veiculo = '${placa}';
-    `; //ADICIONAR QUERY CORRETA
+        INSERT INTO lote (codigo, fk_ambiente_atual, peso, fk_lote_origem)
+        SELECT '${codigo}', ambiente.id, ${peso}, origem.id
+        FROM ambiente
+        LEFT JOIN lote AS origem
+            ON origem.codigo = '${loteOrigem}'
+        WHERE ambiente.nome = '${ambienteAtual}';
+    `;
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
 
@@ -41,7 +43,7 @@ function registrar(codigo, ambienteAtual, peso, loteOrigem) {
 }
 
 function exibir() {
-    var instrucaoSql = `SELECT id, placa_veiculo FROM veiculo`;
+    var instrucaoSql = `SELECT id, codigo FROM lote`;
     //ADICIONAR QUERY CORRETA
 
     return database.executar(instrucaoSql);

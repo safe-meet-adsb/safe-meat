@@ -474,3 +474,14 @@ FROM ambiente JOIN sensor
 ON fk_ambiente = ambiente.id
 JOIN leitura_sensor ON fk_sensor = sensor.id
 GROUP BY fk_ambiente, fk_sensor;
+
+
+-- TESTES DE QUERY PARA MODEL - LOTE (OK, está puxando)
+SELECT 'LOTE-0006', ambiente.id, 500, origem.id
+        FROM ambiente
+        LEFT JOIN lote AS origem
+            ON origem.codigo = 'LOTE-0001'
+        WHERE ambiente.nome = 'GEL-02';
+        
+SELECT * FROM lote;
+SELECT * FROM ambiente;
