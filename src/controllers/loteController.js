@@ -38,6 +38,8 @@ function listar(req, res) {
     });
 }
 
+
+
 //Para registrar e exibir os lotes
 
 function registrar(req, res) {
@@ -81,7 +83,9 @@ function exibir(req, res) {
 }
 
 function listarMovimentacaoLote(req, res){
-    //vou adicionar o código - raquel
+    loteModel.listarMovimentacaoLote().then((resultado) => {
+        res.status(200).json(resultado);
+    });
 }
 
 module.exports = {

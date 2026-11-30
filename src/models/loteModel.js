@@ -15,6 +15,7 @@ function cadastrar(fk_veiculo, origem, destino) {
     return database.executar(instrucaoSql);
 }
 
+// fazendo listagem dos IDs e placas dos veiculos ja cadastrados
 function listar() {
     var instrucaoSql = `SELECT id, placa_veiculo FROM veiculo`;
 
@@ -22,6 +23,27 @@ function listar() {
 }
 
 // LOTES 
+
+// Listando todas asa movimentações de lotes de uma empresa
+function listarMovimentacaoLote(){
+    var instrucaoSql= `SELECT 
+        l.codigo AS lote,
+        ao.nome AS origem,
+        ad.nome AS destino,
+        DATE_FORMAT(m.data_hora, '%d/%m/%Y') AS data_movimentacao
+        FROM movimentacao_lote m 
+        JOIN lote l 
+        ON l.id = m.fk_lote
+        LEFT JOIN ambiente ao 
+        ON ao.id = m.fk_ambiente_origem
+        JOIN ambiente ad
+        ON ad.id = m.fk_ambiente_destino
+        WHERE ad.fk_empresa = 1
+        ORDER BY m.data_hora DESC;
+    `;
+
+    return database.executar(instrucaoSql);
+}
 
 function registrar(codigo, ambienteAtual, peso, loteOrigem) {
 
@@ -52,5 +74,6 @@ module.exports = {
     cadastrar,
     listar,
     registrar,
-    exibir
+    exibir,
+    listarMovimentacaoLote
 };
