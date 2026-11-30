@@ -2,15 +2,13 @@ const { registrar, exibir } = require("../controllers/loteController");
 var database = require("../database/config")
 
 // Coloque os mesmos parâmetros aqui. Vá para a var instrucaoSql
-function cadastrar(placa, origem, destino) {
+function cadastrar(fk_veiculo, origem, destino) {
 
     var instrucaoSql = `
 
-        INSERT INTO viagem (origem, destino, fk_veiculo)
-        SELECT '${origem}', '${destino}', id
-        FROM veiculo
-        WHERE placa_veiculo = '${placa}';
-    `; //ADICIONAR QUERY CORRETA
+        INSERT INTO viagem (origem, destino, fk_veiculo) VALUES
+    ('${origem}', '${destino}', ${fk_veiculo});
+    `;
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
 

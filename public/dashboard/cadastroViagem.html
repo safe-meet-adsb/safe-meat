@@ -78,6 +78,8 @@
         var destino = ipt_chegada.value;
         var idveiculoVincular
 
+        
+        
         for (let i = 0; i < listaveiculosCadastradas.length; i++) {
             if (listaveiculosCadastradas[i].codigo_ativacao == codigoveiculo) {
                 idVeiculoVincular = listaveiculosCadastradas[i].id
@@ -85,8 +87,6 @@
                 break;
             }
         }
-
-
         if (placa == "" || origem == "" || destino == "") {
             alert("Preencha todos os campos!")
         } else if (placa.length != 8) {
@@ -100,7 +100,7 @@
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({
-                    placaServer: placa,
+                    idveiculoVincular: idPlaca,
                     origemServer: origem,
                     destinoServer: destino
                 }),

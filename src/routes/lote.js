@@ -13,7 +13,7 @@ router.get("/listar", function (req, res) {
 });
 
 //Para registrar e exibir os lotes
-router.get("/resgistrar", function (req, res) {
+router.post("/resgistrar", function (req, res) {
     loteController.registrar(req, res);
 });
 
