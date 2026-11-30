@@ -38,6 +38,8 @@ function listar(req, res) {
     });
 }
 
+
+
 //Para registrar e exibir os lotes
 
 function registrar(req, res) {
@@ -80,9 +82,16 @@ function exibir(req, res) {
     });
 }
 
+function listarMovimentacaoLote(req, res){
+    loteModel.listarMovimentacaoLote().then((resultado) => {
+        res.status(200).json(resultado);
+    });
+}
+
 module.exports = {
     cadastrar,
     listar,
     registrar,
-    exibir
+    exibir,
+    listarMovimentacaoLote
 }

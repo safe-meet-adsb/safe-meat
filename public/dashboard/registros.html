@@ -10,7 +10,7 @@
     <link rel="icon" type="image/svg" href="../assets/imgs/logo.svg"> 
 </head>
 
-<body>
+<body onload="carregarRegistros()">
 
     <div class="conteiner">
         <div class="sidebar">
@@ -52,12 +52,12 @@
 
             <div class="container-registro">
                 <div class="filtro">
-                    <input type="text" placeholder="Buscar por ambiente" id="ipt_search">
-                    <select id="">
-                        <option value="1">Crítico</option>
-                        <option value="2">Em Atenção</option>
-                        <option value="3">Ideal</option>
-                        <option value="4">Todas as gravidades</option>
+                    <input type="text" placeholder="Buscar por ambiente" id="ipt_search" oninput="exibirRegistros()">
+                    <select id="select_status" onchange="exibirRegistros()">
+                        <option value="Todos">Todas as gravidades</option>
+                        <option value="Crítico">Crítico</option>
+                        <option value="Atenção">Em Atenção</option>
+                        <option value="Ideal">Ideal</option>
                     </select>
                 </div>
 
@@ -73,15 +73,7 @@
                         </tr>
                     </thead>
 
-                    <tbody>
-                        <tr onclick="abrirAmbiente()">
-                            <td>GELADEIRA-1</td>
-                            <td>Geladeira</td>
-                            <td class="format-hora-tabela">12/10/2026 08:30</span></td>
-                            <td>2.5 °C</td>
-                            <td>98%</td>
-                            <td class="registro-critico">Crítico</td>
-                        </tr>
+                    <tbody id="tbody_registros">
                     </tbody>
                 </table>
             </div>
@@ -89,6 +81,62 @@
     </div>
 </body>
 <script>
+    var fkEmpresa = sessionStorage.FK_EMPRESA;
+    var listaRegistros = [];
+
+    function carregarRegistros() {
+        fetch(`/registros/buscarRegistros?id=${fkEmpresa}`, {method: "GET", cache: "no-store"}
+          
+    
+        ).then(function (res) {
+            if (res.ok) {
+                return res.json();
+            }
+            throw new Error("Erro ao buscar registros");
+        }).then(function (dados) {
+            listaRegistros = dados;
+            exibirRegistros();
+            setTimeout(carregarRegistros, 60000);
+        }).catch(function (erro) {
+            console.log(erro);
+            setTimeout(carregarRegistros, 60000);
+        });
+    }
+
+    function exibirRegistros() {
+        tbody_registros.innerHTML = "";
+        var busca = ipt_search.value.toLowerCase();
+        var gravidade = select_status.value;
+
+        for (var i = 0; i < listaRegistros.length; i++) {
+            var registro = listaRegistros[i];
+
+            if (registro.nome.toLowerCase().includes(busca)
+                && (gravidade == "Todos" || registro.status == gravidade)) {
+                var classeStatus = "";
+                if (registro.status == "Crítico") {
+                    classeStatus = "registro-critico";
+                } else if (registro.status == "Atenção") {
+                    classeStatus = "registro-atencao";
+                } else {
+                    classeStatus = "registro-ideal";
+                }
+
+                var dataHora = new Date(registro.data_hora).toLocaleString("pt-BR");
+                tbody_registros.innerHTML += `
+                    <tr onclick="abrirAmbiente()">
+                        <td>${registro.nome}</td>
+                        <td>${registro.tipo_ambiente}</td>
+                        <td class="format-hora-tabela">${dataHora}</td>
+                        <td>${registro.temperatura} °C</td>
+                        <td>${registro.umidade}%</td>
+                        <td class="${classeStatus}">${registro.status}</td>
+                    </tr>
+                `;
+            }
+        }
+    }
+
     function abrirAmbiente() {
         window.location.href = 'ambientes.html'
     }
