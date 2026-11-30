@@ -23,6 +23,7 @@ var aquariosRouter = require("./src/routes/aquarios");
 var empresasRouter = require("./src/routes/empresas");
 var chamadosRouter = require('./src/routes/chamados')
 var dashboardRouter = require("./src/routes/dashboard");
+var registrosRouter = require("./src/routes/registros");
 var loteRouter = require("./src/routes/lote");
 
 app.use(express.json());
@@ -39,6 +40,7 @@ app.use("/aquarios", aquariosRouter);
 app.use("/empresas", empresasRouter);
 app.use("/chamados", chamadosRouter);
 app.use("/dashboard", dashboardRouter);
+app.use("/registros", registrosRouter);
 app.use("/lote", loteRouter);
 
 app.listen(PORTA_APP, function () {
