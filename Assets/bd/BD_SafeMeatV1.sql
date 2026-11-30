@@ -378,6 +378,21 @@ SELECT
     GROUP BY a.nome, a.id
     ORDER BY total_alertas DESC
     LIMIT 5;
+    
+-- AMBIENTES COM MAIS MINUTOS EM ESTADO CRÍTICO
+SELECT
+    am.nome AS ambiente,
+    COUNT(DISTINCT DATE_FORMAT(l.data_hora, '%Y-%m-%d %H:%i')) AS total_alertas
+FROM leitura_sensor l
+JOIN sensor s ON s.id = l.fk_sensor
+JOIN ambiente am ON am.id = s.fk_ambiente
+WHERE am.fk_empresa = 1
+  AND DATEDIFF(NOW(), l.data_hora) < 7
+  AND (l.temperatura < 0 OR l.temperatura > 4
+       OR l.umidade < 85 OR l.umidade > 95)
+GROUP BY am.id, am.nome
+ORDER BY total_alertas DESC
+LIMIT 5;
 
 -- GRÁFICO HORÁRIOS COM MAIS ALERTAS
 	SELECT
@@ -413,7 +428,20 @@ SELECT
 		ORDER BY total_alertas DESC, horario DESC
 		LIMIT 5;
 
-
+-- HORÁRIOS COM MAIS MINUTOS EM ESTADO CRÍTICO
+SELECT
+    HOUR(l.data_hora) AS horario,
+    COUNT(DISTINCT DATE_FORMAT(l.data_hora, '%Y-%m-%d %H:%i')) AS total_alertas
+FROM leitura_sensor l
+JOIN sensor s ON s.id = l.fk_sensor
+JOIN ambiente am ON am.id = s.fk_ambiente
+WHERE am.fk_empresa = 1
+  AND DATEDIFF(NOW(), l.data_hora) < 7
+  AND (l.temperatura < 0 OR l.temperatura > 4
+       OR l.umidade < 85 OR l.umidade > 95)
+GROUP BY HOUR(l.data_hora)
+ORDER BY total_alertas DESC, horario
+LIMIT 5;
 
 
 -- LOTES QUE ESTÃO EM UM AMBIENTE
@@ -475,6 +503,28 @@ ON fk_ambiente = ambiente.id
 JOIN leitura_sensor ON fk_sensor = sensor.id
 GROUP BY fk_ambiente, fk_sensor;
 
+SELECT
+    a.nome,
+    a.tipo_ambiente AS tipo,
+    l.data_hora,
+    l.temperatura,
+    l.umidade,
+    CASE
+        WHEN l.id IS NULL THEN 'Sem leitura'
+        WHEN l.temperatura < 0 OR l.temperatura > 4
+          OR l.umidade < 85 OR l.umidade > 95 THEN 'Crítico'
+        WHEN l.temperatura BETWEEN 0.5 AND 3.5
+         AND l.umidade BETWEEN 87 AND 93 THEN 'Ideal'
+        ELSE 'Atenção'
+    END AS status
+FROM ambiente a
+LEFT JOIN sensor s ON s.fk_ambiente = a.id AND s.ativo = 1
+LEFT JOIN leitura_sensor l ON l.fk_sensor = s.id
+    AND l.data_hora = (SELECT MAX(data_hora)
+                       FROM leitura_sensor
+                       WHERE fk_sensor = s.id)
+WHERE a.fk_empresa = 1
+ORDER BY FIELD(status, 'Crítico', 'Atenção', 'Sem leitura', 'Ideal'), a.nome;
 
 -- TESTES DE QUERY PARA MODEL - LOTE (OK, está puxando)
 SELECT 'LOTE-0006', ambiente.id, 500, origem.id
