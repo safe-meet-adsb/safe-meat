@@ -75,7 +75,7 @@
                         </tr>
                     </thead>
 
-                    <tbody>
+                    <tbody id="listarMovimentacao">
                         <tr>
                             <td>ABC1D23</td>
                             <td>Pirituba</td>
@@ -104,3 +104,43 @@
 </body>
 
 </html>
+
+<script>
+
+
+
+    function listarMovimentacaoLote() {
+
+        
+        fetch("/lote/listarMovimentacaoLote", {
+            method: "GET",
+        })
+            .then(function (resposta) {
+                resposta.json().then((veiculos) => {
+                    veiculos.forEach((veiculo) => {
+                        listarMovimentacaoLote.push(veiculo);
+                    });
+
+                    
+                    for (let i = 0; i < listarMovimentacaoLote.length; i++) {
+                        console.log(listarMovimentacaoLote[i].placa)
+                    }
+
+                });
+            })
+            .catch(function (resposta) {
+                console.log(`#ERRO: ${resposta}`);
+            });
+            for(let i = 0; i < listarMovimentacaoLote.length; i++){
+
+            listarMovimentacao.innerHTML += `
+                <tr>
+                            <td>${listarMovimentacaoLote[i]["lote"]}</td>
+                            <td>${listarMovimentacaoLote[i]["origem"]}</td>
+                            <td>${listarMovimentacaoLote[i]["destino"]}</td>
+                            <td>${listarMovimentacaoLote[i]["data_movimentacao"]}</td>
+                </tr>
+            `;
+        }
+    }
+</script>
