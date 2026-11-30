@@ -80,9 +80,14 @@ function exibir(req, res) {
     });
 }
 
+function listarMovimentacaoLote(req, res){
+    //vou adicionar o código - raquel
+}
+
 module.exports = {
     cadastrar,
     listar,
     registrar,
-    exibir
+    exibir,
+    listarMovimentacaoLote
 }
