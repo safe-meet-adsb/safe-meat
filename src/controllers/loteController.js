@@ -1,12 +1,12 @@
 var loteModel = require("../models/loteModel");
 
 function cadastrar(req, res) {
-    var placa = req.body.placaServer;
+    var fk_veiculo = req.body.idPlaca;
     var origem = req.body.origemServer;
     var destino = req.body.destinoServer;
 
     // Faça as validações dos valores
-    if (placa == undefined) {
+    if (fk_veiculo == undefined) {
         res.status(400).send("placa está undefined!");
     } else if (origem == undefined) {
         res.status(400).send("origem está undefined!");
@@ -14,7 +14,7 @@ function cadastrar(req, res) {
         res.status(400).send("destino está undefined!");
     } else {
 
-        loteModel.cadastrar(placa, origem, destino)
+        loteModel.cadastrar(id, origem, destino)
             .then(
                 function (resultado) {
                     res.json(resultado);
@@ -80,9 +80,14 @@ function exibir(req, res) {
     });
 }
 
+function listarMovimentacaoLote(req, res){
+    //vou adicionar o código - raquel
+}
+
 module.exports = {
     cadastrar,
     listar,
     registrar,
-    exibir
+    exibir,
+    listarMovimentacaoLote
 }

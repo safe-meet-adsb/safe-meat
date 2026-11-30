@@ -525,3 +525,13 @@ LEFT JOIN leitura_sensor l ON l.fk_sensor = s.id
                        WHERE fk_sensor = s.id)
 WHERE a.fk_empresa = 1
 ORDER BY FIELD(status, 'Crítico', 'Atenção', 'Sem leitura', 'Ideal'), a.nome;
+
+-- TESTES DE QUERY PARA MODEL - LOTE (OK, está puxando)
+SELECT 'LOTE-0006', ambiente.id, 500, origem.id
+        FROM ambiente
+        LEFT JOIN lote AS origem
+            ON origem.codigo = 'LOTE-0001'
+        WHERE ambiente.nome = 'GEL-02';
+        
+SELECT * FROM lote;
+SELECT * FROM ambiente;
