@@ -71,6 +71,7 @@ function registrar(req, res) {
     var ambienteAtual = req.body.ambienteAtualServer;
     var peso = req.body.pesoServer;
     var loteOrigem = req.body.loteOrigemServer;
+    var ambienteOrigem = null;
 
     if (codigo == undefined) {
         res.status(400).send("codigo está undefined!");
@@ -85,6 +86,8 @@ function registrar(req, res) {
         loteModel.registrar(codigo, ambienteAtual, peso, loteOrigem)
             .then(
                 function (resultado) {
+                    var idLote = resultado.insertId;
+                    loteModel.registrarMovimentacao(idLote, ambienteOrigem, ambienteAtual)
                     res.json(resultado);
                 }
             ).catch(
@@ -113,6 +116,15 @@ function listarMovimentacaoLote(req, res){
     });
 }
 
+function exibirAmbientes(req, res) {
+
+    var fkEmpresa = req.params.fkEmpresa;
+
+    loteModel.exibirAmbientes(fkEmpresa).then((resultado) => {
+        res.status(200).json(resultado);
+    });
+}
+
 module.exports = {
     cadastrar,
     listar,
@@ -120,5 +132,6 @@ module.exports = {
     exibir,
     listarMovimentacaoLote,
     listarLotes,
-    buscarViagens
+    buscarViagens,
+    exibirAmbientes
 }
