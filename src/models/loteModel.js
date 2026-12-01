@@ -54,10 +54,10 @@ function buscarViagens(fkEmpresa) {
 // LOTES 
 
 // Listando todas asa movimentações de lotes de uma empresa
-function listarMovimentacaoLote(){
+function listarMovimentacaoLote(fkEmpresa){
     var instrucaoSql= `SELECT 
         l.codigo AS lote,
-        ao.nome AS origem,
+        IFNULL(ao.nome, 'Lote de Origem -->' ) AS origem,
         ad.nome AS destino,
         DATE_FORMAT(m.data_hora, '%d/%m/%Y') AS data_movimentacao
         FROM movimentacao_lote m 
@@ -67,7 +67,7 @@ function listarMovimentacaoLote(){
         ON ao.id = m.fk_ambiente_origem
         JOIN ambiente ad
         ON ad.id = m.fk_ambiente_destino
-        WHERE ad.fk_empresa = 1
+        WHERE ad.fk_empresa = ${fkEmpresa}
         ORDER BY m.data_hora DESC;
     `;
 

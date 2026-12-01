@@ -10,7 +10,7 @@
     <link rel="icon" type="image/svg" href="../assets/imgs/logo.svg"> 
 </head>
 
-<body>
+<body onload="listarMovimentacaoLote()">
 
     <div class="conteiner">
         <div class="sidebar">
@@ -76,64 +76,49 @@
                     </thead>
 
                     <tbody id="listarMovimentacao">
-                        <tr>
-                            <td>Lote-#123</td>
-                            <td>Armazém</td>
-                            <td>Veículo</td>
-                            <td>26/10/2026</td>
-                        </tr>
-                        <tr>
-                            <td>Lote-#1831</td>
-                            <td>Véiculo</td>
-                            <td>Geladeira</td>
-                            <td>26/11/2026</td>
-                        </tr>
-                     
+                        
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
+
+    <script>
+    async function listarMovimentacaoLote() {
+        const tbody = document.getElementById('listarMovimentacao');
+        if (!tbody) return console.error('Elemento #listarMovimentacao não encontrado');
+        tbody.innerHTML = '';
+
+        try {
+            const fkEmpresa = sessionStorage.FK_EMPRESA;
+            const url = fkEmpresa ? `/lote/listarMovimentacaoLote/${fkEmpresa}` : '/lote/listarMovimentacaoLote';
+            const resposta = await fetch(url, { method: 'GET' });
+            if (!resposta.ok) {
+                console.error('Resposta do servidor não OK', resposta.status);
+                return;
+            }
+
+            const lotes = await resposta.json();
+            if (!Array.isArray(lotes)) {
+                console.error('Resposta inesperada (esperado array):', lotes);
+                return;
+            }
+
+            lotes.forEach((lote) => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${lote.lote ?? ''}</td>
+                        <td>${lote.origem ?? ''}</td>
+                        <td>${lote.destino ?? ''}</td>
+                        <td>${lote.data_movimentacao ?? ''}</td>
+                    </tr>`;
+            });
+        } catch (erro) {
+            console.error('#ERRO:', erro);
+        }
+    }
+    </script>
+
 </body>
 
 </html>
-
-<script>
-
-
-
-    function listarMovimentacaoLote() {
-
-        
-        fetch("/lote/listarMovimentacaoLote", {
-            method: "GET",
-        })
-            .then(function (resposta) {
-                resposta.json().then((veiculos) => {
-                    veiculos.forEach((veiculo) => {
-                        listarMovimentacaoLote.push(veiculo);
-                    });
-
-                    
-                    for (let i = 0; i < listarMovimentacaoLote.length; i++) {
-                        console.log(listarMovimentacaoLote[i].placa)
-                    }
-
-                });
-            })
-            .catch(function (resposta) {
-                console.log(`#ERRO: ${resposta}`);
-            });
-            for(let i = 0; i < listarMovimentacaoLote.length; i++){
-
-            listarMovimentacao.innerHTML += `
-                <tr>
-                            <td>${listarMovimentacaoLote[i]["lote"]}</td>
-                            <td>${listarMovimentacaoLote[i]["origem"]}</td>
-                            <td>${listarMovimentacaoLote[i]["destino"]}</td>
-                            <td>${listarMovimentacaoLote[i]["data_movimentacao"]}</td>
-                </tr>
-            `;
-        }
-    }
-</script>

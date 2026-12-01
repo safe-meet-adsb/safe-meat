@@ -107,7 +107,8 @@ function exibir(req, res) {
 }
 
 function listarMovimentacaoLote(req, res){
-    loteModel.listarMovimentacaoLote().then((resultado) => {
+    var fkEmpresa = req.params.fkEmpresa;
+    loteModel.listarMovimentacaoLote(fkEmpresa).then((resultado) => {
         res.status(200).json(resultado);
     });
 }
@@ -117,7 +118,5 @@ module.exports = {
     listar,
     registrar,
     exibir,
-    listarMovimentacaoLote,
-    listarLotes,
-    buscarViagens
+    listarMovimentacaoLote
 }
