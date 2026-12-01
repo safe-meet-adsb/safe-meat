@@ -10,7 +10,7 @@
     <link rel="icon" type="image/svg" href="../assets/imgs/logo.svg"> 
 </head>
 
-<body>
+<body onload="listarMovimentacaoLote()">
 
     <div class="conteiner">
         <div class="sidebar">
@@ -43,7 +43,7 @@
         </div>
         <div class="content">
             <div class="header-content">
-                <h1>REGISTRO DA MOVIMENTAÇÃO DOS LOTES</h1>
+                <h1>MOVIMENTAÇÃO DOS LOTES</h1>
                 <a href="perfil.html">
                     <img src="../assets/imgs/user-round.svg" alt="">
                 </a>
@@ -68,39 +68,57 @@
                 <table>
                     <thead>
                         <tr>
-                            <th>id do lote</th>
+                            <th>Código do lote</th>
                             <th>Origem</th>
                             <th>Destino</th>
                             <th>Data do Cadastro do lote</th>
                         </tr>
                     </thead>
 
-                    <tbody>
-                        <tr>
-                            <td>ABC1D23</td>
-                            <td>Pirituba</td>
-                            <td>Paulista</td>
-                            <td>26/10/2026</td>
-                        </tr>
-
-                        <tr>
-                            <td>FKF1D93</td>
-                            <td>Guaianases</td>
-                            <td>Ribeirão Pires</td>
-                            <td>05/05/2026</td>
-                        </tr>
-
-                        <tr>
-                            <td>ZMC1D73</td>
-                            <td>Cachoeirinha</td>
-                            <td>Indaiatuba</td>
-                            <td>24/08/2026</td>
-                        </tr>
+                    <tbody id="listarMovimentacao">
+                        
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
+
+    <script>
+    async function listarMovimentacaoLote() {
+        const tbody = document.getElementById('listarMovimentacao');
+        if (!tbody) return console.error('Elemento #listarMovimentacao não encontrado');
+        tbody.innerHTML = '';
+
+        try {
+            const fkEmpresa = sessionStorage.FK_EMPRESA;
+            const url = fkEmpresa ? `/lote/listarMovimentacaoLote/${fkEmpresa}` : '/lote/listarMovimentacaoLote';
+            const resposta = await fetch(url, { method: 'GET' });
+            if (!resposta.ok) {
+                console.error('Resposta do servidor não OK', resposta.status);
+                return;
+            }
+
+            const lotes = await resposta.json();
+            if (!Array.isArray(lotes)) {
+                console.error('Resposta inesperada (esperado array):', lotes);
+                return;
+            }
+
+            lotes.forEach((lote) => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${lote.lote ?? ''}</td>
+                        <td>${lote.origem ?? ''}</td>
+                        <td>${lote.destino ?? ''}</td>
+                        <td>${lote.data_movimentacao ?? ''}</td>
+                    </tr>`;
+            });
+        } catch (erro) {
+            console.error('#ERRO:', erro);
+        }
+    }
+    </script>
+
 </body>
 
 </html>

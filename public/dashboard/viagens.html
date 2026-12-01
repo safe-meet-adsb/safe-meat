@@ -10,7 +10,7 @@
     <link rel="icon" type="image/svg" href="../assets/imgs/logo.svg"> 
 </head>
 
-<body>
+<body onload="carregarViagens()">
 
     <div class="conteiner">
         <div class="sidebar">
@@ -59,11 +59,6 @@
                 </div>
                 <div class="filtro">
                     <input type="text" placeholder="Buscar por placa" id="ipt_search">
-                    <select id="">
-                        <option value="1">24hrs</option>
-                        <option value="2">7 Dias</option>
-                        <option value="3">30 dias</option>
-                    </select>
                 </div>
                 <table>
                     <thead>
@@ -71,36 +66,71 @@
                             <th>Placa do Veículo</th>
                             <th>Origem</th>
                             <th>Destino</th>
+                            <th>Lote</th>
                             <th>Data do Cadastro da Viagem</th>
                         </tr>
                     </thead>
 
-                    <tbody>
+                    <tbody id="tbody_viagem">
                         <tr>
                             <td>ABC1D23</td>
                             <td>Pirituba</td>
                             <td>Paulista</td>
+                            <td>Lote 01</td>
                             <td>26/10/2026</td>
                         </tr>
 
-                        <tr>
-                            <td>FKF1D93</td>
-                            <td>Guaianases</td>
-                            <td>Ribeirão Pires</td>
-                            <td>05/05/2026</td>
-                        </tr>
-
-                        <tr>
-                            <td>ZMC1D73</td>
-                            <td>Cachoeirinha</td>
-                            <td>Indaiatuba</td>
-                            <td>24/08/2026</td>
-                        </tr>
+                     
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
 </body>
+
+<script>
+
+    var fkEmpresa = sessionStorage.FK_EMPRESA;
+    var listaViagens = [];
+
+
+    function carregarViagens() {
+        fetch(`/lote/buscarViagens/${fkEmpresa}`
+          
+    
+        ).then(function (res) {
+            if (res.ok) {
+                return res.json();
+            }
+            throw new Error("Erro ao buscar registros");
+        }).then(function (dados) {
+            listaViagens = dados;
+            exibirViagens();
+        }).catch(function (erro) {
+            console.log(erro);
+        });
+    }
+
+    function exibirViagens() {
+        tbody_viagem.innerHTML = "";
+        var busca = ipt_search.value.toLowerCase();
+
+        for (var i = 0; i < listaViagens.length; i++) {
+            var viagem = listaViagens[i];
+
+                var dataHora = new Date(viagem.data_hora).toLocaleString("pt-BR");
+                tbody_viagem.innerHTML += `
+                    <tr>
+                        <td>${viagem.placa_veiculo}</td>
+                        <td>${viagem.origem}</td>
+                        <td>${viagem.destino}</td>
+                        <td>${viagem.lote}</td>
+                        <td>${viagem.data_hora}</td>
+                    </tr>
+                `;
+            }
+        }
+    
+</script>
 
 </html>

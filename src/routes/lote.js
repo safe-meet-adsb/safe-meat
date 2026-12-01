@@ -8,12 +8,20 @@ router.post("/cadastrar", function (req, res) {
     loteController.cadastrar(req, res);
 })
 
-router.get("/listar", function (req, res) {
+router.get("/listar/:fkEmpresa", function (req, res) {
     loteController.listar(req, res);
 });
 
+router.get("/listarLotes/:fkEmpresa", function (req, res) {
+    loteController.listarLotes(req, res);
+});
+
+router.get("/buscarViagens/:fkEmpresa", function (req, res) {
+    loteController.buscarViagens(req, res);
+});
+
 //Para registrar e exibir os lotes
-router.post("/resgistrar", function (req, res) {
+router.post("/registrar", function (req, res) {
     loteController.registrar(req, res);
 });
 
@@ -21,8 +29,8 @@ router.get("/exibir", function (req, res) {
     loteController.exibir(req, res);
 });
 
-router.get("/listarMovimentacaoLote", function (req, res) {
-    loteController.exibir(req, res);
+router.get("/listarMovimentacaoLote/:fkEmpresa", function (req, res) {
+    loteController.listarMovimentacaoLote(req, res);
 });
 
 module.exports = router;
