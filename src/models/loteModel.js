@@ -66,7 +66,7 @@ function registrar(codigo, ambienteAtual, peso, loteOrigem) {
 }
 
 function exibir() {
-    var instrucaoSql = `SELECT id, codigo FROM lote`;
+    var instrucaoSql = `SELECT id, codigo FROM lote;`;
     //ADICIONAR QUERY CORRETA
 
     return database.executar(instrucaoSql);
