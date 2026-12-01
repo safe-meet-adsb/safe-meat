@@ -10,7 +10,7 @@
     <link rel="icon" type="image/svg" href="../assets/imgs/logo.svg">
 </head>
 
-<body>
+<body onload="carregarDadosAmbiente()">
 
     <div class="conteiner">
         <div class="sidebar">
@@ -58,7 +58,7 @@
                     <span>Temperatura Atual</span>
                     <div>
                         <img src="../assets/imgs/temperatura.svg" width="50" alt="Temperatura">
-                        <h1>2.8°C</h1>
+                        <h1 id="temperaturaMedia">--°C</h1>
                     </div>
                     <h6>Faixa ideal: 0°C a 4°C</h6>
                 </div>
@@ -66,7 +66,7 @@
                     <span>Umidade Atual</span>
                     <div>
                         <img src="../assets/imgs/umidade.svg" width="50" alt="Temperatura">
-                        <h1>93.7%</h1>
+                        <h1 id="umidadeMedia">--%</h1>
                     </div>
                     <h6>Faixa ideal: 85% a 95%</h6>
                 </div>
@@ -74,7 +74,7 @@
                     <span>Quantidade de alertas críticos</span>
                     <div>
                         <img src="../assets/imgs/alerta-card.svg" width="50" alt="Temperatura">
-                        <h1>1</h1>
+                        <h1 id="quantidadeAlertas">--</h1>
                     </div>
                     <h6>(Nas últimas 24hrs)</h6>
                 </div>
@@ -276,146 +276,174 @@
 
     console.log(idAmbiente);
 
-    const chartTemperatura = document.getElementById('chartTemperatura');
-    const chartUmidade = document.getElementById('chartUmidade');
+    const fkEmpresa = sessionStorage.FK_EMPRESA;
 
-    new Chart(chartTemperatura, {
-        type: 'line',
-        data: {
-            labels: ['12:00',
-                '13:00',
-                '14:00',
-                '15:00',
-                '16:00',
-                '17:00'],
-            datasets: [{
-                label: 'Temperatura',
-                data: [-1, 2.67, 1.33, 2, 4, 2.47],
-                backgroundColor: 'rgb(255,44,44)',
-                borderColor: 'rgb(255,44,44)',
-                borderWidth: 1
+    var chartTemperatura = null;
+    var chartUmidade = null;
+
+    function carregarDadosAmbiente() {
+
+        if (idAmbiente == null || fkEmpresa == null) {
+            alert("Não foi possível identificar a empresa ou o ambiente.");
+            return;
+        }
+
+        fetch(`/dashboard/buscarDadosAmbiente?id=${fkEmpresa}&id_ambiente=${idAmbiente}`, {
+            method: "GET",
+            cache: "no-store"
+        }).then(function (resposta) {
+
+            if (resposta.ok) {
+                return resposta.json();
+            }
+
+            throw new Error("Erro ao buscar dados do ambiente.");
+
+        }).then(function (dados) {
+
+            console.log(dados);
+
+            atualizarIndicadores(dados);
+            atualizarGraficos(dados.medidas);
+            setTimeout(carregarDadosAmbiente, 300000);
+
+        }).catch(function (erro) {
+            console.log(erro);
+            setTimeout(carregarDadosAmbiente, 300000);
+        });
+    }
+
+    function atualizarIndicadores(dados) {
+
+        var kpi = dados.kpis[0];
+        var ambiente = dados.ambientes[0];
+
+        document.getElementById("temperaturaMedia").innerText =
+            Number(kpi.temperatura_media).toFixed(2) + "°C";
+
+        document.getElementById("umidadeMedia").innerText =
+            Number(kpi.umidade_media).toFixed(2) + "%";
+
+        document.getElementById("quantidadeAlertas").innerText =
+            ambiente.quantidade_alertas;
+    }
+
+    function atualizarGraficos(medidas) {
+
+        var horarios = [];
+        var temperaturas = [];
+        var umidades = [];
+
+        medidas.sort(function (a, b) {
+            return a.horario - b.horario;
+        });
+
+        for (var i = 0; i < medidas.length; i++) {
+
+            horarios.push(String(medidas[i].horario).padStart(2, "0") + ":00");
+
+            temperaturas.push(Number(medidas[i].temperatura_media));
+
+            umidades.push(Number(medidas[i].umidade_media));
+        }
+
+        if (chartTemperatura != null) {
+            chartTemperatura.destroy();
+        }
+
+        if (chartUmidade != null) {
+            chartUmidade.destroy();
+        }
+
+        chartTemperatura = new Chart(document.getElementById("chartTemperatura"), {
+            type: "line",
+            data: {
+                labels: horarios,
+                datasets: [
+                    {
+                        label: "Temperatura média",
+                        data: temperaturas,
+                        borderColor: "rgb(255,44,44)",
+                        backgroundColor: "rgb(255,44,44)",
+                        borderWidth: 2
+                    },
+                    {
+                        label: "Limite inferior ideal (0°C)",
+                        data: horarios.map(() => 0),
+                        borderColor: "#16A34A",
+                        borderDash: [6, 4],
+                        pointRadius: 0,
+                        borderWidth: 2
+                    },
+                    {
+                        label: "Limite superior ideal (4°C)",
+                        data: horarios.map(() => 4),
+                        borderColor: "#16A34A",
+                        borderDash: [6, 4],
+                        pointRadius: 0,
+                        borderWidth: 2
+                    }
+                ]
             },
-            {
-                label: 'Faixa Ideal (0,2 °C)',
-                data: [0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
-                borderColor: '#16A34A',
-                borderWidth: 2,
-                borderDash: [6, 4],
-                pointRadius: 0,
-                pointHoverRadius: 0
-            },
-            {
-                label: 'Faixa Ideal (3,8 °C)',
-                data: [3.8, 3.8, 3.8, 3.8, 3.8, 3.8],
-                borderColor: '#16A34A',
-                borderWidth: 2,
-                borderDash: [6, 4],
-                pointRadius: 0,
-                pointHoverRadius: 0
-            },
-            {
-                label: 'Faixa em atenção (0 °C)',
-                data: [0, 0, 0, 0, 0, 0],
-                borderColor: '#F59E0B',
-                borderWidth: 2,
-                borderDash: [6, 4],
-                pointRadius: 0,
-                pointHoverRadius: 0
-            },
-            {
-                label: 'Faixa em atenção (4 °C)',
-                data: [4, 4, 4, 4, 4, 4],
-                borderColor: '#F59E0B',
-                borderWidth: 2,
-                borderDash: [6, 4],
-                pointRadius: 0,
-                pointHoverRadius: 0
-            }]
-        },
-        options: {
-            maintainAspectRatio: false,
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    ticks: {
-                        callback: function (value) {
-                            return value + '°C';
+            options: {
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        ticks: {
+                            callback: function (value) {
+                                return value + "°C";
+                            }
                         }
                     }
                 }
             }
-        }
-    });
+        });
 
-    new Chart(chartUmidade, {
-        type: 'line',
-        data: {
-            labels: ['12:00',
-                '13:00',
-                '14:00',
-                '15:00',
-                '16:00',
-                '17:00'],
-            datasets: [
-                {
-                    label: 'Umidade',
-                    data: [98, 95, 93, 92, 90, 94],
-                    backgroundColor: 'rgb(15,82,186)',
-                    borderColor: 'rgb(15,82,186)',
-                    borderWidth: 1
-                },
-                {
-                    label: 'Faixa Ideal (86%)',
-                    data: [86, 86, 86, 86, 86, 86],
-                    borderColor: '#16A34A',
-                    borderWidth: 2,
-                    borderDash: [6, 4],
-                    pointRadius: 0,
-                    pointHoverRadius: 0
-                },
-                {
-                    label: 'Faixa Ideal (94%)',
-                    data: [94, 94, 94, 94, 94, 94],
-                    borderColor: '#16A34A',
-                    borderWidth: 2,
-                    borderDash: [6, 4],
-                    pointRadius: 0,
-                    pointHoverRadius: 0
-                },
-                {
-                    label: 'Faixa em atenção (85%)',
-                    data: [85, 85, 85, 85, 85, 85],
-                    borderColor: '#F59E0B',
-                    borderWidth: 2,
-                    borderDash: [6, 4],
-                    pointRadius: 0,
-                    pointHoverRadius: 0
-                },
-                {
-                    label: 'Faixa em atenção (95%)',
-                    data: [95, 95, 95, 95, 95, 95],
-                    borderColor: '#F59E0B',
-                    borderWidth: 2,
-                    borderDash: [6, 4],
-                    pointRadius: 0,
-                    pointHoverRadius: 0
-                }
-            ]
-        },
-        options: {
-            maintainAspectRatio: false,
-            scales: {
-                y: {
-                    max: 100,
-                    ticks: {
-                        callback: function (value) {
-                            return value + '%';
+        chartUmidade = new Chart(document.getElementById("chartUmidade"), {
+            type: "line",
+            data: {
+                labels: horarios,
+                datasets: [
+                    {
+                        label: "Umidade média",
+                        data: umidades,
+                        borderColor: "rgb(15,82,186)",
+                        backgroundColor: "rgb(15,82,186)",
+                        borderWidth: 2
+                    },
+                    {
+                        label: "Limite inferior ideal (85%)",
+                        data: horarios.map(() => 85),
+                        borderColor: "#16A34A",
+                        borderDash: [6, 4],
+                        pointRadius: 0,
+                        borderWidth: 2
+                    },
+                    {
+                        label: "Limite superior ideal (95%)",
+                        data: horarios.map(() => 95),
+                        borderColor: "#16A34A",
+                        borderDash: [6, 4],
+                        pointRadius: 0,
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        max: 100,
+                        ticks: {
+                            callback: function (value) {
+                                return value + "%";
+                            }
                         }
                     }
                 }
             }
-        }
-    });
+        });
+    }
 
 
     function transferir() {
