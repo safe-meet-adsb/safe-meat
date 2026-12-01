@@ -60,7 +60,7 @@ function buscarAlertaHorario(fkEmpresa) {
     return database.executar(instrucaoSql);
 }
 
-function buscarKpiAmbientes(fkAmbiente) {
+function buscarKpiAmbientes(fkEmpresa, fkAmbiente) {
     var instrucaoSql = `
         SELECT
         ROUND(temperatura, 2) AS temperatura_media,
@@ -72,7 +72,7 @@ function buscarKpiAmbientes(fkAmbiente) {
         JOIN ambiente AS a
         ON s.fk_ambiente = a.id
         WHERE data_hora < NOW() - interval 5 minute
-        AND fk_ambiente = ${fkAmbiente}
+        AND fk_ambiente = ${fkAmbiente} AND a.fk_empresa = ${fkEmpresa}
         ORDER BY data_hora DESC
         LIMIT 1;`
 
@@ -106,9 +106,9 @@ function buscarQtdAlertasPorAmbiente(fkAmbiente, fkEmpresa) {
     return database.executar(instrucaoSql);
 }
 
-function buscarMedidasPorHoraDuranteDia(fkAmbiente, fkEmpresa){
-    var instrucaoSql = 
-    `
+function buscarMedidasPorHoraDuranteDia(fkAmbiente, fkEmpresa) {
+    var instrucaoSql =
+        `
     SELECT
     ROUND(AVG(l.temperatura), 2) AS temperatura_media,
     ROUND(AVG(l.umidade), 2) AS umidade_media,
