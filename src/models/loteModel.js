@@ -58,7 +58,7 @@ function buscarViagens(fkEmpresa) {
 function listarMovimentacaoLote(fkEmpresa){
     var instrucaoSql= `SELECT 
         l.codigo AS lote,
-        IFNULL(ao.nome, 'Lote de Origem -->' ) AS origem,
+        IFNULL(ao.nome, 'Ambiente de Origem -->' ) AS origem,
         ad.nome AS destino,
         DATE_FORMAT(m.data_hora, '%d/%m/%Y') AS data_movimentacao
         FROM movimentacao_lote m 
