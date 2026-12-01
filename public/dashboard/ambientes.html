@@ -54,7 +54,7 @@
                 <span>Dados atualizados automaticamente a cada 5 minutos.</span>
             </div>
             <div class="card-conteiner">
-                <div class="card card-ambiente card-ideal">
+                <div id="cardTemperatura" class="card card-ambiente card-ideal">
                     <span>Temperatura Atual</span>
                     <div>
                         <img src="../assets/imgs/temperatura.svg" width="50" alt="Temperatura">
@@ -62,7 +62,7 @@
                     </div>
                     <h6>Faixa ideal: 0°C a 4°C</h6>
                 </div>
-                <div class="card card-ambiente card-ideal">
+                <div id="cardUmidade" class="card card-ambiente card-ideal">
                     <span>Umidade Atual</span>
                     <div>
                         <img src="../assets/imgs/umidade.svg" width="50" alt="Temperatura">
@@ -313,19 +313,61 @@
         });
     }
 
+    function atualizarCorCard(card, valor, tipo) {
+
+        card.classList.remove("card-ideal", "card-atencao", "card-critico");
+
+        if (tipo === "temperatura") {
+
+            if ((valor >= 0 && valor <= 0.2) || (valor >= 3.8 && valor <= 4)) {
+                card.classList.add("card-atencao");
+            } else if (valor < 0 || valor > 4) {
+                card.classList.add("card-critico");
+            } else {
+                card.classList.add("card-ideal");
+            }
+
+        } else if (tipo === "umidade") {
+
+            if ((valor >= 85 && valor <= 85.9) || (valor >= 94.1 && valor <= 95)) {
+                card.classList.add("card-atencao");
+            } else if (valor < 85 || (valor > 85.9 && valor < 86) ||
+                (valor > 94 && valor < 94.1) || valor > 95) {
+                card.classList.add("card-critico");
+            } else {
+                card.classList.add("card-ideal");
+            }
+        }
+    }
+
     function atualizarIndicadores(dados) {
 
         var kpi = dados.kpis[0];
         var ambiente = dados.ambientes[0];
 
+        var temperatura = Number(kpi.temperatura_media);
+        var umidade = Number(kpi.umidade_media);
+
         document.getElementById("temperaturaMedia").innerText =
-            Number(kpi.temperatura_media).toFixed(2) + "°C";
+            temperatura.toFixed(2) + "°C";
 
         document.getElementById("umidadeMedia").innerText =
-            Number(kpi.umidade_media).toFixed(2) + "%";
+            umidade.toFixed(2) + "%";
 
         document.getElementById("quantidadeAlertas").innerText =
             ambiente.quantidade_alertas;
+
+        atualizarCorCard(
+            document.getElementById("cardTemperatura"),
+            temperatura,
+            "temperatura"
+        );
+
+        atualizarCorCard(
+            document.getElementById("cardUmidade"),
+            umidade,
+            "umidade"
+        );
     }
 
     function atualizarGraficos(medidas) {
