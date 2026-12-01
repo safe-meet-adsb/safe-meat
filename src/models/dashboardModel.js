@@ -60,7 +60,7 @@ function buscarAlertaHorario(fkEmpresa) {
     return database.executar(instrucaoSql);
 }
 
-function buscarKpiAmbientes(fkEmpresa) {
+function buscarKpiAmbientes(fkAmbiente) {
     var instrucaoSql = `
         SELECT
         ROUND(temperatura, 2) AS temperatura_media,
@@ -72,7 +72,7 @@ function buscarKpiAmbientes(fkEmpresa) {
         JOIN ambiente AS a
         ON s.fk_ambiente = a.id
         WHERE data_hora < NOW() - interval 5 minute
-        AND fk_empresa = ${fkEmpresa}
+        AND fk_ambiente = ${fkAmbiente}
         ORDER BY data_hora DESC
         LIMIT 1;`
 

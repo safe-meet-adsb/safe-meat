@@ -45,7 +45,7 @@ function buscarDadosAmbientes(req, res) {
         res.status(400).send('Sua FkAmbiente está undefined')
     }else {
         Promise.all([
-            dashboardModel.buscarKpiAmbientes(fkEmpresa),
+            dashboardModel.buscarKpiAmbientes(fkAmbiente),
             dashboardModel.buscarQtdAlertasPorAmbiente(fkAmbiente, fkEmpresa),
             dashboardModel.buscarMedidasPorHoraDuranteDia(fkAmbiente, fkEmpresa)
         ])

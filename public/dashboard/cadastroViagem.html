@@ -4,13 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perfil | SafeMeat</title>
+    <title>Cadastro Viagem | SafeMeat</title>
     <link rel="stylesheet" href="../css/dashboard.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="icon" type="image/svg" href="../assets/imgs/logo.svg">
 </head>
 
-<body onload="listar()">
+<body onload="listar(), listarLotes()">
 
     <div class="conteiner">
         <div class="sidebar">
@@ -60,7 +60,11 @@
                         <h2>Destino</h2>
                     </label>
                     <input type="text" id="ipt_chegada" placeholder="Local de chegada" class="ipt-info">
-                    <button onclick="cadastrar()">Cadastrar Veiculo</button>
+                    <label for="ipt_lote" class="label-inputs">
+                        <h2>Lote transportado</h2>
+                    </label>
+                    <input type="text" id="ipt_lote" placeholder="Código do lote" class="ipt-info">
+                    <button onclick="cadastrar()">Cadastrar Viagem</button>
                 </div>
             </div>
         </div>
@@ -72,6 +76,7 @@
 <script>
 
     var listaveiculosCadastradas = [];
+    var listaLotes = [];
     var fk_empresa = sessionStorage.FK_EMPRESA;
 
     function cadastrar() {
@@ -79,7 +84,9 @@
         var placa = ipt_placa.value;
         var origem = ipt_saida.value;
         var destino = ipt_chegada.value;
+        var lote = ipt_lote.value;
         var idVeiculoVincular
+        var loteEncontrado = false;
 
 
 
@@ -94,8 +101,21 @@
                             break;
                         }
                     }
+
+            for (let i = 0; i < listaLotes.length; i++){
+                if (listaLotes[i].codigo == lote){
+                    loteEncontrado = true;
+                }
+            }
+            
+            if (!loteEncontrado){
+                alert("Lote não encontrado.")
+                return;
+            }
                 
             console.log("id achado:", idVeiculoVincular);
+            console.log("lote achado:", lote);
+            
 
             fetch("/lote/cadastrar", {
                 method: "POST",
@@ -105,7 +125,8 @@
                 body: JSON.stringify({
                     idVeiculoVincular: idVeiculoVincular,
                     origemServer: origem,
-                    destinoServer: destino
+                    destinoServer: destino,
+                    loteServer: lote
                 }),
             })
                 .then(function (resposta) {
@@ -114,7 +135,7 @@
                     
 
                     if (resposta.ok) {
-                        alert("Viagem cadastrado com sucesso!")
+                        alert("Viagem cadastrada com sucesso!")
                     } else {
                         alert("Placa não encontrada.")
                         throw "Houve um erro ao tentar realizar o cadastro!";
@@ -142,6 +163,29 @@
                     console.log("Lista das placas cadastradas: ")
                     for (let i = 0; i < listaveiculosCadastradas.length; i++) {
                         console.log(listaveiculosCadastradas[i].placa_veiculo)
+                    }
+
+                });
+            })
+            .catch(function (resposta) {
+                console.log(`#ERRO: ${resposta}`);
+            });
+    }
+
+    function listarLotes() {
+
+        fetch(`/lote/listarLotes/${fk_empresa}`, {
+            method: "GET",
+        })
+            .then(function (resposta) {
+                resposta.json().then((lotes) => {
+                    lotes.forEach((lote) => {
+                        listaLotes.push(lote);
+                    });
+
+                    console.log("Lista dos lotes: ")
+                    for (let i = 0; i < listaLotes.length; i++) {
+                        console.log(listaLotes[i].codigo)
                     }
 
                 });

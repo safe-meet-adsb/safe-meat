@@ -2,12 +2,12 @@
 var database = require("../database/config")
 
 // Coloque os mesmos parâmetros aqui. Vá para a var instrucaoSql
-function cadastrar(fk_veiculo, origem, destino) {
+function cadastrar(fk_veiculo, origem, destino, lote) {
 
     var instrucaoSql = `
 
-        INSERT INTO viagem (origem, destino, fk_veiculo) VALUES
-    ('${origem}', '${destino}', ${fk_veiculo});
+        INSERT INTO viagem (origem, destino, fk_veiculo, lote) VALUES
+    ('${origem}', '${destino}', ${fk_veiculo}, '${lote}');
     `;
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
@@ -21,6 +21,32 @@ function listar(fkEmpresa) {
                         JOIN ambiente a 
                         ON a.fk_veiculo = v.id
                         WHERE a.fk_empresa = ${fkEmpresa};`;
+
+    return database.executar(instrucaoSql);
+}
+
+function listarLotes(fkEmpresa) {
+    var instrucaoSql = `SELECT l.codigo FROM lote l
+                        JOIN ambiente a
+                        ON a.id = l.fk_ambiente_atual
+                        WHERE a.fk_empresa = ${fkEmpresa};`;
+
+    return database.executar(instrucaoSql);
+}
+
+function buscarViagens(fkEmpresa) {
+    var instrucaoSql = `SELECT v.placa_veiculo, 
+                        vi.origem, 
+                        vi.destino,  
+                        vi.lote, 
+                        DATE_FORMAT(vi.data_hora, '%d/%m/%Y') AS data_hora 
+                        FROM viagem vi
+                        JOIN veiculo v
+                        ON v.id = vi.fk_veiculo
+                        JOIN ambiente a
+                        ON a.fk_veiculo = v.id
+                        WHERE a.fk_empresa = ${fkEmpresa}
+                        ORDER BY data_hora DESC;`;
 
     return database.executar(instrucaoSql);
 }
@@ -78,5 +104,7 @@ module.exports = {
     listar,
     registrar,
     exibir,
-    listarMovimentacaoLote
+    listarMovimentacaoLote,
+    listarLotes,
+    buscarViagens
 };

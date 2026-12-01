@@ -10,7 +10,7 @@
     <link rel="icon" type="image/svg" href="../assets/imgs/logo.svg"> 
 </head>
 
-<body>
+<body onload="carregarViagens()">
 
     <div class="conteiner">
         <div class="sidebar">
@@ -71,7 +71,7 @@
                         </tr>
                     </thead>
 
-                    <tbody>
+                    <tbody id="tbody_viagem">
                         <tr>
                             <td>ABC1D23</td>
                             <td>Pirituba</td>
@@ -87,5 +87,50 @@
         </div>
     </div>
 </body>
+
+<script>
+
+    var fkEmpresa = sessionStorage.FK_EMPRESA;
+    var listaViagens = [];
+
+
+    function carregarViagens() {
+        fetch(`/lote/buscarViagens/${fkEmpresa}`
+          
+    
+        ).then(function (res) {
+            if (res.ok) {
+                return res.json();
+            }
+            throw new Error("Erro ao buscar registros");
+        }).then(function (dados) {
+            listaViagens = dados;
+            exibirViagens();
+        }).catch(function (erro) {
+            console.log(erro);
+        });
+    }
+
+    function exibirViagens() {
+        tbody_viagem.innerHTML = "";
+        var busca = ipt_search.value.toLowerCase();
+
+        for (var i = 0; i < listaViagens.length; i++) {
+            var viagem = listaViagens[i];
+
+                var dataHora = new Date(viagem.data_hora).toLocaleString("pt-BR");
+                tbody_viagem.innerHTML += `
+                    <tr>
+                        <td>${viagem.placa_veiculo}</td>
+                        <td>${viagem.origem}</td>
+                        <td>${viagem.destino}</td>
+                        <td>${viagem.lote}</td>
+                        <td>${viagem.data_hora}</td>
+                    </tr>
+                `;
+            }
+        }
+    
+</script>
 
 </html>
