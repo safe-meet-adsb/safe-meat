@@ -67,7 +67,7 @@
                         <h2>Lote de Origem:</h2>
                     </label>
                     <input type="text" id="ipt_loteOrigem" placeholder="Código lote de origem" class="ipt-info">
-                    <button>Cadastrar lote</button>
+                    <button onclick="registrar()">Cadastrar lote</button>
                 </div>
             </div>
         </div>
@@ -84,15 +84,7 @@
         var ambienteAtual = ipt_ambienteAtual.value
         var peso = Number(ipt_peso.value)
         var loteOrigem = ipt_loteOrigem.value
-
-        //compreender a lógica por traz deste bloco de verificação
-        for (let i = 0; i < listaLotesRegistrados.length; i++) {
-            if (listaLotesRegistrados[i].codigo == codigo) { 
-                // idVeiculoVincular = listaLotesRegistrados[i].id
-                console.log("Erro: Lote já registrado!");
-                break;
-            } //modificar a partir de .codigo_ativacao + conteúdo do if
-        }
+        var idLotecadastrar;
 
 
         if (codigo == "" || ambienteAtual == "" || peso == "") {
@@ -102,6 +94,14 @@
         }
         else {
 
+            //compreender a lógica por traz deste bloco de verificação
+        for (let i = 0; i < listaLotesRegistrados.length; i++) {
+            if (listaLotesRegistrados[i].codigo == codigo) { 
+                idLotecadastrar = listaLotesRegistrados[i].id
+                console.log("Registrando novo lote. Codígo:", codigo);
+                break;
+            } //modificar a partir de .codigo_ativacao + conteúdo do if
+        }
             fetch("/lote/registrar", {
                 method: "POST",
                 headers: {
@@ -138,14 +138,15 @@
             method: "GET",
         })
             .then(function (resposta) {
-                resposta.json().then((lotes) => {
-                    veiculos.forEach((lotes) => {
+                resposta.json().then((lote) => {
+                    lotes.forEach((lotes) => {
                         listaLotesRegistrados.push(lotes);
                     });
 
                     console.log("Lista de lotes registrados: ")
                     for (let i = 0; i < listaLotesRegistrados.length; i++) {
                         console.log(listaLotesRegistrados[i].codigo)
+
                     }
 
                 });
