@@ -118,5 +118,7 @@ module.exports = {
     listar,
     registrar,
     exibir,
-    listarMovimentacaoLote
+    listarMovimentacaoLote,
+    listarLotes,
+    buscarViagens
 }
