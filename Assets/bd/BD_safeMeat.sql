@@ -106,6 +106,7 @@ CREATE TABLE viagem (
 	origem VARCHAR(45) 	NOT NULL,
 	destino VARCHAR(45) NOT NULL,
     data_hora DATETIME DEFAULT CURRENT_TIMESTAMP,
+    lote VARCHAR(20),
 	fk_veiculo INT NOT NULL,
 	CONSTRAINT fk_viagem_veiculo FOREIGN KEY (fk_veiculo) REFERENCES veiculo(id)
 );

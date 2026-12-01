@@ -12,6 +12,10 @@ router.get("/listar/:fkEmpresa", function (req, res) {
     loteController.listar(req, res);
 });
 
+router.get("/listarLotes/:fkEmpresa", function (req, res) {
+    loteController.listarLotes(req, res);
+});
+
 //Para registrar e exibir os lotes
 router.post("/resgistrar", function (req, res) {
     loteController.registrar(req, res);
