@@ -26,13 +26,14 @@ function listar(fkEmpresa) {
 }
 
 function listarLotes(fkEmpresa) {
-    var instrucaoSql = `SELECT l.codigo FROM lote l
+    var instrucaoSql = `SELECT l.id, l.codigo FROM lote l
                         JOIN ambiente a
                         ON a.id = l.fk_ambiente_atual
                         WHERE a.fk_empresa = ${fkEmpresa};`;
 
     return database.executar(instrucaoSql);
 }
+
 
 function buscarViagens(fkEmpresa) {
     var instrucaoSql = `SELECT v.placa_veiculo, 
@@ -74,16 +75,42 @@ function listarMovimentacaoLote(fkEmpresa){
     return database.executar(instrucaoSql);
 }
 
+// function registrar(codigo, ambienteAtual, peso, loteOrigem) {
+
+//     var instrucaoSql = `
+
+//         INSERT INTO lote (codigo, fk_ambiente_atual, peso, fk_lote_origem)
+//         SELECT '${codigo}', ambiente.id, ${peso}, origem.id
+//         FROM ambiente
+//         LEFT JOIN lote AS origem
+//             ON origem.codigo = '${loteOrigem}'
+//         WHERE ambiente.nome = '${ambienteAtual}';
+//     `;
+
+//     console.log("Executando a instrução SQL: \n" + instrucaoSql);
+
+//     return database.executar(instrucaoSql);
+// }
+
 function registrar(codigo, ambienteAtual, peso, loteOrigem) {
 
     var instrucaoSql = `
 
-        INSERT INTO lote (codigo, fk_ambiente_atual, peso, fk_lote_origem)
-        SELECT '${codigo}', ambiente.id, ${peso}, origem.id
-        FROM ambiente
-        LEFT JOIN lote AS origem
-            ON origem.codigo = '${loteOrigem}'
-        WHERE ambiente.nome = '${ambienteAtual}';
+        INSERT INTO lote (codigo, fk_ambiente_atual, peso, fk_lote_origem) VALUES
+        ('${codigo}', ${ambienteAtual}, ${peso}, '${loteOrigem}');
+    `;
+
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+
+    return database.executar(instrucaoSql);
+}
+
+function registrarMovimentacao(idLote, ambienteOrigem, ambienteAtual) {
+
+    var instrucaoSql = `
+
+        INSERT INTO movimentacao_lote (fk_lote, fk_ambiente_origem, fk_ambiente_destino) VALUES
+        (${idLote}, ${ambienteOrigem}, ${ambienteAtual});
     `;
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
@@ -98,6 +125,17 @@ function exibir() {
     return database.executar(instrucaoSql);
 }
 
+function exibirAmbientes(fkEmpresa) {
+    var instrucaoSql = `SELECT a.id, a.nome, a.tipo_ambiente
+                        FROM ambiente a 
+                        JOIN empresa e
+                        ON a.fk_empresa = e.id
+                        WHERE e.id = ${fkEmpresa}
+                        AND a.tipo_ambiente NOT LIKE 'G%' AND a.tipo_ambiente NOT LIKE 'T%';`;
+
+    return database.executar(instrucaoSql);
+}
+
 
 module.exports = {
     cadastrar,
@@ -106,5 +144,7 @@ module.exports = {
     exibir,
     listarMovimentacaoLote,
     listarLotes,
-    buscarViagens
+    buscarViagens,
+    exibirAmbientes,
+    registrarMovimentacao
 };

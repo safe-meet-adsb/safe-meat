@@ -16,6 +16,10 @@ router.get("/listarLotes/:fkEmpresa", function (req, res) {
     loteController.listarLotes(req, res);
 });
 
+router.get("/exibirAmbientes/:fkEmpresa", function (req, res) {
+    loteController.exibirAmbientes(req, res);
+});
+
 router.get("/buscarViagens/:fkEmpresa", function (req, res) {
     loteController.buscarViagens(req, res);
 });
