@@ -1,12 +1,11 @@
 var registrosModel = require("../models/registrosModel");
 
 function buscarRegistros(req, res) {
-    var fkEmpresa = Number(req.query.id);
+     var fkEmpresa = req.query.id;
 
-    if (!Number.isInteger(fkEmpresa) || fkEmpresa <= 0) {
-        res.status(400).send("Empresa inválida!");
-        
-    } else {
+    if (fkEmpresa == undefined) {
+        res.status(400).send("Sua fkEmpresa está undefined!");
+    }else {
 
         registrosModel.buscarRegistros(fkEmpresa)
             .then(function (resultado) {
