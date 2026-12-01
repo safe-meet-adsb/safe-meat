@@ -2,12 +2,12 @@
 var database = require("../database/config")
 
 // Coloque os mesmos parâmetros aqui. Vá para a var instrucaoSql
-function cadastrar(fk_veiculo, origem, destino) {
+function cadastrar(fk_veiculo, origem, destino, lote) {
 
     var instrucaoSql = `
 
-        INSERT INTO viagem (origem, destino, fk_veiculo) VALUES
-    ('${origem}', '${destino}', ${fk_veiculo});
+        INSERT INTO viagem (origem, destino, fk_veiculo, lote) VALUES
+    ('${origem}', '${destino}', ${fk_veiculo}, '${lote}');
     `;
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
@@ -20,6 +20,15 @@ function listar(fkEmpresa) {
     var instrucaoSql = `SELECT v.id, v.placa_veiculo FROM veiculo v
                         JOIN ambiente a 
                         ON a.fk_veiculo = v.id
+                        WHERE a.fk_empresa = ${fkEmpresa};`;
+
+    return database.executar(instrucaoSql);
+}
+
+function listarLotes(fkEmpresa) {
+    var instrucaoSql = `SELECT l.codigo FROM lote l
+                        JOIN ambiente a
+                        ON a.id = l.fk_ambiente_atual
                         WHERE a.fk_empresa = ${fkEmpresa};`;
 
     return database.executar(instrucaoSql);
@@ -78,5 +87,6 @@ module.exports = {
     listar,
     registrar,
     exibir,
-    listarMovimentacaoLote
+    listarMovimentacaoLote,
+    listarLotes
 };

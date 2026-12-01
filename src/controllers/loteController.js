@@ -4,6 +4,7 @@ function cadastrar(req, res) {
     var fk_veiculo = req.body.idVeiculoVincular;
     var origem = req.body.origemServer;
     var destino = req.body.destinoServer;
+    var lote = req.body.loteServer;
 
     // Faça as validações dos valores
     if (fk_veiculo == undefined) {
@@ -12,9 +13,11 @@ function cadastrar(req, res) {
         res.status(400).send("origem está undefined!");
     } else if (destino == undefined) {
         res.status(400).send("destino está undefined!");
+    } else if (lote == undefined) {
+        res.status(400).send("lote está undefined!");
     } else {
 
-        loteModel.cadastrar(fk_veiculo, origem, destino)
+        loteModel.cadastrar(fk_veiculo, origem, destino, lote)
             .then(
                 function (resultado) {
                     res.json(resultado);
@@ -37,6 +40,15 @@ function listar(req, res) {
     var fkEmpresa = req.params.fkEmpresa;
 
     loteModel.listar(fkEmpresa).then((resultado) => {
+        res.status(200).json(resultado);
+    });
+}
+
+function listarLotes(req, res) {
+
+    var fkEmpresa = req.params.fkEmpresa;
+
+    loteModel.listarLotes(fkEmpresa).then((resultado) => {
         res.status(200).json(resultado);
     });
 }
@@ -96,5 +108,6 @@ module.exports = {
     listar,
     registrar,
     exibir,
-    listarMovimentacaoLote
+    listarMovimentacaoLote,
+    listarLotes
 }
