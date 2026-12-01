@@ -2,7 +2,9 @@ var database = require("../database/config");
 
 function buscarRegistros(fkEmpresa) {
     var instrucaoSql = `
-        SELECT a.nome, a.tipo_ambiente, l.data_hora,
+        SELECT 
+        a.id,
+        a.nome, a.tipo_ambiente, l.data_hora,
                l.temperatura, l.umidade,
                CASE
                    WHEN l.temperatura < 0 OR l.temperatura > 4
