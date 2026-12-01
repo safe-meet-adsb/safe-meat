@@ -58,7 +58,7 @@
                     </div>
                 </div>
                 <div class="filtro">
-                    <input type="text" placeholder="Buscar por código do lote" id="ipt_search">
+                    <input type="text" placeholder="Buscar por código do lote" id="PesquisaMovimentacao">
                     <select id="">
                         <option value="1">24hrs</option>
                         <option value="2">7 Dias</option>
@@ -84,6 +84,8 @@
     </div>
 
     <script>
+        let movimentacao = [];
+
     async function listarMovimentacaoLote() {
         const tbody = document.getElementById('listarMovimentacao');
         if (!tbody) return console.error('Elemento #listarMovimentacao não encontrado');
@@ -91,20 +93,28 @@
 
         try {
             const fkEmpresa = sessionStorage.FK_EMPRESA;
-            const url = fkEmpresa ? `/lote/listarMovimentacaoLote/${fkEmpresa}` : '/lote/listarMovimentacaoLote';
-            const resposta = await fetch(url, { method: 'GET' });
+            let url;
+            if (fkEmpresa) {
+            url = `/lote/listarMovimentacaoLote/${fkEmpresa}`;
+            } else {
+            url = '/lote/listarMovimentacaoLote';
+            }
+            const resposta = await fetch(url, 
+            { method: 'GET' });
             if (!resposta.ok) {
-                console.error('Resposta do servidor não OK', resposta.status);
+                console.error('Resposta do servidor errada ', resposta.status);
                 return;
             }
 
-            const lotes = await resposta.json();
-            if (!Array.isArray(lotes)) {
-                console.error('Resposta inesperada (esperado array):', lotes);
+            movimentacao = await resposta.json();
+
+            if (!Array.isArray(movimentacao)) {
+                console.error('Resposta inesperada (esperado array):', movimentacao);
                 return;
             }
 
-            lotes.forEach((lote) => {
+            //O nome lote é o parâmetro que representa o objeto atual durante cada repetição!!
+            movimentacao.forEach((lote) => {
                 tbody.innerHTML += `
                     <tr>
                         <td>${lote.lote ?? ''}</td>
@@ -117,6 +127,43 @@
             console.error('#ERRO:', erro);
         }
     }
+
+    
+    function pesquisarMovimentacao() {
+    const pesquisa = document.getElementById('PesquisaMovimentacao').value.toLowerCase();
+
+    const resultado = movimentacao.filter((lote) => {
+        return (
+            String(lote.lote ?? '').toLowerCase().includes(pesquisa) ||
+            String(lote.origem ?? '').toLowerCase().includes(pesquisa) ||
+            String(lote.destino ?? '').toLowerCase().includes(pesquisa) ||
+            String(lote.data_movimentacao ?? '').toLowerCase().includes(pesquisa)
+        );
+    });
+
+    renderizarMovimentacoes(resultado);
+}
+
+document.getElementById('PesquisaMovimentacao')
+    .addEventListener('input', pesquisarMovimentacao);
+    
+    function renderizarMovimentacoes(lista) {
+        const tbody = document.getElementById('listarMovimentacao');
+
+    tbody.innerHTML = '';
+
+    lista.forEach((lote) => {
+        tbody.innerHTML += `
+            <tr>
+                <td>${lote.lote ?? ''}</td>
+                <td>${lote.origem ?? ''}</td>
+                <td>${lote.destino ?? ''}</td>
+                <td>${lote.data_movimentacao ?? ''}</td>
+            </tr>`;
+    });
+}
+
+    
     </script>
 
 </body>
