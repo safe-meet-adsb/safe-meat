@@ -34,6 +34,23 @@ function listarLotes(fkEmpresa) {
     return database.executar(instrucaoSql);
 }
 
+function buscarViagens(fkEmpresa) {
+    var instrucaoSql = `SELECT v.placa_veiculo, 
+                        vi.origem, 
+                        vi.destino,  
+                        vi.lote, 
+                        DATE_FORMAT(vi.data_hora, '%d/%m/%Y') AS data_hora 
+                        FROM viagem vi
+                        JOIN veiculo v
+                        ON v.id = vi.fk_veiculo
+                        JOIN ambiente a
+                        ON a.fk_veiculo = v.id
+                        WHERE a.fk_empresa = ${fkEmpresa}
+                        ORDER BY data_hora DESC;`;
+
+    return database.executar(instrucaoSql);
+}
+
 // LOTES 
 
 // Listando todas asa movimentações de lotes de uma empresa
@@ -88,5 +105,6 @@ module.exports = {
     registrar,
     exibir,
     listarMovimentacaoLote,
-    listarLotes
+    listarLotes,
+    buscarViagens
 };
