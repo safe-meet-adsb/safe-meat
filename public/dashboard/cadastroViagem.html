@@ -7,7 +7,7 @@
     <title>Perfil | SafeMeat</title>
     <link rel="stylesheet" href="../css/dashboard.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="icon" type="image/svg" href="../assets/imgs/logo.svg"> 
+    <link rel="icon" type="image/svg" href="../assets/imgs/logo.svg">
 </head>
 
 <body onload="listar()">
@@ -28,8 +28,8 @@
                                 alt="">Registros</a>
                     </li>
                     <li>
-                        <a class="caminho_nav" href="viagens.html" style="background-color: #1978e4"><img src="../assets/imgs/viagens.svg"
-                                alt="">Viagens</a>
+                        <a class="caminho_nav" href="viagens.html" style="background-color: #1978e4"><img
+                                src="../assets/imgs/viagens.svg" alt="">Viagens</a>
                     </li>
                     <li>
                         <a class="caminho_nav" href="movimentacaoLote.html"><img src="../assets/imgs/planner.svg"
@@ -71,28 +71,31 @@
 
 <script>
 
+    var listaveiculosCadastradas = [];
+    var fk_empresa = sessionStorage.FK_EMPRESA;
+
     function cadastrar() {
 
         var placa = ipt_placa.value;
         var origem = ipt_saida.value;
         var destino = ipt_chegada.value;
-        var idveiculoVincular
+        var idVeiculoVincular
 
-        
-        
-        for (let i = 0; i < listaveiculosCadastradas.length; i++) {
-            if (listaveiculosCadastradas[i].codigo_ativacao == codigoveiculo) {
-                idVeiculoVincular = listaveiculosCadastradas[i].id
-                console.log("Placa de Veículo existente.");
-                break;
-            }
-        }
+
+
         if (placa == "" || origem == "" || destino == "") {
             alert("Preencha todos os campos!")
-        } else if (placa.length != 8) {
-            alert("Placa do veículo inválida!")
-        }
-        else {
+        } else {
+
+            for (let i = 0; i < listaveiculosCadastradas.length; i++) {
+                        if (listaveiculosCadastradas[i].placa_veiculo == placa) {
+                            idVeiculoVincular = listaveiculosCadastradas[i].id
+                            console.log("Placa de Veículo existente.");
+                            break;
+                        }
+                    }
+                
+            console.log("id achado:", idVeiculoVincular);
 
             fetch("/lote/cadastrar", {
                 method: "POST",
@@ -100,7 +103,7 @@
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({
-                    idveiculoVincular: idPlaca,
+                    idVeiculoVincular: idVeiculoVincular,
                     origemServer: origem,
                     destinoServer: destino
                 }),
@@ -108,10 +111,12 @@
                 .then(function (resposta) {
                     console.log("resposta: ", resposta);
 
+                    
+
                     if (resposta.ok) {
-                        alert("Veiculo cadastrado com sucesso!")
+                        alert("Viagem cadastrado com sucesso!")
                     } else {
-                        alert("Placa já cadastrado na plataforma.")
+                        alert("Placa não encontrada.")
                         throw "Houve um erro ao tentar realizar o cadastro!";
                     }
                 })
@@ -125,7 +130,7 @@
 
     function listar() {
 
-        fetch("/lote/listar", {
+        fetch(`/lote/listar/${fk_empresa}`, {
             method: "GET",
         })
             .then(function (resposta) {
@@ -136,7 +141,7 @@
 
                     console.log("Lista das placas cadastradas: ")
                     for (let i = 0; i < listaveiculosCadastradas.length; i++) {
-                        console.log(listaveiculosCadastradas[i].placa)
+                        console.log(listaveiculosCadastradas[i].placa_veiculo)
                     }
 
                 });

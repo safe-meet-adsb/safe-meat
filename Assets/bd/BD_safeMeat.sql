@@ -2,6 +2,8 @@ CREATE DATABASE SafeMeat;
 
 USE SafeMeat;
 
+SELECT * FROM usuario;
+
 -- ATENÇÃO!!!!! Os dados cadastrados não são verdadeiros, apenas para testes e estudos
 
 -- 1. CADASTRO DA EMPRESA / MARCA : receber dados da empresa /  marca que vai comprar nosso produto
@@ -308,23 +310,25 @@ SELECT * FROM movimentacao_lote;
 
 -- SELECTS DA TELA OVERVIEW
 
+SELECT * FROM usuario;
+
 -- KPIs
 SELECT
-    COUNT(*) AS total,
-    SUM(l.temperatura BETWEEN 0 AND 4 AND l.umidade BETWEEN 85 AND 95) AS ideais,
-    SUM(l.temperatura < -2 OR l.temperatura > 6
-        OR l.umidade < 80 OR l.umidade > 97) AS criticos,
+	COUNT(*) AS total,
+	SUM(l.temperatura BETWEEN 0.5 AND 3.5 AND l.umidade BETWEEN 87 AND 93) AS ideais,
+	SUM(l.temperatura < 0 OR l.temperatura > 4
+		OR l.umidade < 85 OR l.umidade > 95) AS criticos,
 	COUNT(*)
-      - SUM(l.temperatura BETWEEN 0 AND 4 AND l.umidade BETWEEN 85 AND 95)
-      - SUM(l.temperatura < -2 OR l.temperatura > 6
-            OR l.umidade < 80 OR l.umidade > 97) AS atencao
+	- SUM(l.temperatura BETWEEN 0.5 AND 3.5 AND l.umidade BETWEEN 87 AND 93)
+	- SUM(l.temperatura < 0 OR l.temperatura > 4
+		OR l.umidade < 85 OR l.umidade > 95) AS atencao
 FROM ambiente a
 JOIN sensor s ON s.fk_ambiente = a.id
 JOIN leitura_sensor l ON l.fk_sensor = s.id
 WHERE a.fk_empresa = 1
-  AND l.data_hora = (SELECT MAX(data_hora)
-                     FROM leitura_sensor
-                     WHERE fk_sensor = s.id);
+AND l.data_hora = (SELECT MAX(data_hora)
+					FROM leitura_sensor
+					WHERE fk_sensor = s.id);
                      
 -- GRÁFICO AMBIENTES COM MAIS ALERTAS
 SELECT
@@ -341,6 +345,21 @@ SELECT
     AND DATEDIFF(NOW(), l.data_hora) < 7
     AND a.nivel_severidade = 'Crítico - Quebra de Frio'
 GROUP BY am.nome, am.id
+ORDER BY total_alertas DESC
+LIMIT 5;
+
+-- AMBIENTES COM MAIS MINUTOS EM ESTADO CRÍTICO
+SELECT
+    am.nome AS ambiente,
+    COUNT(DISTINCT DATE_FORMAT(l.data_hora, '%Y-%m-%d %H:%i')) AS total_alertas
+FROM leitura_sensor l
+JOIN sensor s ON s.id = l.fk_sensor
+JOIN ambiente am ON am.id = s.fk_ambiente
+WHERE am.fk_empresa = 1
+  AND DATEDIFF(NOW(), l.data_hora) < 7
+  AND (l.temperatura < 0 OR l.temperatura > 4
+       OR l.umidade < 85 OR l.umidade > 95)
+GROUP BY am.id, am.nome
 ORDER BY total_alertas DESC
 LIMIT 5;
 
@@ -361,6 +380,39 @@ SELECT
 GROUP BY HOUR(l.data_hora)
 ORDER BY total_alertas DESC, horario
 LIMIT 5;
+
+-- HORÁRIOS COM MAIS MINUTOS EM ESTADO CRÍTICO
+SELECT
+    HOUR(l.data_hora) AS horario,
+    COUNT(DISTINCT DATE_FORMAT(l.data_hora, '%Y-%m-%d %H:%i')) AS total_alertas
+FROM leitura_sensor l
+JOIN sensor s ON s.id = l.fk_sensor
+JOIN ambiente am ON am.id = s.fk_ambiente
+WHERE am.fk_empresa = 1
+  AND DATEDIFF(NOW(), l.data_hora) < 7
+  AND (l.temperatura < 0 OR l.temperatura > 4
+       OR l.umidade < 85 OR l.umidade > 95)
+GROUP BY HOUR(l.data_hora)
+ORDER BY total_alertas DESC, horario
+LIMIT 5;
+
+SELECT * FROM ambiente WHERE fk_empresa = 1;
+SELECT * FROM viagem;
+SELECT * FROM veiculo v
+JOIN ambiente a 
+ON a.fk_veiculo = v.id
+WHERE a.fk_empresa = 1;
+
+SELECT * FROM ambiente WHERE fk_empresa = 1;
+SELECT * FROM viagem;
+SELECT * FROM veiculo;
+
+SELECT v.id, v.placa_veiculo FROM veiculo v
+JOIN ambiente a 
+ON a.fk_veiculo = v.id
+WHERE a.fk_empresa = 2;
+
+SELECT * FROM ambiente;
 
 
 
