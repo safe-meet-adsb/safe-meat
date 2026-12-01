@@ -1,4 +1,4 @@
-const { registrar, exibir } = require("../controllers/loteController");
+// const { registrar, exibir } = require("../controllers/loteController");
 var database = require("../database/config")
 
 // Coloque os mesmos parâmetros aqui. Vá para a var instrucaoSql
@@ -16,8 +16,11 @@ function cadastrar(fk_veiculo, origem, destino) {
 }
 
 // fazendo listagem dos IDs e placas dos veiculos ja cadastrados
-function listar() {
-    var instrucaoSql = `SELECT id, placa_veiculo FROM veiculo`;
+function listar(fkEmpresa) {
+    var instrucaoSql = `SELECT v.id, v.placa_veiculo FROM veiculo v
+                        JOIN ambiente a 
+                        ON a.fk_veiculo = v.id
+                        WHERE a.fk_empresa = ${fkEmpresa};`;
 
     return database.executar(instrucaoSql);
 }

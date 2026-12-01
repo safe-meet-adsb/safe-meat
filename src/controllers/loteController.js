@@ -1,7 +1,7 @@
 var loteModel = require("../models/loteModel");
 
 function cadastrar(req, res) {
-    var fk_veiculo = req.body.idPlaca;
+    var fk_veiculo = req.body.idVeiculoVincular;
     var origem = req.body.origemServer;
     var destino = req.body.destinoServer;
 
@@ -14,7 +14,7 @@ function cadastrar(req, res) {
         res.status(400).send("destino está undefined!");
     } else {
 
-        loteModel.cadastrar(id, origem, destino)
+        loteModel.cadastrar(fk_veiculo, origem, destino)
             .then(
                 function (resultado) {
                     res.json(resultado);
@@ -33,7 +33,10 @@ function cadastrar(req, res) {
 }
 
 function listar(req, res) {
-    loteModel.listar().then((resultado) => {
+
+    var fkEmpresa = req.params.fkEmpresa;
+
+    loteModel.listar(fkEmpresa).then((resultado) => {
         res.status(200).json(resultado);
     });
 }
