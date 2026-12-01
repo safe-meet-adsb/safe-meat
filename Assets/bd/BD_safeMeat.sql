@@ -476,3 +476,19 @@ FROM ambiente JOIN sensor
 ON fk_ambiente = ambiente.id
 JOIN leitura_sensor ON fk_sensor = sensor.id
 GROUP BY fk_ambiente, fk_sensor;
+
+SELECT l.codigo FROM lote l
+JOIN ambiente a
+ON a.id = l.fk_ambiente_atual
+WHERE a.fk_empresa = 1;
+
+SELECT v.placa_veiculo, vi.origem, vi.destino, vi.lote, DATE_FORMAT(vi.data_hora, '%d/%m/%Y') 
+FROM viagem vi
+JOIN veiculo v
+ON v.id = vi.fk_veiculo
+JOIN ambiente a
+ON a.fk_veiculo = v.id
+WHERE a.fk_empresa = 1
+ORDER BY data_hora DESC;
+
+DESC viagem;

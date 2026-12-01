@@ -53,6 +53,15 @@ function listarLotes(req, res) {
     });
 }
 
+function buscarViagens(req, res) {
+
+    var fkEmpresa = req.params.fkEmpresa;
+
+    loteModel.buscarViagens(fkEmpresa).then((resultado) => {
+        res.status(200).json(resultado);
+    });
+}
+
 
 
 //Para registrar e exibir os lotes
@@ -109,5 +118,6 @@ module.exports = {
     registrar,
     exibir,
     listarMovimentacaoLote,
-    listarLotes
+    listarLotes,
+    buscarViagens
 }
