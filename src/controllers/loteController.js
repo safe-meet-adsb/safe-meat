@@ -79,7 +79,7 @@ function registrar(req, res) {
         res.status(400).send("ambienteAtual está undefined!");
     } else if (peso == undefined) {
         res.status(400).send("peso está undefined!");
-    } else if (loteOrigem == undefined) {
+    } else if (loteOrigem === undefined) {
         res.status(400).send("loteOrigem está undefined!");
     } else {
 
