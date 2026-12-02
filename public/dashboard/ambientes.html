@@ -421,17 +421,33 @@
                         borderWidth: 2
                     },
                     {
-                        label: "Limite inferior ideal (0°C)",
-                        data: horarios.map(() => 0),
+                        label: "Ideal (0,5°C)",
+                        data: horarios.map(() => 0.5),
                         borderColor: "#16A34A",
                         borderDash: [6, 4],
                         pointRadius: 0,
                         borderWidth: 2
                     },
                     {
-                        label: "Limite superior ideal (4°C)",
-                        data: horarios.map(() => 4),
+                        label: "Ideal (3,5°C)",
+                        data: horarios.map(() => 3.5),
                         borderColor: "#16A34A",
+                        borderDash: [6, 4],
+                        pointRadius: 0,
+                        borderWidth: 2
+                    },
+                    {
+                        label: "Atenção (0,0°C)",
+                        data: horarios.map(() => 0),
+                        borderColor: "#EAB308",
+                        borderDash: [6, 4],
+                        pointRadius: 0,
+                        borderWidth: 2
+                    },
+                    {
+                        label: "Atenção (4,0°C)",
+                        data: horarios.map(() => 4),
+                        borderColor: "#EAB308",
                         borderDash: [6, 4],
                         pointRadius: 0,
                         borderWidth: 2
@@ -465,17 +481,33 @@
                         borderWidth: 2
                     },
                     {
-                        label: "Limite inferior ideal (85%)",
-                        data: horarios.map(() => 85),
+                        label: "Ideal (87%)",
+                        data: horarios.map(() => 87),
                         borderColor: "#16A34A",
                         borderDash: [6, 4],
                         pointRadius: 0,
                         borderWidth: 2
                     },
                     {
-                        label: "Limite superior ideal (95%)",
-                        data: horarios.map(() => 95),
+                        label: "Ideal (93%)",
+                        data: horarios.map(() => 93),
                         borderColor: "#16A34A",
+                        borderDash: [6, 4],
+                        pointRadius: 0,
+                        borderWidth: 2
+                    },
+                    {
+                        label: "Atenção (85%)",
+                        data: horarios.map(() => 85),
+                        borderColor: "#EAB308",
+                        borderDash: [6, 4],
+                        pointRadius: 0,
+                        borderWidth: 2
+                    },
+                    {
+                        label: "Atenção (94,9%)",
+                        data: horarios.map(() => 94.9),
+                        borderColor: "#EAB308",
                         borderDash: [6, 4],
                         pointRadius: 0,
                         borderWidth: 2
