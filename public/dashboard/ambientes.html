@@ -51,7 +51,7 @@
             </div>
 
             <div class="indicador-span">
-                <span>Dados atualizados automaticamente a cada 5 minutos.</span>
+                <span>Dados atualizados automaticamente a cada 30 segundos.</span>
             </div>
             <div class="card-conteiner">
                 <div id="cardTemperatura" class="card card-ambiente card-ideal">
@@ -71,7 +71,7 @@
                     <h6>Faixa ideal: 85% a 95%</h6>
                 </div>
                 <div class="card card-ambiente card-critico">
-                    <span>Quantidade de alertas críticos</span>
+                    <span>Minutos em estado crítico</span>
                     <div>
                         <img src="../assets/imgs/alerta-card.svg" width="50" alt="Temperatura">
                         <h1 id="quantidadeAlertas">--</h1>
@@ -82,11 +82,11 @@
 
             <div class="container-chart">
                 <div class="chart-container">
-                    <h4>Temperatura média capturada por hora durante o dia</h4>
+                    <h4>Temperatura média capturada por hora durantes as ultimas 24 horas</h4>
                     <canvas id="chartTemperatura"></canvas>
                 </div>
                 <div class="chart-container-2">
-                    <h4>Umidade média capturada por hora durante o dia</h4>
+                    <h4>Umidade média capturada por hora durante ás ultimas 24 horas</h4>
                     <canvas id="chartUmidade"></canvas>
                 </div>
             </div>
@@ -272,9 +272,9 @@
 <script>
 
     const parametros = new URLSearchParams(window.location.search);
-    const idAmbiente = parametros.get("id");
+    const fkAmbiente = parametros.get("id");
 
-    console.log(idAmbiente);
+    console.log(fkAmbiente);
 
     const fkEmpresa = sessionStorage.FK_EMPRESA;
 
@@ -283,12 +283,12 @@
 
     function carregarDadosAmbiente() {
 
-        if (idAmbiente == null || fkEmpresa == null) {
+        if (fkAmbiente == null || fkEmpresa == null) {
             alert("Não foi possível identificar a empresa ou o ambiente.");
             return;
         }
 
-        fetch(`/dashboard/buscarDadosAmbiente?id=${fkEmpresa}&id_ambiente=${idAmbiente}`, {
+        fetch(`/dashboard/buscarDadosAmbiente?id=${fkEmpresa}&id_ambiente=${fkAmbiente}`, {
             method: "GET",
             cache: "no-store"
         }).then(function (resposta) {
@@ -305,11 +305,13 @@
 
             atualizarIndicadores(dados);
             atualizarGraficos(dados.medidas);
-            setTimeout(carregarDadosAmbiente, 300000);
+            setTimeout(carregarDadosAmbiente, 30000);
+
 
         }).catch(function (erro) {
             console.log(erro);
-            setTimeout(carregarDadosAmbiente, 300000);
+            setTimeout(carregarDadosAmbiente, 30000);
+
         });
     }
 
@@ -338,6 +340,7 @@
                 card.classList.add("card-ideal");
             }
         }
+
     }
 
     function atualizarIndicadores(dados) {
@@ -355,7 +358,7 @@
             umidade.toFixed(2) + "%";
 
         document.getElementById("quantidadeAlertas").innerText =
-            ambiente.quantidade_alertas;
+            ambiente.minutos_criticos;
 
         atualizarCorCard(
             document.getElementById("cardTemperatura"),
@@ -377,12 +380,20 @@
         var umidades = [];
 
         medidas.sort(function (a, b) {
-            return a.horario - b.horario;
+            var dataA = new Date(a.data.substring(0, 10) + "T" + String(a.horario).padStart(2, "0") + ":00:00");
+            var dataB = new Date(b.data.substring(0, 10) + "T" + String(b.horario).padStart(2, "0") + ":00:00");
+
+            return dataA - dataB;
         });
 
         for (var i = 0; i < medidas.length; i++) {
 
-            horarios.push(String(medidas[i].horario).padStart(2, "0") + ":00");
+            horarios.push(
+                medidas[i].data.substring(0, 10).split("-").reverse().join("/") +
+                " " +
+                String(medidas[i].horario).padStart(2, "0") +
+                ":00"
+            );
 
             temperaturas.push(Number(medidas[i].temperatura_media));
 

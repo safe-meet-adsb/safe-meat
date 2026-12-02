@@ -42,7 +42,7 @@ function buscarDadosAmbientes(req, res) {
     if (fkEmpresa == undefined) {
         res.status(400).send('Sua FkEmpresa está undefined')
     } else if(fkAmbiente == undefined){
-        res.status(400).send('Sua FkAmbiente está undefined')
+        res.statuslote(400).send('Sua FkAmbiente está undefined')
     }else {
         Promise.all([
             dashboardModel.buscarKpiAmbientes(fkEmpresa, fkAmbiente),
