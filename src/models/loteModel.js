@@ -97,7 +97,7 @@ function registrar(codigo, ambienteAtual, peso, loteOrigem) {
     var instrucaoSql = `
 
         INSERT INTO lote (codigo, fk_ambiente_atual, peso, fk_lote_origem) VALUES
-        ('${codigo}', ${ambienteAtual}, ${peso}, '${loteOrigem}');
+        ('${codigo}', ${ambienteAtual}, ${peso}, ${loteOrigem});
     `;
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);

@@ -115,8 +115,13 @@
             return;
         }
 
+        if (fk_lote_origem == ""){
+            loteEncontrado = true
+        }
+
         if (!loteEncontrado) {
             fk_lote_origem = null;
+            return alert("Lote de origem inexistente")
         }
 
 
