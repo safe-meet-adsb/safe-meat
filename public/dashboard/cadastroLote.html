@@ -115,8 +115,9 @@
             return;
         }
 
-        if (fk_lote_origem == ""){
-            loteEncontrado = true
+        if (loteOrigem == '') {
+            loteEncontrado = true;
+            fk_lote_origem = null;
         }
 
         if (!loteEncontrado) {

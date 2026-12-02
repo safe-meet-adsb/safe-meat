@@ -2,10 +2,6 @@ CREATE DATABASE SafeMeat;
 
 USE SafeMeat;
 
-SELECT * FROM usuario;
-
--- ATENÇÃO!!!!! Os dados cadastrados não são verdadeiros, apenas para testes e estudos
-
 -- 1. CADASTRO DA EMPRESA / MARCA : receber dados da empresa /  marca que vai comprar nosso produto
 
 CREATE TABLE empresa (
@@ -34,13 +30,6 @@ CREATE TABLE usuario (
     fk_empresa INT NOT NULL,
     CONSTRAINT fk_usuario_empresa FOREIGN KEY (fk_empresa) REFERENCES empresa(id)
 );
-
--- inserção usuarios
-INSERT INTO usuario (nome, email, senha, fk_empresa)VALUES
-    ('Lucas Santos', 'lucas@exemplo.com', 'hash_teste_001', 1),
-    ('Gustavo Souza', 'gustavo@exemplo.com', 'hash_teste_002', 1),
-    ('Davi Santos', 'davi@exemplo.com', 'hash_teste_003', 2),
-    ('Raquel Oliveira', 'raquel@exemplo.com', 'hash_teste_004', 3);
 
 -- 3. CADASTRO DE MERCADO : (Onde a mercadoria será entregue)
 
@@ -111,13 +100,6 @@ CREATE TABLE viagem (
 	CONSTRAINT fk_viagem_veiculo FOREIGN KEY (fk_veiculo) REFERENCES veiculo(id)
 );
 
--- inserção das viagens
-INSERT INTO viagem (origem, destino, fk_veiculo) VALUES
-    ('Frigorífico Boi Forte', 'Mercado Central', 1),
-    ('Frigorífico Boi Forte', 'Boa Compra', 2),
-    ('Carnes Premium', 'Mercado Central - Filial 02', 3),
-    ('Frigorífico Boi Forte', 'Centro de Distribuição', 4);
-
 -- 7. AMBIENTES DE MONITORAMENTO (DO ARMAZÉM À GELADEIRA)
 
 CREATE TABLE ambiente (
@@ -136,11 +118,14 @@ CREATE TABLE ambiente (
 INSERT INTO ambiente (nome, tipo_ambiente, fk_empresa, fk_mercado, fk_veiculo) VALUES
     ('CAM-01', 'Câmara fria', 1, NULL, NULL),
     ('CAM-02', 'Câmara fria', 2, NULL, NULL),
+    ('CAM-03', 'Câmara fria', 3, NULL, NULL),
     ('GEL-01', 'Geladeira', 1, 1, NULL),
-    ('GEL-02', 'Geladeira', 1, 2, NULL),
+    ('GEL-02', 'Geladeira', 2, 2, NULL),
+    ('GEL-03', 'Geladeira', 3, 3, NULL),
     ('TRANS-01', 'Transporte refrigerado', 1, NULL, 1),
     ('TRANS-02', 'Transporte refrigerado', 2, NULL, 2),
-    ('GEL-03', 'Geladeira', 2, 3, NULL);
+    ('TRANS-03', 'Transporte refrigerado', 3, NULL, 3);
+    
 
 -- 8. DISPOSITIVO SENSOR (HARDWARE) : informações do nosso sensor
 
@@ -153,6 +138,18 @@ CREATE TABLE sensor (
     CONSTRAINT fk_ambiente_sensor FOREIGN KEY (fk_ambiente) REFERENCES ambiente(id)
 );
 
+-- inserção dos sensores 
+INSERT INTO sensor (numero_serie, ativo, fk_ambiente) VALUES
+    ('SM0000000001', 1, 1),
+    ('SM0000000002', 1, 2),
+    ('SM0000000003', 1, 3),
+    ('SM0000000004', 1, 4),
+    ('SM0000000005', 1, 5),
+    ('SM0000000006', 1, 6),
+    ('SM0000000007', 0, 7),
+    ('SM0000000008', 0, 8),
+    ('SM0000000009', 0, 9);
+
 CREATE TABLE lote (
 	id INT PRIMARY KEY AUTO_INCREMENT,
     codigo VARCHAR(20) NOT NULL,
@@ -163,16 +160,6 @@ CREATE TABLE lote (
     FOREIGN KEY (fk_lote_origem) REFERENCES lote (id),
     FOREIGN KEY (fk_ambiente_atual) REFERENCES ambiente (id)
 );
-
-INSERT INTO lote (codigo, peso, data_cadastro, fk_lote_origem, fk_ambiente_atual) VALUES
-('LOTE-0001', 1200.50, NOW() - INTERVAL 3 DAY,  NULL, 1),
-('LOTE-0002',  850.00, NOW() - INTERVAL 2 DAY,  NULL, 1),
-('LOTE-0003',  640.75, NOW() - INTERVAL 5 DAY,  NULL, 3),
-('LOTE-0004', 2000.00, NOW() - INTERVAL 3 DAY,  NULL, 5),
-('LOTE-0005',  980.00, NOW() - INTERVAL 4 DAY,  NULL, 2),
-('LOTE-0006',  500.00, NOW() - INTERVAL 2 DAY,  1,    4),  -- dividido do LOTE-0001
-('LOTE-0007', 1500.00, NOW() - INTERVAL 3 DAY,  NULL, 6),
-('LOTE-0008',  300.00, NOW() - INTERVAL 4 DAY,  NULL, 3);
 
 CREATE TABLE movimentacao_lote (
 	id INT PRIMARY KEY AUTO_INCREMENT,
@@ -185,42 +172,6 @@ CREATE TABLE movimentacao_lote (
     FOREIGN KEY (fk_ambiente_destino) REFERENCES ambiente (id)
 );
 
-INSERT INTO movimentacao_lote (data_hora, fk_lote, fk_ambiente_origem, fk_ambiente_destino) VALUES
--- LOTE-0001
-(NOW() - INTERVAL 3 DAY,  1, NULL, 1),
--- LOTE-0002
-(NOW() - INTERVAL 2 DAY,  2, NULL, 1),
--- LOTE-0003: CAM-01 -> TRANS-01 -> GEL-01
-(NOW() - INTERVAL 5 DAY,  3, NULL, 1),
-(NOW() - INTERVAL 4 DAY,  3, 1,    5),
-(NOW() - INTERVAL 3 DAY,  3, 5,    3),
--- LOTE-0004: CAM-01 -> TRANS-01
-(NOW() - INTERVAL 3 DAY,  4, NULL, 1),
-(NOW() - INTERVAL 8 HOUR, 4, 1,    5),
--- LOTE-0005
-(NOW() - INTERVAL 4 DAY,  5, NULL, 2),
--- LOTE-0006: CAM-01 -> TRANS-01 -> GEL-02
-(NOW() - INTERVAL 2 DAY,  6, NULL, 1),
-(NOW() - INTERVAL 1 DAY,  6, 1,    5),
-(NOW() - INTERVAL 20 HOUR, 6, 5,   4),
--- LOTE-0007: CAM-02 -> TRANS-02
-(NOW() - INTERVAL 3 DAY,  7, NULL, 2),
-(NOW() - INTERVAL 10 HOUR, 7, 2,   6),
--- LOTE-0008: CAM-01 -> TRANS-01 -> GEL-01
-(NOW() - INTERVAL 4 DAY,  8, NULL, 1),
-(NOW() - INTERVAL 70 HOUR, 8, 1,   5),
-(NOW() - INTERVAL 50 HOUR, 8, 5,   3);
-
--- inserção dos sensores 
-INSERT INTO sensor (numero_serie, ativo, fk_ambiente) VALUES
-    ('SM0000000001', 1, 1),
-    ('SM0000000002', 1, 2),
-    ('SM0000000003', 1, 3),
-    ('SM0000000004', 1, 4),
-    ('SM0000000005', 1, 5),
-    ('SM0000000006', 1, 6),
-    ('SM0000000007', 0, 7);
-
 -- 9. DADOS E LEITURA COLETADOS PELOS SENSORES : dados recebidos pelo sensor
 
 CREATE TABLE leitura_sensor (
@@ -232,86 +183,7 @@ CREATE TABLE leitura_sensor (
     CONSTRAINT fk_leitura_sensor FOREIGN KEY (fk_sensor) REFERENCES sensor(id)
 );
 
--- Sensor 7 (GEL-03) está inativo e fica sem leituras de propósito
-
-INSERT INTO leitura_sensor (data_hora, temperatura, umidade, fk_sensor) VALUES
--- Sensor 1 (CAM-01): quase tudo ideal
-(NOW() - INTERVAL 5 HOUR, 2.10, 90.50, 1),
-(NOW() - INTERVAL 4 HOUR, 2.50, 91.00, 1),
-(NOW() - INTERVAL 3 HOUR, 3.00, 90.20, 1),
-(NOW() - INTERVAL 2 HOUR, 3.40, 89.80, 1),
-(NOW() - INTERVAL 1 HOUR, 4.50, 88.00, 1),
-(NOW() - INTERVAL 0 HOUR, 3.20, 90.00, 1),
--- Sensor 2 (CAM-02): vários críticos
-(NOW() - INTERVAL 5 HOUR, 3.50, 88.00, 2),
-(NOW() - INTERVAL 4 HOUR, 5.20, 87.00, 2),
-(NOW() - INTERVAL 3 HOUR, 6.80, 85.00, 2),
-(NOW() - INTERVAL 2 HOUR, 7.40, 89.00, 2),
-(NOW() - INTERVAL 1 HOUR, 6.50, 86.00, 2),
-(NOW() - INTERVAL 0 HOUR, 4.80, 88.00, 2),
--- Sensor 3 (GEL-01): um crítico de umidade
-(NOW() - INTERVAL 5 HOUR, 2.00, 92.00, 3),
-(NOW() - INTERVAL 4 HOUR, 2.40, 93.00, 3),
-(NOW() - INTERVAL 3 HOUR, 2.80, 94.00, 3),
-(NOW() - INTERVAL 2 HOUR, 1.80, 95.50, 3),
-(NOW() - INTERVAL 1 HOUR, 2.50, 98.00, 3),
-(NOW() - INTERVAL 0 HOUR, 2.60, 94.00, 3),
--- Sensor 4 (GEL-02): atenção por umidade baixa
-(NOW() - INTERVAL 5 HOUR, 1.50, 82.00, 4),
-(NOW() - INTERVAL 4 HOUR, 2.00, 83.50, 4),
-(NOW() - INTERVAL 3 HOUR, 3.80, 86.00, 4),
-(NOW() - INTERVAL 2 HOUR, 4.40, 88.00, 4),
-(NOW() - INTERVAL 1 HOUR, 3.00, 90.00, 4),
-(NOW() - INTERVAL 0 HOUR, 2.00, 91.00, 4),
--- Sensor 5 (TRANS-01): esquenta até ficar crítico
-(NOW() - INTERVAL 5 HOUR, 0.50, 91.00, 5),
-(NOW() - INTERVAL 4 HOUR, 1.80, 92.00, 5),
-(NOW() - INTERVAL 3 HOUR, 3.50, 90.00, 5),
-(NOW() - INTERVAL 2 HOUR, 5.50, 89.00, 5),
-(NOW() - INTERVAL 1 HOUR, 6.20, 88.00, 5),
-(NOW() - INTERVAL 0 HOUR, 5.00, 89.00, 5),
--- Sensor 6 (TRANS-02): praticamente ideal
-(NOW() - INTERVAL 5 HOUR, -0.50, 90.00, 6),
-(NOW() - INTERVAL 4 HOUR, 0.80, 89.00, 6),
-(NOW() - INTERVAL 3 HOUR, 1.50, 91.00, 6),
-(NOW() - INTERVAL 2 HOUR, 2.20, 92.00, 6),
-(NOW() - INTERVAL 1 HOUR, 2.90, 90.00, 6),
-(NOW() - INTERVAL 0 HOUR, 3.10, 89.00, 6),
--- Leituras mais antigas (para os gráficos da semana)
-(NOW() - INTERVAL 2 DAY, 7.10, 78.00, 2),
-(NOW() - INTERVAL 2 DAY, -3.00, 90.00, 4),
-(NOW() - INTERVAL 3 DAY, 6.90, 76.00, 5),
-(NOW() - INTERVAL 4 DAY, 4.90, 96.00, 3),
-(NOW() - INTERVAL 5 DAY, -1.00, 88.00, 1),
-(NOW() - INTERVAL 6 DAY, 2.00, 98.50, 6);
-
--- 10. HISTÓRICO DE ALERTAS (QUEBRA DA CADEIA DO FRIO) : dados capturados pelo sensor
-
-CREATE TABLE alerta (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    nivel_severidade VARCHAR(30) NOT NULL,
-    CONSTRAINT chk_severidade CHECK (nivel_severidade IN ('Alerta Amarelo', 'Crítico - Quebra de Frio')),
-    fk_leitura_sensor INT NOT NULL,
-    CONSTRAINT fk_alerta_leitura FOREIGN KEY (fk_leitura_sensor) REFERENCES leitura_sensor(id)
-);
-
-INSERT INTO alerta (nivel_severidade, fk_leitura_sensor)
-SELECT
-    CASE
-        WHEN temperatura < -2 OR temperatura > 6
-          OR umidade < 80 OR umidade > 97
-        THEN 'Crítico - Quebra de Frio'
-        ELSE 'Alerta Amarelo'
-    END,
-    id
-FROM leitura_sensor
-WHERE NOT (temperatura BETWEEN 0 AND 4 AND umidade BETWEEN 85 AND 95);
-    
-SELECT * FROM movimentacao_lote;
-
 -- SELECTS DA TELA OVERVIEW
-
-SELECT * FROM usuario;
 
 -- KPIs
 SELECT
@@ -331,24 +203,7 @@ AND l.data_hora = (SELECT MAX(data_hora)
 					FROM leitura_sensor
 					WHERE fk_sensor = s.id);
                      
--- GRÁFICO AMBIENTES COM MAIS ALERTAS
-SELECT
-	am.nome AS ambiente,
-	COUNT(*) AS total_alertas
-    FROM alerta a 
-    JOIN leitura_sensor l
-    ON a.fk_leitura_sensor = l.id
-    JOIN sensor s
-    ON s.id = l.fk_sensor 
-    JOIN ambiente am
-    ON am.id = s.fk_ambiente
-    WHERE am.fk_empresa = 1
-    AND DATEDIFF(NOW(), l.data_hora) < 7
-    AND a.nivel_severidade = 'Crítico - Quebra de Frio'
-GROUP BY am.nome, am.id
-ORDER BY total_alertas DESC
-LIMIT 5;
-
+                     
 -- AMBIENTES COM MAIS MINUTOS EM ESTADO CRÍTICO
 SELECT
     am.nome AS ambiente,
@@ -364,23 +219,6 @@ GROUP BY am.id, am.nome
 ORDER BY total_alertas DESC
 LIMIT 5;
 
--- GRÁFICO HORÁRIOS COM MAIS ALERTAS
-SELECT
-	HOUR(l.data_hora)AS horario,
-	COUNT(*) AS total_alertas
-    FROM alerta a 
-    JOIN leitura_sensor l
-    ON a.fk_leitura_sensor = l.id
-    JOIN sensor s
-    ON s.id = l.fk_sensor 
-    JOIN ambiente am
-    ON am.id = s.fk_ambiente
-    WHERE am.fk_empresa = 1
-    AND DATEDIFF(NOW(), l.data_hora) < 7
-    AND a.nivel_severidade = 'Crítico - Quebra de Frio'
-GROUP BY HOUR(l.data_hora)
-ORDER BY total_alertas DESC, horario
-LIMIT 5;
 
 -- HORÁRIOS COM MAIS MINUTOS EM ESTADO CRÍTICO
 SELECT
@@ -396,24 +234,6 @@ WHERE am.fk_empresa = 1
 GROUP BY HOUR(l.data_hora)
 ORDER BY total_alertas DESC, horario
 LIMIT 5;
-
-SELECT * FROM ambiente WHERE fk_empresa = 1;
-SELECT * FROM viagem;
-SELECT * FROM veiculo v
-JOIN ambiente a 
-ON a.fk_veiculo = v.id
-WHERE a.fk_empresa = 1;
-
-SELECT * FROM ambiente WHERE fk_empresa = 1;
-SELECT * FROM viagem;
-SELECT * FROM veiculo;
-
-SELECT v.id, v.placa_veiculo FROM veiculo v
-JOIN ambiente a 
-ON a.fk_veiculo = v.id
-WHERE a.fk_empresa = 2;
-
-SELECT * FROM ambiente;
 
 
 
@@ -476,19 +296,3 @@ FROM ambiente JOIN sensor
 ON fk_ambiente = ambiente.id
 JOIN leitura_sensor ON fk_sensor = sensor.id
 GROUP BY fk_ambiente, fk_sensor;
-
-SELECT l.codigo FROM lote l
-JOIN ambiente a
-ON a.id = l.fk_ambiente_atual
-WHERE a.fk_empresa = 1;
-
-SELECT v.placa_veiculo, vi.origem, vi.destino, vi.lote, DATE_FORMAT(vi.data_hora, '%d/%m/%Y') 
-FROM viagem vi
-JOIN veiculo v
-ON v.id = vi.fk_veiculo
-JOIN ambiente a
-ON a.fk_veiculo = v.id
-WHERE a.fk_empresa = 1
-ORDER BY data_hora DESC;
-
-DESC viagem;
