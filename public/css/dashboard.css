@@ -436,15 +436,18 @@ td {
 }
 
 .registro-ideal {
-    color: green;
+    color: #1f8844;
+    font-weight: 700;
 }
 
 .registro-critico {
-    color: red;
+    color: #a11818;
+    font-weight: 700;
 }
 
 .registro-atencao {
-    color: rgb(220, 220, 4);
+    color: #b8981b;
+    font-weight: 700;
 }
 
 a {
