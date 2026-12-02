@@ -71,7 +71,6 @@ function buscarKpiAmbientes(fkEmpresa, fkAmbiente) {
         ON l.fk_sensor = s.id
         JOIN ambiente AS a
         ON s.fk_ambiente = a.id
-        WHERE data_hora < NOW() - interval 5 minute
         AND fk_ambiente = ${fkAmbiente} AND a.fk_empresa = ${fkEmpresa}
         ORDER BY data_hora DESC
         LIMIT 1;`
@@ -80,55 +79,54 @@ function buscarKpiAmbientes(fkEmpresa, fkAmbiente) {
 }
 
 function buscarQtdAlertasPorAmbiente(fkAmbiente, fkEmpresa) {
-    var instrucaoSql =
-        `SELECT 
-            a.id,
-            a.tipo_ambiente,
-            COUNT(*) quantidade_alertas
-            FROM leitura_sensor AS l
-            JOIN sensor AS s
-            ON l.fk_sensor = s.id
-            JOIN ambiente AS a
-            ON s.fk_ambiente = a.id
-            WHERE 
-                a.id = ${fkAmbiente}
-                AND a.fk_empresa = ${fkEmpresa}
-                AND (
-                    l.temperatura >= 4
-                    OR l.temperatura < 0
-                    OR l.umidade < 85
-                    OR l.umidade >= 95
-                    AND l.data_hora < NOW() - INTERVAL 24 HOUR 
-                )
-            GROUP BY a.id;
-`
+    var instrucaoSql = `
+        SELECT
+            am.nome AS ambiente,
+            COUNT(DISTINCT DATE_FORMAT(l.data_hora, '%Y-%m-%d %H:%i')) AS minutos_criticos
+        FROM leitura_sensor l
+        JOIN sensor s ON s.id = l.fk_sensor
+        JOIN ambiente am ON am.id = s.fk_ambiente
+        WHERE am.fk_empresa = ${fkEmpresa}
+        AND am.id = ${fkAmbiente}
+        AND l.data_hora >= NOW() - INTERVAL 24 HOUR
+        AND (
+            l.temperatura < 0
+            OR l.temperatura > 4
+            OR l.umidade < 85
+            OR l.umidade > 95
+        )
+        GROUP BY am.id, am.nome;
+    `;
 
     return database.executar(instrucaoSql);
 }
 
 function buscarMedidasPorHoraDuranteDia(fkAmbiente, fkEmpresa) {
-    var instrucaoSql =
-        `
-    SELECT
-    ROUND(AVG(l.temperatura), 2) AS temperatura_media,
-    ROUND(AVG(l.umidade), 2) AS umidade_media,
-    HOUR(l.data_hora) AS horario,
-    a.fk_empresa
-FROM leitura_sensor AS l
-JOIN sensor AS s
-    ON l.fk_sensor = s.id
-JOIN ambiente AS a
-    ON s.fk_ambiente = a.id
-WHERE
-    a.fk_empresa = ${fkEmpresa}
-    AND a.id = ${fkAmbiente}
-    AND DATE(l.data_hora) = CURDATE()
-GROUP BY
-    HOUR(l.data_hora),
-    a.fk_empresa
-ORDER BY
-    horario;
-    `
+    var instrucaoSql = `
+        SELECT
+            ROUND(AVG(l.temperatura), 2) AS temperatura_media,
+            ROUND(AVG(l.umidade), 2) AS umidade_media,
+            DATE(l.data_hora) AS data,
+            HOUR(l.data_hora) AS horario,
+            a.fk_empresa
+        FROM leitura_sensor AS l
+        JOIN sensor AS s
+            ON l.fk_sensor = s.id
+        JOIN ambiente AS a
+            ON s.fk_ambiente = a.id
+        WHERE
+            a.fk_empresa = ${fkEmpresa}
+            AND a.id = ${fkAmbiente}
+            AND l.data_hora >= NOW() - INTERVAL 24 HOUR
+            AND l.data_hora <= NOW()
+        GROUP BY
+            DATE(l.data_hora),
+            HOUR(l.data_hora),
+            a.fk_empresa
+        ORDER BY
+            data,
+            horario;
+    `;
 
     return database.executar(instrucaoSql);
 }
