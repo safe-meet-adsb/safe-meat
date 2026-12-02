@@ -87,7 +87,7 @@
     function carregarRegistros() {
         fetch(`/registros/buscarRegistros?id=${fkEmpresa}`, { method: "GET", cache: "no-store" }
 
-
+        // o parametro dados vai receber o res.json e o array listaRegistros vai armazenar
         ).then(function (res) {
             if (res.ok) {
                 return res.json();
@@ -108,9 +108,11 @@
         var busca = ipt_search.value.toLowerCase();
         var gravidade = select_status.value;
 
+
+        // trecho do código para o funcionamento do busca e filtro de gravidade
         for (var i = 0; i < listaRegistros.length; i++) {
             var registro = listaRegistros[i];
-
+            
             if (registro.nome.toLowerCase().includes(busca)
                 && (gravidade == "Todos" || registro.status == gravidade)) {
                 var classeStatus = "";
@@ -121,7 +123,7 @@
                 } else {
                     classeStatus = "registro-ideal";
                 }
-
+                // vai exbir os registros com base de cada leitura do for
                 var dataHora = new Date(registro.data_hora).toLocaleString("pt-BR");
                 tbody_registros.innerHTML += `
                 <tr onclick="abrirAmbiente(${registro.id})">
@@ -137,7 +139,7 @@
         }
 
     }
-
+    // te manda para a tela ambientes com base no id
     function abrirAmbiente(id) {
         window.location.href = `ambientes.html?id=${id}`;
     }
