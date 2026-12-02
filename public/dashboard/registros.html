@@ -96,10 +96,10 @@
         }).then(function (dados) {
             listaRegistros = dados;
             exibirRegistros();
-            setTimeout(carregarRegistros, 60000);
+            setTimeout(carregarRegistros, 30000);
         }).catch(function (erro) {
             console.log(erro);
-            setTimeout(carregarRegistros, 60000);
+            setTimeout(carregarRegistros, 30000);
         });
     }
 
