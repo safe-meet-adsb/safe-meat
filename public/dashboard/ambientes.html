@@ -4,100 +4,117 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ambientes | SafeMeat</title>
-    <link rel="stylesheet" href="../css/dashboard.css">
+    <title>Ambiente | SafeMeat</title>
+    <link rel="stylesheet" href="../css/dashboardV2.css">
+    <script src="../js/sessao.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="icon" type="image/svg" href="../assets/imgs/logo.svg">
 </head>
 
+<<<<<<< HEAD
+<body onload="validarSessao(); preencherUsuario(); carregarDadosAmbiente()">
+=======
 <body onload="carregarDadosAmbiente(), carregarLotes(), carregarAmbientesDisponiveis()">
+>>>>>>> 0aea81eec9a3ef3854cee81ef68c1464bc67fee6
 
-    <div class="conteiner">
-        <div class="sidebar">
-            <div class="logo">
-                <img src="../assets/imgs/logo.svg" width="120" alt="">
+    <div class="v2-layout">
+        <aside class="v2-sidebar">
+            <div class="v2-logo">
+                <img src="../assets/imgs/logo.svg" width="120" alt="SafeMeat">
             </div>
             <nav>
-                <ul>
-                    <li>
-                        <a class="caminho_nav" href="dashboard.html"><img src="../assets/imgs/dashboard.svg"
-                                alt="">Dashboard</a>
-                    </li>
-                    <li>
-                        <a class="caminho_nav" href="registros.html" style="background-color: #1978e4;"><img
-                                src="../assets/imgs/registros.svg" alt="">Registros</a>
-                    </li>
-                    <li>
-                        <a class="caminho_nav" href="viagens.html"><img src="../assets/imgs/viagens.svg"
-                                alt="">Viagens</a>
-                    </li>
-                    <li>
-                        <a class="caminho_nav" href="movimentacaoLote.html"><img src="../assets/imgs/planner.svg"
-                                alt="">Lotes</a>
-                    </li><br><br>
-                    <li>
-                        <a class="caminho_nav" href="../index.html"><img src="../assets/imgs/sair.png" alt="">Sair</a>
-                    </li>
+                <ul class="v2-nav">
+                    <li><a href="dashboard.html"><img src="../assets/imgs/dashboard.svg" alt="">Dashboard</a></li>
+                    <li><a class="ativo" href="registros.html"><img src="../assets/imgs/registros.svg" alt="">Registros</a></li>
+                    <li><a href="viagens.html"><img src="../assets/imgs/viagens.svg" alt="">Viagens</a></li>
+                    <li><a href="movimentacaoLote.html"><img src="../assets/imgs/planner.svg" alt="">Lotes</a></li>
                 </ul>
             </nav>
-        </div>
-
-        <div class="content">
-            <div class="header-content">
-                <h1>MONITORAMENTO ESPECÍFICO DOS AMBIENTES</h1>
-                <a href="perfil.html">
-                    <img src="../assets/imgs/user-round.svg" alt="">
-                </a>
-            </div>
-
-            <div class="indicador-span">
-                <span>Dados atualizados automaticamente a cada 30 segundos.</span>
-            </div>
-            <div class="card-conteiner">
-                <div id="cardTemperatura" class="card card-ambiente card-ideal">
-                    <span>Temperatura Atual</span>
+            <div class="v2-usuario">
+                <a class="v2-usuario-info" href="perfil.html">
+                    <div class="v2-avatar"><img src="../assets/imgs/user_white.svg" alt=""></div>
                     <div>
-                        <img src="../assets/imgs/temperatura.svg" width="50" alt="Temperatura">
+                        <b id="b_usuario">Usuário</b>
+                        <span id="span_empresa"></span>
+                    </div>
+                </a>
+                <button class="v2-sair" type="button" onclick="limparSessao()">
+                    <img src="../assets/imgs/sair.png" alt="">Sair
+                </button>
+            </div>
+        </aside>
+
+        <main class="v2-conteudo">
+            <header class="v2-cabecalho">
+                <div>
+                    <h1>Monitoramento específico do ambiente</h1>
+                    <p>Dados atualizados automaticamente a cada 30 segundos.</p>
+                </div>
+                <a class="v2-voltar" href="registros.html">← Voltar para registros</a>
+            </header>
+
+            <section class="v2-kpis tres" aria-label="Leituras do ambiente">
+                <div id="cardTemperatura" class="v2-card v2-leitura card-ideal">
+                    <div class="v2-leitura-topo">
+                        <span class="v2-kpi-titulo">
+                            <span class="v2-icone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4v10.5a3.5 3.5 0 1 1-4 0V4a2 2 0 1 1 4 0z"/></svg></span>
+                            Temperatura atual
+                        </span>
+                        <span class="v2-selo"></span>
+                    </div>
+                    <div class="v2-kpi-valor">
                         <h1 id="temperaturaMedia">--°C</h1>
                     </div>
-                    <h6>Faixa ideal: 0°C a 4°C</h6>
+                    <h6 class="v2-faixa">Faixa ideal: 0°C a 4°C</h6>
                 </div>
-                <div id="cardUmidade" class="card card-ambiente card-ideal">
-                    <span>Umidade Atual</span>
-                    <div>
-                        <img src="../assets/imgs/umidade.svg" width="50" alt="Temperatura">
+
+                <div id="cardUmidade" class="v2-card v2-leitura card-ideal">
+                    <div class="v2-leitura-topo">
+                        <span class="v2-kpi-titulo">
+                            <span class="v2-icone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span>
+                            Umidade atual
+                        </span>
+                        <span class="v2-selo"></span>
+                    </div>
+                    <div class="v2-kpi-valor">
                         <h1 id="umidadeMedia">--%</h1>
                     </div>
-                    <h6>Faixa ideal: 85% a 95%</h6>
+                    <h6 class="v2-faixa">Faixa ideal: 85% a 95%</h6>
                 </div>
-                <div class="card card-ambiente card-critico">
-                    <span>Minutos em estado crítico</span>
-                    <div>
-                        <img src="../assets/imgs/alerta-card.svg" width="50" alt="Temperatura">
+
+                <div class="v2-card v2-leitura v2-alertas">
+                    <div class="v2-leitura-topo">
+                        <span class="v2-kpi-titulo">
+                            <span class="v2-icone" style="background-color: #fbebeb; color: #b42318"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l9.5 17h-19L12 3z"/><path d="M12 10v4M12 17h.01"/></svg></span>
+                            Minutos em estado crítico
+                        </span>
+                    </div>
+                    <div class="v2-kpi-valor">
                         <h1 id="quantidadeAlertas">--</h1>
                     </div>
-                    <h6>(Nas últimas 24hrs)</h6>
+                    <h6 class="v2-faixa">Nas últimas 24 horas</h6>
                 </div>
-            </div>
+            </section>
 
-            <div class="container-chart">
-                <div class="chart-container">
-                    <h4>Temperatura média capturada por hora durantes as ultimas 24 horas</h4>
-                    <canvas id="chartTemperatura"></canvas>
-                </div>
-                <div class="chart-container-2">
-                    <h4>Umidade média capturada por hora durante ás ultimas 24 horas</h4>
-                    <canvas id="chartUmidade"></canvas>
-                </div>
-            </div>
-
-
-            <section class="lote-transferencia">
-                <div class="lote-transferencia-header">
-                    <div class="titulo-transferencia">
-                        <img src="../assets/imgs/alertas.svg" alt="" width="22">
-                        <h2>Transferência de Lote</h2>
+            <section class="v2-graficos">
+                <div class="v2-card v2-grafico">
+                    <div>
+                        <h2>Temperatura média por hora</h2>
+                        <span class="v2-card-subtitulo">Últimas 24 horas · verde = ideal · amarelo = atenção</span>
                     </div>
+<<<<<<< HEAD
+                    <div class="v2-grafico-area">
+                        <canvas id="chartTemperatura"></canvas>
+                    </div>
+                </div>
+                <div class="v2-card v2-grafico">
+                    <div>
+                        <h2>Umidade média por hora</h2>
+                        <span class="v2-card-subtitulo">Últimas 24 horas · verde = ideal · amarelo = atenção</span>
+                    </div>
+                    <div class="v2-grafico-area">
+                        <canvas id="chartUmidade"></canvas>
+=======
 
                     <span>Movimente o lote de um ambiente para outro.</span>
                 </div>
@@ -118,13 +135,61 @@
                                 </table>
                             </div>
                         </div>
+>>>>>>> 0aea81eec9a3ef3854cee81ef68c1464bc67fee6
                     </div>
                 </div>
             </section>
-        </div>
+
+            <section class="v2-card">
+                <div class="v2-lote-topo">
+                    <div>
+                        <h2>Transferência de lote</h2>
+                        <span class="v2-card-subtitulo">Movimente o lote de um ambiente para outro.</span>
+                    </div>
+                    <span class="v2-em-breve">Em implantação (GMUD)</span>
+                </div>
+
+                <div class="v2-lote-corpo">
+                    <div class="v2-lote-atual">
+                        <div>
+                            <h3>Lote #LOTE-0101</h3>
+                            <span>Atualmente no: <strong id="ambienteLoteAtual">Veículo Refrigerado 01</strong></span>
+                        </div>
+                        <div class="v2-lote-data">
+                            <span>Desde</span><br>
+                            <strong>25/11/2026 · 14:32</strong>
+                        </div>
+                    </div>
+
+                    <div class="v2-fluxo">
+                        <div class="v2-etapa concluido">
+                            <div class="v2-etapa-icone"><img src="../assets/imgs/armazem.svg" alt=""></div>
+                            <span>Armazém</span>
+                        </div>
+                        <span class="v2-seta" aria-hidden="true">→</span>
+                        <div class="v2-etapa atual">
+                            <div class="v2-etapa-icone"><img src="../assets/imgs/caminhao.svg" alt=""></div>
+                            <span id="ambienteFluxoAtual">Veículo refrigerado 01</span>
+                        </div>
+                        <span class="v2-seta" aria-hidden="true">→</span>
+                        <div class="v2-etapa">
+                            <div class="v2-etapa-icone"><img src="../assets/imgs/geladeira.svg" alt=""></div>
+                            <span>Geladeira do mercado 01</span>
+                        </div>
+                        <button class="v2-botao" type="button" onclick="transferir()">↔ Transferir lote</button>
+                    </div>
+                </div>
+            </section>
+        </main>
     </div>
 
     <div class="modal-overlay" id="modalTransferencia">
+<<<<<<< HEAD
+        <div class="v2-modal" role="dialog" aria-labelledby="tituloModal">
+            <div class="v2-modal-topo">
+                <h2 id="tituloModal">Transferir lote</h2>
+                <button type="button" class="v2-fechar" onclick="fecharModal()" aria-label="Fechar">&times;</button>
+=======
 
         <!-- Card principal do modal -->
         <div class="modal-transferencia">
@@ -140,12 +205,47 @@
                 <button type="button" class="btn-fechar-modal" onclick="fecharModal()">
                     &times;
                 </button>
+>>>>>>> 0aea81eec9a3ef3854cee81ef68c1464bc67fee6
             </div>
 
-            <p class="modal-descricao">
-                Selecione o ambiente para o lote.
-            </p>
+            <p>Selecione o novo ambiente para o lote.</p>
 
+<<<<<<< HEAD
+            <div class="v2-lote-atual">
+                <div>
+                    <h3 id="modalNumeroLote">Lote #LOTE-0101</h3>
+                    <span>Ambiente atual: <strong id="modalAmbienteAtual">Veículo Refrigerado 01</strong></span>
+                </div>
+            </div>
+
+            <h3>Novo ambiente</h3>
+
+            <label class="v2-opcao">
+                <input type="radio" name="ambienteDestino" value="Armazém Principal">
+                <img src="../assets/imgs/armazem.svg" alt="">
+                <div><strong>Armazém Principal</strong><span>Armazenamento</span></div>
+            </label>
+
+            <label class="v2-opcao">
+                <input type="radio" name="ambienteDestino" value="Veículo Refrigerado 01">
+                <img src="../assets/imgs/caminhao.svg" alt="">
+                <div><strong>Veículo Refrigerado 01</strong><span>Transporte</span></div>
+            </label>
+
+            <label class="v2-opcao">
+                <input type="radio" name="ambienteDestino" value="Geladeira do Mercado 01">
+                <img src="../assets/imgs/geladeira.svg" alt="">
+                <div><strong>Geladeira do Mercado 01</strong><span>Comercialização</span></div>
+            </label>
+
+            <div class="v2-modal-acoes">
+                <button type="button" class="v2-botao secundario" onclick="fecharModal()">Cancelar</button>
+                <button type="button" class="v2-botao" onclick="confirmarTransferencia()">↔ Confirmar transferência</button>
+            </div>
+        </div>
+    </div>
+
+=======
             <select name="" id="sel_lotes">
                 <option value="#" disabled selected>Selecione o ambiente</option>
             </select>
@@ -165,6 +265,7 @@
     </div>
 
 
+>>>>>>> 0aea81eec9a3ef3854cee81ef68c1464bc67fee6
 </body>
 <script>
 
@@ -174,6 +275,16 @@
     console.log(fkAmbiente);
 
     const fkEmpresa = sessionStorage.FK_EMPRESA;
+
+    // nome do usuário e da empresa na sidebar
+    function preencherUsuario() {
+        if (sessionStorage.NOME_USUARIO) {
+            b_usuario.innerHTML = sessionStorage.NOME_USUARIO;
+        }
+        if (sessionStorage.NOME_EMPRESA) {
+            span_empresa.innerHTML = sessionStorage.NOME_EMPRESA;
+        }
+    }
 
     var chartTemperatura = null;
     var chartUmidade = null;
@@ -348,7 +459,13 @@
     function atualizarIndicadores(dados) {
 
         var kpi = dados.kpis[0];
+        // quando o ambiente não teve minutos críticos nas últimas 24h a consulta volta vazia
         var ambiente = dados.ambientes[0];
+        var minutosCriticos = ambiente ? ambiente.minutos_criticos : 0;
+
+        if (kpi == undefined) {
+            return;
+        }
 
         var temperatura = Number(kpi.temperatura_media);
         var umidade = Number(kpi.umidade_media);
@@ -360,7 +477,7 @@
             umidade.toFixed(2) + "%";
 
         document.getElementById("quantidadeAlertas").innerText =
-            ambiente.minutos_criticos;
+            minutosCriticos;
 
         atualizarCorCard(
             document.getElementById("cardTemperatura"),
@@ -418,9 +535,11 @@
                     {
                         label: "Temperatura média",
                         data: temperaturas,
-                        borderColor: "rgb(255,44,44)",
-                        backgroundColor: "rgb(255,44,44)",
-                        borderWidth: 2
+                        borderColor: "#e5484d",
+                        backgroundColor: "#e5484d",
+                        borderWidth: 2.5,
+                        tension: 0.3,
+                        pointRadius: 3
                     },
                     {
                         label: "Ideal (0,5°C)",
@@ -458,9 +577,16 @@
             },
             options: {
                 maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { boxWidth: 14, color: "#475569", font: { family: "Montserrat", size: 12 } } }
+                },
                 scales: {
+                    x: { grid: { display: false }, ticks: { color: "#5b6b80", maxRotation: 0, autoSkip: true, maxTicksLimit: 8 } },
                     y: {
+                        grid: { color: "#eef2f7" },
+                        border: { display: false },
                         ticks: {
+                            color: "#5b6b80",
                             callback: function (value) {
                                 return value + "°C";
                             }
@@ -478,9 +604,11 @@
                     {
                         label: "Umidade média",
                         data: umidades,
-                        borderColor: "rgb(15,82,186)",
-                        backgroundColor: "rgb(15,82,186)",
-                        borderWidth: 2
+                        borderColor: "#1978e4",
+                        backgroundColor: "#1978e4",
+                        borderWidth: 2.5,
+                        tension: 0.3,
+                        pointRadius: 3
                     },
                     {
                         label: "Ideal (87%)",
@@ -518,10 +646,17 @@
             },
             options: {
                 maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { boxWidth: 14, color: "#475569", font: { family: "Montserrat", size: 12 } } }
+                },
                 scales: {
+                    x: { grid: { display: false }, ticks: { color: "#5b6b80", maxRotation: 0, autoSkip: true, maxTicksLimit: 8 } },
                     y: {
                         max: 100,
+                        grid: { color: "#eef2f7" },
+                        border: { display: false },
                         ticks: {
+                            color: "#5b6b80",
                             callback: function (value) {
                                 return value + "%";
                             }
@@ -556,6 +691,8 @@
 
         });
 
+
+        document.getElementById("modalAmbienteAtual").innerText = ambienteAtual;
 
         modal.classList.add("ativo");
     }

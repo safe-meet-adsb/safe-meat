@@ -4,76 +4,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro Viagem | SafeMeat</title>
-    <link rel="stylesheet" href="../css/dashboard.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>Cadastrar viagem | SafeMeat</title>
+    <link rel="stylesheet" href="../css/dashboardV2.css">
+    <script src="../js/sessao.js"></script>
     <link rel="icon" type="image/svg" href="../assets/imgs/logo.svg">
 </head>
 
-<body onload="listar(), listarLotes()">
+<body onload="validarSessao(); preencherUsuario(); listar(), listarLotes()">
 
-    <div class="conteiner">
-        <div class="sidebar">
-            <div class="logo">
-                <img src="../assets/imgs/logo.svg" width="120" alt="">
+    <div class="v2-layout">
+        <aside class="v2-sidebar">
+            <div class="v2-logo">
+                <img src="../assets/imgs/logo.svg" width="120" alt="SafeMeat">
             </div>
             <nav>
-                <ul>
-                    <li>
-                        <a class="caminho_nav" href="dashboard.html"><img src="../assets/imgs/dashboard.svg"
-                                alt="">Dashboard</a>
-                    </li>
-                    <li>
-                        <a class="caminho_nav" href="registros.html"><img src="../assets/imgs/registros.svg"
-                                alt="">Registros</a>
-                    </li>
-                    <li>
-                        <a class="caminho_nav" href="viagens.html" style="background-color: #1978e4"><img
-                                src="../assets/imgs/viagens.svg" alt="">Viagens</a>
-                    </li>
-                    <li>
-                        <a class="caminho_nav" href="movimentacaoLote.html"><img src="../assets/imgs/planner.svg"
-                                alt="">Lotes</a>
-                    </li><br><br>
-                    <li>
-                        <a class="caminho_nav" href="../index.html"><img src="../assets/imgs/sair.png" alt="">Sair</a>
-                    </li>
+                <ul class="v2-nav">
+                    <li><a href="dashboard.html"><img src="../assets/imgs/dashboard.svg" alt="">Dashboard</a></li>
+                    <li><a href="registros.html"><img src="../assets/imgs/registros.svg" alt="">Registros</a></li>
+                    <li><a class="ativo" href="viagens.html"><img src="../assets/imgs/viagens.svg" alt="">Viagens</a></li>
+                    <li><a href="movimentacaoLote.html"><img src="../assets/imgs/planner.svg" alt="">Lotes</a></li>
                 </ul>
             </nav>
-        </div>
-        <div class="content">
-            <div class="header-content">
-                <h1>CADASTRE A PRÓXIMA VIAGEM</h1>
-            </div><br><br>
-
-            <div class="container-perfil">
-                <div class="informacoes">
-                    <label for="ipt_placa" class="label-inputs">
-                        <h2>Placa do veículo</h2>
-                    </label>
-                    <input type="text" id="ipt_placa" placeholder="EX: ABDC679" class="ipt-info">
-                    <label for="ipt_saida" class="label-inputs">
-                        <h2>Origem</h2>
-                    </label>
-                    <input type="text" id="ipt_saida" placeholder="Local de saída" class="ipt-info">
-                    <label for="ipt_chegada" class="label-inputs">
-                        <h2>Destino</h2>
-                    </label>
-                    <input type="text" id="ipt_chegada" placeholder="Local de chegada" class="ipt-info">
-                    <label for="ipt_lote" class="label-inputs">
-                        <h2>Lote transportado</h2>
-                    </label>
-                    <input type="text" id="ipt_lote" placeholder="Código do lote" class="ipt-info">
-                    <button onclick="cadastrar()">Cadastrar Viagem</button>
-                </div>
+            <div class="v2-usuario">
+                <a class="v2-usuario-info" href="perfil.html">
+                    <div class="v2-avatar"><img src="../assets/imgs/user_white.svg" alt=""></div>
+                    <div>
+                        <b id="b_usuario">Usuário</b>
+                        <span id="span_empresa"></span>
+                    </div>
+                </a>
+                <button class="v2-sair" type="button" onclick="limparSessao()">
+                    <img src="../assets/imgs/sair.png" alt="">Sair
+                </button>
             </div>
-        </div>
+        </aside>
+
+        <main class="v2-conteudo">
+            <header class="v2-cabecalho">
+                <div>
+                    <h1>Cadastrar viagem</h1>
+                    <p>Registre a próxima viagem de um veículo refrigerado.</p>
+                </div>
+                <a class="v2-voltar" href="viagens.html">← Voltar para viagens</a>
+            </header>
+
+            <div class="v2-form-area">
+                <section class="v2-card v2-form">
+                    <div class="v2-campo">
+                        <label for="ipt_placa">Placa do veículo</label>
+                        <input type="text" id="ipt_placa" placeholder="Ex.: ABC1D23" class="v2-input">
+                        <small>O veículo precisa estar cadastrado num ambiente da empresa.</small>
+                    </div>
+                    <div class="v2-campo">
+                        <label for="ipt_saida">Origem</label>
+                        <input type="text" id="ipt_saida" placeholder="Local de saída" class="v2-input">
+                    </div>
+                    <div class="v2-campo">
+                        <label for="ipt_chegada">Destino</label>
+                        <input type="text" id="ipt_chegada" placeholder="Local de chegada" class="v2-input">
+                    </div>
+                    <div class="v2-campo">
+                        <label for="ipt_lote">Lote transportado</label>
+                        <input type="text" id="ipt_lote" placeholder="Código do lote, ex.: LOTE-0003" class="v2-input">
+                    </div>
+                    <div class="v2-form-acoes">
+                        <a class="v2-botao secundario" href="viagens.html">Cancelar</a>
+                        <button class="v2-botao" type="button" onclick="cadastrar()">Cadastrar viagem</button>
+                    </div>
+                </section>
+
+                <aside class="v2-card v2-dicas">
+                    <h2>Antes de cadastrar</h2>
+                    <ul>
+                        <li>Use a placa sem traço, como aparece na lista de viagens.</li>
+                        <li>O lote precisa existir na tela de Lotes.</li>
+                        <li>A data da viagem é registrada automaticamente.</li>
+                    </ul>
+                </aside>
+            </div>
+        </main>
     </div>
+
 </body>
-
-</html>
-
 <script>
+    // nome do usuário e da empresa na sidebar
+    function preencherUsuario() {
+        if (sessionStorage.NOME_USUARIO) {
+            b_usuario.innerHTML = sessionStorage.NOME_USUARIO;
+        }
+        if (sessionStorage.NOME_EMPRESA) {
+            span_empresa.innerHTML = sessionStorage.NOME_EMPRESA;
+        }
+    }
+
 
     var listaveiculosCadastradas = [];
     var listaLotes = [];
@@ -195,3 +218,5 @@
             });
     }
 </script>
+
+</html>
