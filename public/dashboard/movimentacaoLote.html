@@ -4,82 +4,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Viagens | SafeMeat</title>
-    <link rel="stylesheet" href="../css/dashboard.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="icon" type="image/svg" href="../assets/imgs/logo.svg"> 
+    <title>Lotes | SafeMeat</title>
+    <link rel="stylesheet" href="../css/dashboardV2.css">
+    <script src="../js/sessao.js"></script>
+    <link rel="icon" type="image/svg" href="../assets/imgs/logo.svg">
 </head>
 
-<body onload="listarMovimentacaoLote()">
+<body onload="validarSessao(); preencherUsuario(); listarMovimentacaoLote()">
 
-    <div class="conteiner">
-        <div class="sidebar">
-            <div class="logo">
-                <img src="../assets/imgs/logo.svg" width="120" alt="">
+    <div class="v2-layout">
+        <aside class="v2-sidebar">
+            <div class="v2-logo">
+                <img src="../assets/imgs/logo.svg" width="120" alt="SafeMeat">
             </div>
             <nav>
-                <ul>
-                    <li>
-                        <a class="caminho_nav" href="dashboard.html"><img src="../assets/imgs/dashboard.svg"
-                                alt="">Dashboard</a>
-                    </li>
-                    <li>
-                        <a class="caminho_nav" href="registros.html"><img src="../assets/imgs/registros.svg"
-                                alt="">Registros</a>
-                    </li>
-                    <li>
-                        <a class="caminho_nav" href="viagens.html"><img src="../assets/imgs/viagens.svg"
-                                alt="">Viagens</a>
-                    </li>
-                    <li>
-                        <a class="caminho_nav" href="movimentacaoLote.html" style="background-color: #1978e4"><img
-                                src="../assets/imgs/planner.svg" alt="">Lotes</a>
-                    </li><br><br>
-                    <li>
-                        <a class="caminho_nav" href="../index.html"><img src="../assets/imgs/sair.png" alt="">Sair</a>
-                    </li>
+                <ul class="v2-nav">
+                    <li><a href="dashboard.html"><img src="../assets/imgs/dashboard.svg" alt="">Dashboard</a></li>
+                    <li><a href="registros.html"><img src="../assets/imgs/registros.svg" alt="">Registros</a></li>
+                    <li><a href="viagens.html"><img src="../assets/imgs/viagens.svg" alt="">Viagens</a></li>
+                    <li><a class="ativo" href="movimentacaoLote.html"><img src="../assets/imgs/planner.svg" alt="">Lotes</a></li>
                 </ul>
             </nav>
-        </div>
-        <div class="content">
-            <div class="header-content">
-                <h1>MOVIMENTAÇÃO DOS LOTES</h1>
-                <a href="perfil.html">
-                    <img src="../assets/imgs/user-round.svg" alt="">
-                </a>
-            </div>
-
-
-            <div class="container-registro">
-                <div class="cadastro_viagem">
-                    <!-- <h3>Registro de Viagens</h3> -->
+            <div class="v2-usuario">
+                <a class="v2-usuario-info" href="perfil.html">
+                    <div class="v2-avatar"><img src="../assets/imgs/user_white.svg" alt=""></div>
                     <div>
-                        <a href="cadastroLote.html">Cadastrar lote</a>
+                        <b id="b_usuario">Usuário</b>
+                        <span id="span_empresa"></span>
                     </div>
-                </div>
-                <div class="filtro">
-                    <input type="text" placeholder="Buscar por código do lote" id="PesquisaMovimentacao">
-                </div>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Código do lote</th>
-                            <th>Origem</th>
-                            <th>Destino</th>
-                            <th>Data do Cadastro do lote</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="listarMovimentacao">
-                        
-                    </tbody>
-                </table>
+                </a>
+                <button class="v2-sair" type="button" onclick="limparSessao()">
+                    <img src="../assets/imgs/sair.png" alt="">Sair
+                </button>
             </div>
-        </div>
+        </aside>
+
+        <main class="v2-conteudo">
+            <header class="v2-cabecalho">
+                <div>
+                    <h1>Movimentação dos lotes</h1>
+                    <p>Entradas e transferências dos lotes entre os ambientes, da mais recente para a mais antiga.</p>
+                </div>
+                <a class="v2-botao" href="cadastroLote.html">+ Cadastrar lote</a>
+            </header>
+
+            <section class="v2-card">
+                <div class="v2-filtros">
+                    <label class="v2-busca">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+                        <input type="text" placeholder="Buscar por código, origem, destino ou data" id="PesquisaMovimentacao" aria-label="Buscar movimentação">
+                    </label>
+                </div>
+
+                <div class="v2-tabela-caixa">
+                    <table class="v2-tabela">
+                        <thead>
+                            <tr>
+                                <th>Código do lote</th>
+                                <th>Origem</th>
+                                <th>Destino</th>
+                                <th>Data da movimentação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listarMovimentacao">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
     </div>
 
     <script>
-        let movimentacao = [];
+    // nome do usuário e da empresa na sidebar
+    function preencherUsuario() {
+        if (sessionStorage.NOME_USUARIO) {
+            b_usuario.innerHTML = sessionStorage.NOME_USUARIO;
+        }
+        if (sessionStorage.NOME_EMPRESA) {
+            span_empresa.innerHTML = sessionStorage.NOME_EMPRESA;
+        }
+    }
+
+    let movimentacao = [];
 
     async function listarMovimentacaoLote() {
         const tbody = document.getElementById('listarMovimentacao');
@@ -115,7 +121,7 @@
                         <td>${lote.lote ?? ''}</td>
                         <td>${lote.origem ?? ''}</td>
                         <td>${lote.destino ?? ''}</td>
-                        <td>${lote.data_movimentacao ?? ''}</td>
+                        <td class="numero">${lote.data_movimentacao ?? ''}</td>
                     </tr>`;
             });
         } catch (erro) {
@@ -153,7 +159,7 @@ document.getElementById('PesquisaMovimentacao')
                 <td>${lote.lote ?? ''}</td>
                 <td>${lote.origem ?? ''}</td>
                 <td>${lote.destino ?? ''}</td>
-                <td>${lote.data_movimentacao ?? ''}</td>
+                <td class="numero">${lote.data_movimentacao ?? ''}</td>
             </tr>`;
     });
 }
@@ -162,5 +168,6 @@ document.getElementById('PesquisaMovimentacao')
     </script>
 
 </body>
+
 
 </html>
