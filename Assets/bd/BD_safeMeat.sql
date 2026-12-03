@@ -155,6 +155,7 @@ CREATE TABLE lote (
     codigo VARCHAR(20) NOT NULL,
     peso DECIMAL (6,2),
     data_cadastro DATETIME DEFAULT CURRENT_TIMESTAMP,
+    status TINYINT(1) DEFAULT 1,
     fk_lote_origem INT,
     fk_ambiente_atual INT,
     FOREIGN KEY (fk_lote_origem) REFERENCES lote (id),
@@ -237,7 +238,6 @@ LIMIT 5;
 
 
 
-
 -- LOTES QUE ESTÃO EM UM AMBIENTE
 SELECT
 	l.codigo AS lote,
@@ -287,6 +287,7 @@ COUNT(*) AS 'Quantidade de sensores'
 FROM sensor JOIN ambiente
 ON fk_ambiente = ambiente.id
 GROUP BY fk_ambiente;
+
 
 -- 2. Temperatura e umidade média por ambiente
 SELECT ambiente.nome AS 'Ambiente',

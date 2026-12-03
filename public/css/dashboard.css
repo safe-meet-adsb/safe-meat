@@ -984,3 +984,18 @@ a {
     background-color: #064e37;
 }
 
+.superior-lotes {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: last baseline;
+}
+
+.btn-lotes {
+    display: flex;
+}
+
+#PesquisaMovimentacao{
+    width: 600px;
+}
+

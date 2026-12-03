@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excluir lote | SafeMeat</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="icon" type="image/svg" href="../assets/imgs/logo.svg">
+</head>
+
+<body onload="listarLotes()">
+
+    <div class="conteiner">
+        <div class="sidebar">
+            <div class="logo">
+                <img src="../assets/imgs/logo.svg" width="120" alt="">
+            </div>
+            <nav>
+                <ul>
+                    <li>
+                        <a class="caminho_nav" href="dashboard.html"><img src="../assets/imgs/dashboard.svg"
+                                alt="">Dashboard</a>
+                    </li>
+                    <li>
+                        <a class="caminho_nav" href="registros.html"><img src="../assets/imgs/registros.svg"
+                                alt="">Registros</a>
+                    </li>
+                    <li>
+                        <a class="caminho_nav" href="viagens.html"><img src="../assets/imgs/viagens.svg"
+                                alt="">Viagens</a>
+                    </li>
+                    <li>
+                        <a class="caminho_nav" href="movimentacaoLote.html" style="background-color: #1978e4"><img
+                                src="../assets/imgs/planner.svg" alt="">Lotes</a>
+                    </li><br><br>
+                    <li>
+                        <a class="caminho_nav" href="../index.html"><img src="../assets/imgs/sair.png" alt="">Sair</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <div class="content">
+            <div class="header-content">
+                <h1>EXCLUIR UM LOTE</h1>
+            </div><br><br>
+
+            <div class="container-perfil">
+                <div class="informacoes">
+                    <label for="ipt_codigo" class="label-inputs">
+                        <h2>Código do lote</h2>
+                    </label>
+                    <input type="text" id="ipt_codigo" placeholder="EX: SAFE0001" class="ipt-info">
+                    <button onclick="excluir()">Excluir lote</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+
+<script>
+
+    let listaLotesRegistrados = [];
+    var listaLotes = [];
+    var fkEmpresa = sessionStorage.FK_EMPRESA;
+
+    function excluir() {
+
+        var codigo = ipt_codigo.value //unique - não pode ser registrado mais de uma vez
+        var idLotecadastrar;
+        var loteEncontrado = false;
+
+        for (let i = 0; i < listaLotes.length; i++) {
+            if (codigo == listaLotes[i].codigo) {
+                idLotecadastrar = listaLotes[i].id
+                loteEncontrado = true;
+            }
+        }
+
+        if (!loteEncontrado) {
+            return alert("Lote inexistente")
+        }
+
+            fetch("/lote/excluir", {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    idLoteExcluir: idLotecadastrar
+                }),
+            })
+                .then(function (resposta) {
+                    console.log("resposta: ", resposta);
+
+                    if (resposta.ok) {
+                        alert("Lote excluido com sucesso!")
+                    } else {
+                        alert("Erro ao excluir o lote.") //que mensagem faria mais sentido? pois já validei anteriormente se o lote já está registrado no sistema
+                        throw "Houve um erro ao tentar excluir o lote!";
+                    }
+                })
+                .catch(function (resposta) {
+                    console.log(`#ERRO: ${resposta}`);
+                });
+
+            return false;
+        
+    }
+
+    function listarLotes() {
+
+        fetch(`/lote/listarLotes/${fkEmpresa}`, {
+            method: "GET",
+        })
+            .then(function (resposta) {
+                resposta.json().then((lotes) => {
+                    lotes.forEach((lote) => {
+                        listaLotes.push(lote);
+                    });
+
+                    console.log("Lista dos lotes: ")
+                    for (let i = 0; i < listaLotes.length; i++) {
+                        console.log(listaLotes[i].codigo)
+                    }
+
+                });
+            })
+            .catch(function (resposta) {
+                console.log(`#ERRO: ${resposta}`);
+            });
+    }
+
+</script>

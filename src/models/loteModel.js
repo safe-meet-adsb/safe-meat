@@ -29,7 +29,8 @@ function listarLotes(fkEmpresa) {
     var instrucaoSql = `SELECT l.id, l.codigo FROM lote l
                         JOIN ambiente a
                         ON a.id = l.fk_ambiente_atual
-                        WHERE a.fk_empresa = ${fkEmpresa};`;
+                        WHERE a.fk_empresa = ${fkEmpresa}
+                        AND status = 1;`;
 
     return database.executar(instrucaoSql);
 }
@@ -139,7 +140,13 @@ function exibirAmbientes(fkEmpresa) {
 function carregarLotes(idAmbiente){
     var instrucaoSql = `SELECT id, codigo, DATE_FORMAT(data_cadastro, '%d/%m/%Y') AS data
                         FROM lote
-                        WHERE fk_ambiente_atual = ${idAmbiente};`;
+                        WHERE fk_ambiente_atual = ${idAmbiente}
+                        AND status = 1;`;
+    return database.executar(instrucaoSql);
+}
+
+function excluirLote(idLote){
+    var instrucaoSql = `UPDATE lote SET status = 0 WHERE id = ${idLote}`;
     return database.executar(instrucaoSql);
 }
 
@@ -178,5 +185,6 @@ module.exports = {
     carregarLotes,
     carregarAmbientesDisponiveis,
     transferirLote,
-    atualizarAmbienteLote
+    atualizarAmbienteLote,
+    excluirLote
 };
