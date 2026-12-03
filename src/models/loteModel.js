@@ -29,7 +29,8 @@ function listarLotes(fkEmpresa) {
     var instrucaoSql = `SELECT l.id, l.codigo FROM lote l
                         JOIN ambiente a
                         ON a.id = l.fk_ambiente_atual
-                        WHERE a.fk_empresa = ${fkEmpresa};`;
+                        WHERE a.fk_empresa = ${fkEmpresa}
+                        AND status = 1;`;
 
     return database.executar(instrucaoSql);
 }
@@ -136,6 +137,40 @@ function exibirAmbientes(fkEmpresa) {
     return database.executar(instrucaoSql);
 }
 
+function carregarLotes(idAmbiente){
+    var instrucaoSql = `SELECT id, codigo, DATE_FORMAT(data_cadastro, '%d/%m/%Y') AS data
+                        FROM lote
+                        WHERE fk_ambiente_atual = ${idAmbiente}
+                        AND status = 1;`;
+    return database.executar(instrucaoSql);
+}
+
+function excluirLote(idLote){
+    var instrucaoSql = `UPDATE lote SET status = 0 WHERE id = ${idLote}`;
+    return database.executar(instrucaoSql);
+}
+
+function carregarAmbientesDisponiveis(fkEmpresa){
+    var instrucaoSql = `SELECT id, nome 
+                        FROM ambiente
+                        WHERE fk_empresa = ${fkEmpresa};`;
+    return database.executar(instrucaoSql);
+}
+
+function transferirLote(origem, destino, idLote){
+    var instrucaoSql = `INSERT INTO movimentacao_lote (fk_ambiente_origem, fk_ambiente_destino, fk_lote) VALUES
+                        (${origem}, ${destino}, ${idLote});
+                        `;
+    return database.executar(instrucaoSql);
+}
+
+function atualizarAmbienteLote(destino, idLote){
+    var instrucaoSql = `UPDATE lote SET fk_ambiente_atual = ${destino}
+                        WHERE id = ${idLote};
+                        `;
+    return database.executar(instrucaoSql);
+}
+
 
 module.exports = {
     cadastrar,
@@ -146,5 +181,10 @@ module.exports = {
     listarLotes,
     buscarViagens,
     exibirAmbientes,
-    registrarMovimentacao
+    registrarMovimentacao,
+    carregarLotes,
+    carregarAmbientesDisponiveis,
+    transferirLote,
+    atualizarAmbienteLote,
+    excluirLote
 };

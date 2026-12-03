@@ -11,7 +11,11 @@
     <link rel="icon" type="image/svg" href="../assets/imgs/logo.svg">
 </head>
 
+<<<<<<< HEAD
 <body onload="validarSessao(); preencherUsuario(); carregarDadosAmbiente()">
+=======
+<body onload="carregarDadosAmbiente(), carregarLotes(), carregarAmbientesDisponiveis()">
+>>>>>>> 0aea81eec9a3ef3854cee81ef68c1464bc67fee6
 
     <div class="v2-layout">
         <aside class="v2-sidebar">
@@ -98,6 +102,7 @@
                         <h2>Temperatura média por hora</h2>
                         <span class="v2-card-subtitulo">Últimas 24 horas · verde = ideal · amarelo = atenção</span>
                     </div>
+<<<<<<< HEAD
                     <div class="v2-grafico-area">
                         <canvas id="chartTemperatura"></canvas>
                     </div>
@@ -109,6 +114,28 @@
                     </div>
                     <div class="v2-grafico-area">
                         <canvas id="chartUmidade"></canvas>
+=======
+
+                    <span>Movimente o lote de um ambiente para outro.</span>
+                </div>
+
+                <div class="transferencia-conteudo">
+
+                    <div class="lote-atual">
+                        <div class="lote-identificacao">
+                            <div class="icone-lote">
+                                <img src="../assets/imgs/alertas.svg" alt="">
+                            </div>
+
+                            <div class="lote-detalhes">
+                                <h5>Lotes Presentes no Ambiente</h5>
+                                <table>
+                                    <tbody id="tbodyLote">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+>>>>>>> 0aea81eec9a3ef3854cee81ef68c1464bc67fee6
                     </div>
                 </div>
             </section>
@@ -157,14 +184,33 @@
     </div>
 
     <div class="modal-overlay" id="modalTransferencia">
+<<<<<<< HEAD
         <div class="v2-modal" role="dialog" aria-labelledby="tituloModal">
             <div class="v2-modal-topo">
                 <h2 id="tituloModal">Transferir lote</h2>
                 <button type="button" class="v2-fechar" onclick="fecharModal()" aria-label="Fechar">&times;</button>
+=======
+
+        <!-- Card principal do modal -->
+        <div class="modal-transferencia">
+
+            <!-- Cabeçalho -->
+            <div class="modal-header">
+                <!-- <h3>Teste</h3> -->
+                <div class="modal-titulo">
+                    <span>↔</span>
+                    <h2>Transferir Lote</h2>
+                </div>
+
+                <button type="button" class="btn-fechar-modal" onclick="fecharModal()">
+                    &times;
+                </button>
+>>>>>>> 0aea81eec9a3ef3854cee81ef68c1464bc67fee6
             </div>
 
             <p>Selecione o novo ambiente para o lote.</p>
 
+<<<<<<< HEAD
             <div class="v2-lote-atual">
                 <div>
                     <h3 id="modalNumeroLote">Lote #LOTE-0101</h3>
@@ -199,6 +245,27 @@
         </div>
     </div>
 
+=======
+            <select name="" id="sel_lotes">
+                <option value="#" disabled selected>Selecione o ambiente</option>
+            </select>
+
+            <div class="modal-acoes">
+                <button type="button" class="btn-cancelar-modal" onclick="fecharModal()">
+                    Cancelar
+                </button>
+
+                <button type="button" class="btn-confirmar-modal" onclick="transferirLote()">
+                    <span>↔</span>
+                    Confirmar Transferência
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+
+>>>>>>> 0aea81eec9a3ef3854cee81ef68c1464bc67fee6
 </body>
 <script>
 
@@ -221,6 +288,111 @@
 
     var chartTemperatura = null;
     var chartUmidade = null;
+
+    var loteSelecionado = null;
+
+    let listaLotes = [];
+    let listaAmbientes = [];
+
+    function carregarLotes() {
+        fetch(`/lote/carregarLotes/${idAmbiente}`, {
+            method: "GET",
+        })
+            .then(function (resposta) {
+                resposta.json().then((lotes) => {
+                    lotes.forEach((lote) => {
+                        listaLotes.push(lote);
+                    });
+
+                    console.log("Lista dos lotes no ambiente: ")
+                    for (let i = 0; i < listaLotes.length; i++) {
+                        console.log(listaLotes[i].codigo)
+                    }
+
+                    for (let i = 0; i < listaLotes.length; i++) {
+                        tbodyLote.innerHTML += `
+                    <tr>
+                        <td>${listaLotes[i].codigo ?? ''}</td>
+                        <td><button onclick="abrirModal(${listaLotes[i].id})">Transferir Lote</button></td>
+                    </tr>`;
+                    }
+
+                });
+            })
+            .catch(function (resposta) {
+                console.log(`#ERRO: ${resposta}`);
+            });
+    }
+
+    function carregarAmbientesDisponiveis() {
+        fetch(`/lote/carregarAmbientesDisponiveis/${fkEmpresa}`, {
+            method: "GET",
+        })
+            .then(function (resposta) {
+                resposta.json().then((ambientes) => {
+                    ambientes.forEach((ambiente) => {
+                        listaAmbientes.push(ambiente);
+                    });
+
+                    console.log("Lista dos ambientes disponíveis: ")
+                    for (let i = 0; i < listaAmbientes.length; i++) {
+                        console.log(listaAmbientes[i].nome)
+                    }
+
+                    for (let i = 0; i < listaAmbientes.length; i++) {
+                        sel_lotes.innerHTML += `
+                        <option value="${listaAmbientes[i].id}">${listaAmbientes[i].nome}</option>
+                        `;
+                    }
+
+                });
+            })
+            .catch(function (resposta) {
+                console.log(`#ERRO: ${resposta}`);
+            });
+    }
+
+    function transferirLote() {
+
+        var idDestino = document.getElementById('sel_lotes').value;
+
+        if (idDestino == '#' || idDestino == '') {
+            alert(`Selecione um ambiente!`);
+            return;
+        }
+
+        idDestino = Number(idDestino);
+
+        fetch("/lote/transferirLote", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                idDestino: idDestino,
+                idOrigem: idAmbiente,
+                idLote: loteSelecionado
+            }),
+        })
+            .then(function (resposta) {
+                console.log("resposta: ", resposta);
+
+                if (resposta.ok) {
+                    alert("Transferência realizada com sucesso!")
+                    setTimeout(function () {
+                        window.location = `ambientes.html?id=${idAmbiente}`;
+                    }, 1000);
+                } else {
+                    alert("Erro na transferência do lote.")
+                    throw "Houve um erro ao tentar transferir o lote!";
+                }
+            })
+            .catch(function (resposta) {
+                console.log(`#ERRO: ${resposta}`);
+            });
+
+        return false;
+    }
 
     function carregarDadosAmbiente() {
 
@@ -533,28 +705,13 @@
         modal.classList.remove("ativo");
     }
 
+    function abrirModal(idLote) {
+        var modal = document.getElementById("modalTransferencia");
+        loteSelecionado = Number(idLote);
 
-    function confirmarTransferencia() {
-
-        var ambienteSelecionado = document.querySelector('input[name="ambienteDestino"]:checked');
-
-        if (ambienteSelecionado == null) {
-
-            alert("Selecione um ambiente de destino para continuar.");
-
-            return;
-        }
-
-        var novoAmbiente = ambienteSelecionado.value;
-
-        document.getElementById("ambienteLoteAtual").innerText = novoAmbiente;
-
-        document.getElementById("ambienteFluxoAtual").innerText = novoAmbiente;
-
-        fecharModal();
-
-        alert("Lote transferido com sucesso para: " + novoAmbiente);
+        modal.classList.add("ativo");
     }
+
 
 </script>
 

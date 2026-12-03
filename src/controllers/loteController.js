@@ -103,13 +103,57 @@ function registrar(req, res) {
     }
 }
 
+function transferirLote(req, res) {
+    var destino = req.body.idDestino;
+    var origem = req.body.idOrigem;
+    var idLote = req.body.idLote;
+
+    if (destino == undefined) {
+        res.status(400).send("destino está undefined!");
+    } else if (origem == undefined) {
+        res.status(400).send("origem está undefined!");
+    } else if (idLote == undefined) {
+        res.status(400).send("peso está undefined!");
+    } else {
+
+        loteModel.transferirLote(origem, destino, idLote)
+            .then(
+                function (resultado) {
+                    return loteModel.atualizarAmbienteLote(destino, idLote);
+                }
+            ).then(function (resultado) {
+
+                res.json(resultado);
+
+            }).catch(
+                function (erro) {
+                    console.log(erro);
+                    console.log(
+                        "\nHouve um erro ao realizar a transferência! Erro: ",
+                        erro.sqlMessage
+                    );
+                    res.status(500).json(erro.sqlMessage);
+                }
+            );
+    }
+}
+
 function exibir(req, res) {
     loteModel.exibir().then((resultado) => {
         res.status(200).json(resultado);
     });
 }
 
-function listarMovimentacaoLote(req, res){
+function excluir(req, res) {
+
+    var idLote = req.body.idLoteExcluir;
+
+    loteModel.excluirLote(idLote).then((resultado) => {
+        res.status(200).json(resultado);
+    });
+}
+
+function listarMovimentacaoLote(req, res) {
     var fkEmpresa = req.params.fkEmpresa;
     loteModel.listarMovimentacaoLote(fkEmpresa).then((resultado) => {
         res.status(200).json(resultado);
@@ -125,6 +169,22 @@ function exibirAmbientes(req, res) {
     });
 }
 
+function carregarLotes(req, res) {
+    var idAmbiente = req.params.idAmbiente;
+
+    loteModel.carregarLotes(idAmbiente).then((resultado) => {
+        res.status(200).json(resultado);
+    });
+}
+
+function carregarAmbientesDisponiveis(req, res) {
+    var fkEmpresa = req.params.fkEmpresa;
+
+    loteModel.carregarAmbientesDisponiveis(fkEmpresa).then((resultado) => {
+        res.status(200).json(resultado);
+    });
+}
+
 module.exports = {
     cadastrar,
     listar,
@@ -133,5 +193,9 @@ module.exports = {
     listarMovimentacaoLote,
     listarLotes,
     buscarViagens,
-    exibirAmbientes
+    exibirAmbientes,
+    carregarLotes,
+    carregarAmbientesDisponiveis,
+    transferirLote,
+    excluir
 }

@@ -16,6 +16,14 @@ router.get("/listarLotes/:fkEmpresa", function (req, res) {
     loteController.listarLotes(req, res);
 });
 
+router.get("/carregarLotes/:idAmbiente", function (req, res) {
+    loteController.carregarLotes(req, res);
+});
+
+router.get("/carregarAmbientesDisponiveis/:fkEmpresa", function (req, res) {
+    loteController.carregarAmbientesDisponiveis(req, res);
+});
+
 router.get("/exibirAmbientes/:fkEmpresa", function (req, res) {
     loteController.exibirAmbientes(req, res);
 });
@@ -29,8 +37,16 @@ router.post("/registrar", function (req, res) {
     loteController.registrar(req, res);
 });
 
+router.post("/transferirLote", function (req, res) {
+    loteController.transferirLote(req, res);
+});
+
 router.get("/exibir", function (req, res) {
     loteController.exibir(req, res);
+});
+
+router.put("/excluir", function (req, res) {
+    loteController.excluir(req, res);
 });
 
 router.get("/listarMovimentacaoLote/:fkEmpresa", function (req, res) {

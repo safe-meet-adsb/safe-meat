@@ -4,9 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<<<<<<< HEAD
     <title>Lotes | SafeMeat</title>
     <link rel="stylesheet" href="../css/dashboardV2.css">
     <script src="../js/sessao.js"></script>
+=======
+    <title>Movimentação lote | SafeMeat</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+>>>>>>> 0aea81eec9a3ef3854cee81ef68c1464bc67fee6
     <link rel="icon" type="image/svg" href="../assets/imgs/logo.svg">
 </head>
 
@@ -25,6 +31,7 @@
                     <li><a class="ativo" href="movimentacaoLote.html"><img src="../assets/imgs/planner.svg" alt="">Lotes</a></li>
                 </ul>
             </nav>
+<<<<<<< HEAD
             <div class="v2-usuario">
                 <a class="v2-usuario-info" href="perfil.html">
                     <div class="v2-avatar"><img src="../assets/imgs/user_white.svg" alt=""></div>
@@ -36,6 +43,55 @@
                 <button class="v2-sair" type="button" onclick="limparSessao()">
                     <img src="../assets/imgs/sair.png" alt="">Sair
                 </button>
+=======
+        </div>
+        <div class="content">
+            <div class="header-content">
+                <h1>MOVIMENTAÇÃO DOS LOTES</h1>
+                <a href="perfil.html">
+                    <img src="../assets/imgs/user-round.svg" alt="">
+                </a>
+            </div>
+
+
+            <div class="container-registro">
+                <div class="superior-lotes">
+                    <div class="btn-lotes">
+                    <div class="cadastro_viagem">
+                        <!-- <h3>Registro de Viagens</h3> -->
+                        <div>
+                            <a href="cadastroLote.html">Cadastrar lote</a>
+                        </div>
+                    </div>
+
+                    <div class="cadastro_viagem">
+                        <!-- <h3>Registro de Viagens</h3> -->
+                        <div>
+                            <a href="excluirLote.html">Excluir lote</a>
+                        </div>
+                    </div>
+                    </div>
+                
+
+                <div class="filtro">
+                    <input type="text" placeholder="Buscar por código do lote" id="PesquisaMovimentacao">
+                </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código do lote</th>
+                            <th>Origem</th>
+                            <th>Destino</th>
+                            <th>Data do Cadastro do lote</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listarMovimentacao">
+
+                    </tbody>
+                </table>
+>>>>>>> 0aea81eec9a3ef3854cee81ef68c1464bc67fee6
             </div>
         </aside>
 
@@ -87,87 +143,91 @@
 
     let movimentacao = [];
 
-    async function listarMovimentacaoLote() {
-        const tbody = document.getElementById('listarMovimentacao');
-        if (!tbody) return console.error('Elemento #listarMovimentacao não encontrado');
-        tbody.innerHTML = '';
+        async function listarMovimentacaoLote() {
+            const tbody = document.getElementById('listarMovimentacao');
+            if (!tbody) return console.error('Elemento #listarMovimentacao não encontrado');
+            tbody.innerHTML = '';
 
-        try {
-            const fkEmpresa = sessionStorage.FK_EMPRESA;
-            let url;
-            if (fkEmpresa) {
-            url = `/lote/listarMovimentacaoLote/${fkEmpresa}`;
-            } else {
-            url = '/lote/listarMovimentacaoLote';
-            }
-            const resposta = await fetch(url, 
-            { method: 'GET' });
-            if (!resposta.ok) {
-                console.error('Resposta do servidor errada ', resposta.status);
-                return;
-            }
+            try {
+                const fkEmpresa = sessionStorage.FK_EMPRESA;
+                let url;
+                if (fkEmpresa) {
+                    url = `/lote/listarMovimentacaoLote/${fkEmpresa}`;
+                } else {
+                    url = '/lote/listarMovimentacaoLote';
+                }
+                const resposta = await fetch(url,
+                    { method: 'GET' });
+                if (!resposta.ok) {
+                    console.error('Resposta do servidor errada ', resposta.status);
+                    return;
+                }
 
-            movimentacao = await resposta.json();
+                movimentacao = await resposta.json();
 
-            if (!Array.isArray(movimentacao)) {
-                console.error('Resposta inesperada (esperado array):', movimentacao);
-                return;
-            }
+                if (!Array.isArray(movimentacao)) {
+                    console.error('Resposta inesperada (esperado array):', movimentacao);
+                    return;
+                }
 
-            //O nome lote é o parâmetro que representa o objeto atual durante cada repetição!!
-            movimentacao.forEach((lote) => {
-                tbody.innerHTML += `
+                //O nome lote é o parâmetro que representa o objeto atual durante cada repetição!!
+                movimentacao.forEach((lote) => {
+                    tbody.innerHTML += `
                     <tr>
                         <td>${lote.lote ?? ''}</td>
                         <td>${lote.origem ?? ''}</td>
                         <td>${lote.destino ?? ''}</td>
                         <td class="numero">${lote.data_movimentacao ?? ''}</td>
                     </tr>`;
-            });
-        } catch (erro) {
-            console.error('#ERRO:', erro);
+                });
+            } catch (erro) {
+                console.error('#ERRO:', erro);
+            }
         }
-    }
 
-    
-    function pesquisarMovimentacao() {
-    const pesquisa = document.getElementById('PesquisaMovimentacao').value.toLowerCase();
 
-    const resultado = movimentacao.filter((lote) => {
-        return (
-            String(lote.lote ?? '').toLowerCase().includes(pesquisa) ||
-            String(lote.origem ?? '').toLowerCase().includes(pesquisa) ||
-            String(lote.destino ?? '').toLowerCase().includes(pesquisa) ||
-            String(lote.data_movimentacao ?? '').toLowerCase().includes(pesquisa)
-        );
-    });
+        function pesquisarMovimentacao() {
+            const pesquisa = document.getElementById('PesquisaMovimentacao').value.toLowerCase();
 
-    renderizarMovimentacoes(resultado);
-}
+            const resultado = movimentacao.filter((lote) => {
+                return (
+                    String(lote.lote ?? '').toLowerCase().includes(pesquisa) ||
+                    String(lote.origem ?? '').toLowerCase().includes(pesquisa) ||
+                    String(lote.destino ?? '').toLowerCase().includes(pesquisa) ||
+                    String(lote.data_movimentacao ?? '').toLowerCase().includes(pesquisa)
+                );
+            });
 
-document.getElementById('PesquisaMovimentacao')
-    .addEventListener('input', pesquisarMovimentacao);
-    
-    function renderizarMovimentacoes(lista) {
-        const tbody = document.getElementById('listarMovimentacao');
+            renderizarMovimentacoes(resultado);
+        }
 
-    tbody.innerHTML = '';
+        document.getElementById('PesquisaMovimentacao')
+            .addEventListener('input', pesquisarMovimentacao);
 
-    lista.forEach((lote) => {
-        tbody.innerHTML += `
+        function renderizarMovimentacoes(lista) {
+            const tbody = document.getElementById('listarMovimentacao');
+
+            tbody.innerHTML = '';
+
+            lista.forEach((lote) => {
+                tbody.innerHTML += `
             <tr>
                 <td>${lote.lote ?? ''}</td>
                 <td>${lote.origem ?? ''}</td>
                 <td>${lote.destino ?? ''}</td>
                 <td class="numero">${lote.data_movimentacao ?? ''}</td>
             </tr>`;
-    });
-}
+            });
+        }
 
-    
+
     </script>
 
 </body>
 
+<<<<<<< HEAD
 
 </html>
+=======
+</html>
+>>>>>>> 0aea81eec9a3ef3854cee81ef68c1464bc67fee6
