@@ -45,6 +45,10 @@ router.get("/exibir", function (req, res) {
     loteController.exibir(req, res);
 });
 
+router.put("/excluir", function (req, res) {
+    loteController.excluir(req, res);
+});
+
 router.get("/listarMovimentacaoLote/:fkEmpresa", function (req, res) {
     loteController.listarMovimentacaoLote(req, res);
 });

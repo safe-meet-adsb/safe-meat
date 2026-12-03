@@ -144,6 +144,15 @@ function exibir(req, res) {
     });
 }
 
+function excluir(req, res) {
+
+    var idLote = req.body.idLoteExcluir;
+
+    loteModel.excluirLote(idLote).then((resultado) => {
+        res.status(200).json(resultado);
+    });
+}
+
 function listarMovimentacaoLote(req, res) {
     var fkEmpresa = req.params.fkEmpresa;
     loteModel.listarMovimentacaoLote(fkEmpresa).then((resultado) => {
@@ -187,5 +196,6 @@ module.exports = {
     exibirAmbientes,
     carregarLotes,
     carregarAmbientesDisponiveis,
-    transferirLote
+    transferirLote,
+    excluir
 }
