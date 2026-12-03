@@ -5,125 +5,129 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard | SafeMeat</title>
-    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/dashboardV2.css">
+    <script src="../js/sessao.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="icon" type="image/svg" href="../assets/imgs/logo.svg"> 
+    <link rel="icon" type="image/svg" href="../assets/imgs/logo.svg">
 </head>
 
-<body onload="carregarDashboard()">
+<body onload="validarSessao(); preencherUsuario(); carregarDashboard()">
 
-    <div class="conteiner">
-        <div class="sidebar">
-            <div class="logo">
-                <img src="../assets/imgs/logo.svg" width="120" alt="">
+    <div class="v2-layout">
+        <aside class="v2-sidebar">
+            <div class="v2-logo">
+                <img src="../assets/imgs/logo.svg" width="120" alt="SafeMeat">
             </div>
             <nav>
-                <ul>
-                    <li>
-                        <a class="caminho_nav" href="dashboard.html" style="background-color: #1978e4;"><img
-                                src="../assets/imgs/dashboard.svg" alt="">Dashboard</a>
-                    </li>
-                    <li>
-                        <a class="caminho_nav" href="registros.html"><img src="../assets/imgs/registros.svg"
-                                alt="">Registros</a>
-                    </li>
-                    <li>
-                        <a class="caminho_nav" href="viagens.html"><img src="../assets/imgs/viagens.svg"
-                                alt="">Viagens</a>
-                    </li>
-                    <li>
-                        <a class="caminho_nav" href="movimentacaoLote.html"><img src="../assets/imgs/planner.svg"
-                                alt="">Lotes</a>
-                    </li><br><br>
-                    <li>
-                        <a class="caminho_nav" href="../index.html"><img src="../assets/imgs/sair.png"
-                                alt="">Sair</a>
-                    </li>
+                <ul class="v2-nav">
+                    <li><a class="ativo" href="dashboard.html"><img src="../assets/imgs/dashboard.svg" alt="">Dashboard</a></li>
+                    <li><a href="registros.html"><img src="../assets/imgs/registros.svg" alt="">Registros</a></li>
+                    <li><a href="viagens.html"><img src="../assets/imgs/viagens.svg" alt="">Viagens</a></li>
+                    <li><a href="movimentacaoLote.html"><img src="../assets/imgs/planner.svg" alt="">Lotes</a></li>
                 </ul>
             </nav>
-        </div>
-
-        <div class="content">
-            <div class="header-content">
-                <h1>DESEMPENHO GERAL DOS AMBIENTES</h1>
-                <a href="perfil.html">
-                    <img src="../assets/imgs/user-round.svg" alt="">
+            <div class="v2-usuario">
+                <a class="v2-usuario-info" href="perfil.html">
+                    <div class="v2-avatar"><img src="../assets/imgs/user_white.svg" alt=""></div>
+                    <div>
+                        <b id="b_usuario">Usuário</b>
+                        <span id="span_empresa"></span>
+                    </div>
                 </a>
+                <button class="v2-sair" type="button" onclick="limparSessao()">
+                    <img src="../assets/imgs/sair.png" alt="">Sair
+                </button>
             </div>
+        </aside>
 
-            <div class="indicador-span">
-                <span>Os indicadores são atualizados em tempo real</span>
-            </div>
-            <div class="card-conteiner">
-                <a href="registros.html">
-                    <div class="card card-critico">
-                        <span class="titulo">Ambientes Críticos</span>
-                        <h1 id="ambientes-criticos"></h1>
+        <main class="v2-conteudo">
+            <header class="v2-cabecalho">
+                <div>
+                    <h1>Desempenho geral dos ambientes</h1>
+                    <p>Os indicadores são atualizados a cada minuto.</p>
+                </div>
+            </header>
+
+            <section class="v2-kpis" aria-label="Indicadores">
+                <a class="v2-card v2-kpi" href="registros.html">
+                    <span class="v2-kpi-titulo"><span class="v2-ponto critico"></span>Ambientes críticos</span>
+                    <div class="v2-kpi-valor">
+                        <h1 id="ambientes-criticos">--</h1>
                         <h6 id="percentual-critico"></h6>
                     </div>
                 </a>
 
-                <a href="registros.html">
-                    <div class="card card-atencao">
-                        <span class="titulo">Ambientes em atenção</span>
-                        <h1 id="ambientes-atencao"></h1>
+                <a class="v2-card v2-kpi" href="registros.html">
+                    <span class="v2-kpi-titulo"><span class="v2-ponto atencao"></span>Ambientes em atenção</span>
+                    <div class="v2-kpi-valor">
+                        <h1 id="ambientes-atencao">--</h1>
                         <h6 id="percentual-atencao"></h6>
                     </div>
                 </a>
 
-                <div class="card card-ideal">
-                    <span class="titulo">Ambientes dentro do ideal</span>
-                    <h1 id="ambientes-ideal"></h1>
-                    <h6 id="percentual-ideal"></h6>
-                </div>
-
-                <div class="card card-total">
-                    <span class="titulo">Total de Ambientes monitorados</span>
-                    <h1 id="ambientes-total"></h1>
-                </div>
-
-            </div>
-
-            <div class="container-chart">
-                <div class="chart-container">
-                    <h5>Ambientes com mais minutos em estado crítico - Últimos 7 dias</h5>
-                    <canvas id="chartAmbiente"></canvas>
-                </div>
-                <div class="chart-container-2">
-                    <h5>Horários com mais minutos em estado crítico - Últimos 7 dias </h5>
-                    <canvas id="chartAlerta"></canvas>
-                </div>
-            </div>
-
-            <div class="legenda-container">
-                <div class="box-legenda">
-                    <div class="referencia">
-                        <img src="../assets/imgs/alertas.svg" alt="alerta" width="20px">
-                        <h2>Faixas de referência</h2>
+                <a class="v2-card v2-kpi" href="registros.html">
+                    <span class="v2-kpi-titulo"><span class="v2-ponto ideal"></span>Ambientes dentro do ideal</span>
+                    <div class="v2-kpi-valor">
+                        <h1 id="ambientes-ideal">--</h1>
+                        <h6 id="percentual-ideal"></h6>
                     </div>
-                    <div class="info-legenda">
-                        <h2 class="legenda-critico">Crítico</h2>
-                        <span>Temperatura: acima de <b>4°C</b> ou abaixo de <b>0°C</b></span>
-                        <span>Umidade: acima de <b>95%</b> ou abaixo de <b>85%</b></span>
-                    </div>
-                    <div class="info-legenda">
-                        <h2 class="legenda-atencao">Atenção</h2>
-                        <span>Temperatura: <b>0</b> até menos de <b>0,5°C</b> ou mais de <b>3,5</b> até
-                            <b>4°C</b></span>
-                        <span>Umidade: <b>85</b> até menos de <b>87%</b> ou mais de <b>93</b> até <b>95%</b></span>
-                    </div>
-                    <div class="info-legenda">
-                        <h2 class="legenda-ideal">Ideal</h2>
-                        <span>Temperatura: <b>0,5</b> a <b>3,5°C</b></span>
-                        <span>Umidade: <b>87</b> a <b>93%</b></span>
+                </a>
+
+                <div class="v2-card v2-kpi">
+                    <span class="v2-kpi-titulo"><span class="v2-ponto total"></span>Ambientes monitorados</span>
+                    <div class="v2-kpi-valor">
+                        <h1 id="ambientes-total">--</h1>
+                        <h6>com sensor ativo</h6>
                     </div>
                 </div>
-            </div>
+            </section>
 
+            <section class="v2-graficos">
+                <div class="v2-card v2-grafico">
+                    <div>
+                        <h2>Ambientes com mais minutos em estado crítico</h2>
+                        <span class="v2-card-subtitulo">Últimos 7 dias</span>
+                    </div>
+                    <div class="v2-grafico-area">
+                        <canvas id="chartAmbiente"></canvas>
+                    </div>
+                </div>
+                <div class="v2-card v2-grafico">
+                    <div>
+                        <h2>Horários com mais minutos em estado crítico</h2>
+                        <span class="v2-card-subtitulo">Últimos 7 dias</span>
+                    </div>
+                    <div class="v2-grafico-area">
+                        <canvas id="chartAlerta"></canvas>
+                    </div>
+                </div>
+            </section>
 
-        </div>
+            <section class="v2-card v2-faixas" aria-label="Faixas de referência">
+                <div class="v2-faixas-titulo">
+                    <div class="v2-icone">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+                    </div>
+                    <h2>Faixas de referência</h2>
+                </div>
+                <div class="v2-faixa-item critico">
+                    <span class="v2-selo">Crítico</span>
+                    <span>Temperatura: acima de <b>4°C</b> ou abaixo de <b>0°C</b></span>
+                    <span>Umidade: acima de <b>95%</b> ou abaixo de <b>85%</b></span>
+                </div>
+                <div class="v2-faixa-item atencao">
+                    <span class="v2-selo">Atenção</span>
+                    <span>Temperatura: <b>0</b> a <b>0,5°C</b> ou <b>3,5</b> a <b>4°C</b></span>
+                    <span>Umidade: <b>85</b> a <b>87%</b> ou <b>93</b> a <b>95%</b></span>
+                </div>
+                <div class="v2-faixa-item ideal">
+                    <span class="v2-selo">Ideal</span>
+                    <span>Temperatura: <b>0,5</b> a <b>3,5°C</b></span>
+                    <span>Umidade: <b>87</b> a <b>93%</b></span>
+                </div>
+            </section>
+        </main>
     </div>
-
 
 </body>
 <script>
@@ -134,6 +138,39 @@
     var graficoHorario;
 
     var fkEmpresa = sessionStorage.FK_EMPRESA;
+
+    // nome do usuário e da empresa na sidebar
+    function preencherUsuario() {
+        if (sessionStorage.NOME_USUARIO) {
+            b_usuario.innerHTML = sessionStorage.NOME_USUARIO;
+        }
+        if (sessionStorage.NOME_EMPRESA) {
+            span_empresa.innerHTML = sessionStorage.NOME_EMPRESA;
+        }
+    }
+
+    // mesmo visual nos dois gráficos (cores da dashboard nova)
+    function opcoesGrafico(rotuloEixo) {
+        return {
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                x: {
+                    grid: { display: false },
+                    ticks: { color: '#5b6b80', font: { family: 'Montserrat', size: 12 } }
+                },
+                y: {
+                    beginAtZero: true,
+                    title: { display: true, text: rotuloEixo, color: '#5b6b80', font: { family: 'Montserrat', size: 12 } },
+                    grid: { color: '#eef2f7' },
+                    border: { display: false },
+                    ticks: { precision: 0, color: '#5b6b80', font: { family: 'Montserrat', size: 12 } }
+                }
+            }
+        };
+    }
 
     function carregarDashboard() {
 
@@ -149,13 +186,13 @@
                 var total = Number(dados.kpis.total);
 
                 var ideais = Number(dados.kpis.ideais) || 0;
-                var pctIdeal = ideais / total * 100;
+                var pctIdeal = total > 0 ? ideais / total * 100 : 0;
 
                 var atencao = Number(dados.kpis.atencao) || 0;
-                var pctAtencao = atencao / total * 100;
+                var pctAtencao = total > 0 ? atencao / total * 100 : 0;
 
                 var critico = Number(dados.kpis.criticos) || 0;
-                var pctCritico = critico / total * 100;
+                var pctCritico = total > 0 ? critico / total * 100 : 0;
 
                 document.getElementById("ambientes-criticos").textContent = critico;
                 document.getElementById("percentual-critico").textContent = pctCritico.toFixed(0) + "% dos ambientes";
@@ -188,17 +225,14 @@
                         data: {
                             labels: labelsAmbientes,
                             datasets: [{
-                                label: 'Alertas',
+                                label: 'Minutos em estado crítico',
                                 data: valoresAmbientes,
-                                backgroundColor: 'rgb(255,44,44)',
-                                borderColor: 'rgb(255,44,44)',
-                                borderWidth: 1
+                                backgroundColor: '#e5484d',
+                                borderRadius: 6,
+                                maxBarThickness: 56
                             }]
                         },
-                        options: {
-                            maintainAspectRatio: false,
-                            scales: { y: { beginAtZero: true } }
-                        }
+                        options: opcoesGrafico('Minutos em estado crítico')
                     });
 
                     graficoHorario = new Chart(chartAlerta, {
@@ -206,17 +240,14 @@
                         data: {
                             labels: labelsHorarios,
                             datasets: [{
-                                label: 'Alertas',
+                                label: 'Minutos em estado crítico',
                                 data: valoresHorarios,
-                                backgroundColor: 'rgb(15,82,186)',
-                                borderColor: 'rgb(15,82,186)',
-                                borderWidth: 1
+                                backgroundColor: '#1978e4',
+                                borderRadius: 6,
+                                maxBarThickness: 56
                             }]
                         },
-                        options: {
-                            maintainAspectRatio: false,
-                            scales: { y: { beginAtZero: true } }
-                        }
+                        options: opcoesGrafico('Minutos em estado crítico')
                     });
 
                 } else {
@@ -229,14 +260,13 @@
                     graficoHorario.update();
                 }
 
-                setTimeout(carregarDashboard, 30000);
+                setTimeout(carregarDashboard, 60000);
             })
             .catch(function (erro) {
                 console.log(erro);
-                setTimeout(carregarDashboard, 30000);
+                setTimeout(carregarDashboard, 60000);
             });
     }
-
 
 </script>
 
