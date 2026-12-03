@@ -158,11 +158,9 @@
 <script>
 
     const parametros = new URLSearchParams(window.location.search);
-    const fkAmbiente = parametros.get("id");
-    // as funções de lote usam o nome idAmbiente
-    const idAmbiente = fkAmbiente;
+    const idAmbiente = parametros.get("id");
 
-    console.log(fkAmbiente);
+    console.log(idAmbiente);
 
     const fkEmpresa = sessionStorage.FK_EMPRESA;
 
@@ -204,7 +202,7 @@
                     }
 
                     for (let i = 0; i < listaLotes.length; i++) {
-                        tbodyLote.innerHTML += `
+                        document.getElementById("tbodyLote").innerHTML += `
                     <tr>
                         <td>${listaLotes[i].codigo ?? ''}</td>
                         <td><button onclick="abrirModal(${listaLotes[i].id})">Transferir Lote</button></td>
@@ -290,12 +288,12 @@
 
     function carregarDadosAmbiente() {
 
-        if (fkAmbiente == null || fkEmpresa == null) {
+        if (idAmbiente == null || fkEmpresa == null) {
             alert("Não foi possível identificar a empresa ou o ambiente.");
             return;
         }
 
-        fetch(`/dashboard/buscarDadosAmbiente?id=${fkEmpresa}&id_ambiente=${fkAmbiente}`, {
+        fetch(`/dashboard/buscarDadosAmbiente?id=${fkEmpresa}&id_ambiente=${idAmbiente}`, {
             method: "GET",
             cache: "no-store"
         }).then(function (resposta) {
