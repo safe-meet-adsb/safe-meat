@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil | SafeMeat</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="icon" type="image/svg" href="../assets/imgs/logo.svg">
+</head>
+
+<body onload="exibirAmbientes(), listarLotes()">
+
+    <div class="conteiner">
+        <div class="sidebar">
+            <div class="logo">
+                <img src="../assets/imgs/logo.svg" width="120" alt="">
+            </div>
+            <nav>
+                <ul>
+                    <li>
+                        <a class="caminho_nav" href="dashboard.html"><img src="../assets/imgs/dashboard.svg"
+                                alt="">Dashboard</a>
+                    </li>
+                    <li>
+                        <a class="caminho_nav" href="registros.html"><img src="../assets/imgs/registros.svg"
+                                alt="">Registros</a>
+                    </li>
+                    <li>
+                        <a class="caminho_nav" href="viagens.html"><img src="../assets/imgs/viagens.svg"
+                                alt="">Viagens</a>
+                    </li>
+                    <li>
+                        <a class="caminho_nav" href="movimentacaoLote.html" style="background-color: #1978e4"><img
+                                src="../assets/imgs/planner.svg" alt="">Lotes</a>
+                    </li><br><br>
+                    <li>
+                        <a class="caminho_nav" href="../index.html"><img src="../assets/imgs/sair.png" alt="">Sair</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <div class="content">
+            <div class="header-content">
+                <h1>CADASTRE SEU LOTE</h1>
+            </div><br><br>
+
+            <div class="container-perfil">
+                <div class="informacoes">
+                    <label for="ipt_codigo" class="label-inputs">
+                        <h2>Código do lote</h2>
+                    </label>
+                    <input type="text" id="ipt_codigo" placeholder="EX: SAFE0001" class="ipt-info">
+
+                    <label for="ipt_ambienteAtual" class="label-inputs">
+                        <h2>Coloque o local de início</h2>
+                    </label>
+                    <input type="text" id="ipt_ambienteAtual" placeholder="EX: ARMARZÉM-01" class="ipt-info">
+
+                    <label for="ipt_peso" class="label-inputs">
+                        <h2>Coloque o peso do lote</h2>
+                    </label>
+                    <input type="number" id="ipt_peso" placeholder="EX: 100kg" class="ipt-info">
+
+                    <label for="ipt_loteOrigem" class="label-inputs">
+                        <h2>Lote de Origem:</h2>
+                    </label>
+                    <input type="text" id="ipt_loteOrigem" placeholder="Código lote de origem" class="ipt-info">
+                    <button onclick="registrar()">Cadastrar lote</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+
+<script>
+
+    let listaLotesRegistrados = [];
+    let listaAmbientesRegistrados = [];
+    var listaLotes = [];
+    var fkEmpresa = sessionStorage.FK_EMPRESA;
+
+    function registrar() {
+
+        var codigo = ipt_codigo.value //unique - não pode ser registrado mais de uma vez
+        var ambienteAtual = ipt_ambienteAtual.value
+        var peso = Number(ipt_peso.value)
+        var loteOrigem = ipt_loteOrigem.value
+        var idLotecadastrar;
+        var fk_ambiente;
+        var fk_lote_origem;
+        var ambienteEncontrado = false;
+        var loteEncontrado = false;
+
+        for (let i = 0; i < listaAmbientesRegistrados.length; i++) {
+            if (ambienteAtual == listaAmbientesRegistrados[i].nome) {
+                fk_ambiente = listaAmbientesRegistrados[i].id;
+                ambienteEncontrado = true;
+            }
+        }
+
+        for (let i = 0; i < listaLotes.length; i++) {
+            if (loteOrigem == listaLotes[i].codigo) {
+                fk_lote_origem = listaLotes[i].id
+                loteEncontrado = true;
+            }
+        }
+
+
+        if (!ambienteEncontrado) {
+            alert("Ambiente inválido");
+            return;
+        }
+
+        if (loteOrigem == '') {
+            loteEncontrado = true;
+            fk_lote_origem = null;
+        }
+
+        if (!loteEncontrado) {
+            fk_lote_origem = null;
+            return alert("Lote de origem inexistente")
+        }
+
+
+        if (codigo == "" || ambienteAtual == "" || peso == "") {
+            alert("Preencha todos os campos!")
+        } else if (peso <= 0) {
+            alert("Peso Inválido!")
+        }
+        else {
+
+            //compreender a lógica por traz deste bloco de verificação
+            for (let i = 0; i < listaLotesRegistrados.length; i++) {
+                if (listaLotesRegistrados[i].codigo == codigo) {
+                    idLotecadastrar = listaLotesRegistrados[i].id
+                    console.log("Registrando novo lote. Codígo:", codigo);
+                    break;
+                } //modificar a partir de .codigo_ativacao + conteúdo do if
+            }
+
+            console.log({ codigo, fk_ambiente, peso, fk_lote_origem });
+            console.log(listaLotes[0]);
+
+            fetch("/lote/registrar", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    codigoServer: codigo,
+                    ambienteAtualServer: fk_ambiente,
+                    pesoServer: peso,
+                    loteOrigemServer: fk_lote_origem
+                }),
+            })
+                .then(function (resposta) {
+                    console.log("resposta: ", resposta);
+
+                    if (resposta.ok) {
+                        alert("Lote cadastrado com sucesso!")
+                    } else {
+                        alert("Lote já cadastrado na plataforma.") //que mensagem faria mais sentido? pois já validei anteriormente se o lote já está registrado no sistema
+                        throw "Houve um erro ao tentar realizar o registro!";
+                    }
+                })
+                .catch(function (resposta) {
+                    console.log(`#ERRO: ${resposta}`);
+                });
+
+            return false;
+        }
+    }
+
+    function exibirAmbientes() {
+
+        fetch(`/lote/exibirAmbientes/${fkEmpresa}`, {
+            method: "GET",
+        })
+            .then(function (resposta) {
+                resposta.json().then((ambientes) => {
+                    ambientes.forEach((ambiente) => {
+                        listaAmbientesRegistrados.push(ambiente);
+                    });
+
+                    console.log("Lista dos ambientes cadastrados: ")
+                    for (let i = 0; i < listaAmbientesRegistrados.length; i++) {
+                        console.log(listaAmbientesRegistrados[i].nome)
+                        console.log(listaAmbientesRegistrados[i].id)
+                    }
+                });
+            })
+            .catch(function (resposta) {
+                console.log(`#ERRO: ${resposta}`);
+            });
+    }
+
+    function listarLotes() {
+
+        fetch(`/lote/listarLotes/${fkEmpresa}`, {
+            method: "GET",
+        })
+            .then(function (resposta) {
+                resposta.json().then((lotes) => {
+                    lotes.forEach((lote) => {
+                        listaLotes.push(lote);
+                    });
+
+                    console.log("Lista dos lotes: ")
+                    for (let i = 0; i < listaLotes.length; i++) {
+                        console.log(listaLotes[i].codigo)
+                    }
+
+                });
+            })
+            .catch(function (resposta) {
+                console.log(`#ERRO: ${resposta}`);
+            });
+    }
+
+</script>

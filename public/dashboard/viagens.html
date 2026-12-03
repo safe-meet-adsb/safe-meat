@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viagens | SafeMeat</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="icon" type="image/svg" href="../assets/imgs/logo.svg"> 
+</head>
+
+<body onload="carregarViagens()">
+
+    <div class="conteiner">
+        <div class="sidebar">
+            <div class="logo">
+                <img src="../assets/imgs/logo.svg" width="120" alt="">
+            </div>
+            <nav>
+                <ul>
+                    <li>
+                        <a class="caminho_nav" href="dashboard.html"><img src="../assets/imgs/dashboard.svg"
+                                alt="">Dashboard</a>
+                    </li>
+                    <li>
+                        <a class="caminho_nav" href="registros.html"><img src="../assets/imgs/registros.svg"
+                                alt="">Registros</a>
+                    </li>
+                    <li>
+                        <a class="caminho_nav" href="viagens.html" style="background-color: #1978e4"><img
+                                src="../assets/imgs/viagens.svg" alt="">Viagens</a>
+                    </li>
+                    <li>
+                        <a class="caminho_nav" href="movimentacaoLote.html"><img src="../assets/imgs/planner.svg"
+                                alt="">Lotes</a>
+                    </li><br><br>
+                    <li>
+                        <a class="caminho_nav" href="../index.html"><img src="../assets/imgs/sair.png" alt="">Sair</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <div class="content">
+            <div class="header-content">
+                <h1>REGISTRO DE VIAGENS</h1>
+                <a href="perfil.html">
+                    <img src="../assets/imgs/user-round.svg" alt="">
+                </a>
+            </div>
+
+
+            <div class="container-registro">
+                <div class="cadastro_viagem">
+                    <!-- <h3>Registro de Viagens</h3> -->
+                    <div>
+                        <a href="cadastroViagem.html">Cadastrar Viagem</a>
+                    </div>
+                </div>
+                <div class="filtro">
+                    <input type="text" placeholder="Buscar por placa" id="ipt_search">
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Placa do Veículo</th>
+                            <th>Origem</th>
+                            <th>Destino</th>
+                            <th>Lote</th>
+                            <th>Data do Cadastro da Viagem</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tbody_viagem">
+                        <tr>
+                            <td>ABC1D23</td>
+                            <td>Pirituba</td>
+                            <td>Paulista</td>
+                            <td>Lote 01</td>
+                            <td>26/10/2026</td>
+                        </tr>
+
+                     
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+
+<script>
+
+    var fkEmpresa = sessionStorage.FK_EMPRESA;
+    var listaViagens = [];
+
+
+    function carregarViagens() {
+        fetch(`/lote/buscarViagens/${fkEmpresa}`
+          
+    
+        ).then(function (res) {
+            if (res.ok) {
+                return res.json();
+            }
+            throw new Error("Erro ao buscar registros");
+        }).then(function (dados) {
+            listaViagens = dados;
+            exibirViagens();
+        }).catch(function (erro) {
+            console.log(erro);
+        });
+    }
+
+    function exibirViagens() {
+        tbody_viagem.innerHTML = "";
+        var busca = ipt_search.value.toLowerCase();
+
+        for (var i = 0; i < listaViagens.length; i++) {
+            var viagem = listaViagens[i];
+
+                var dataHora = new Date(viagem.data_hora).toLocaleString("pt-BR");
+                tbody_viagem.innerHTML += `
+                    <tr>
+                        <td>${viagem.placa_veiculo}</td>
+                        <td>${viagem.origem}</td>
+                        <td>${viagem.destino}</td>
+                        <td>${viagem.lote}</td>
+                        <td>${viagem.data_hora}</td>
+                    </tr>
+                `;
+            }
+        }
+    
+</script>
+
+</html>

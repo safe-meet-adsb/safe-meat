@@ -2,8 +2,6 @@ CREATE DATABASE SafeMeat;
 
 USE SafeMeat;
 
--- ATENÇÃO!!!!! Os dados cadastrados não são verdadeiros, apenas para testes e estudos
-
 -- 1. CADASTRO DA EMPRESA / MARCA : receber dados da empresa /  marca que vai comprar nosso produto
 
 CREATE TABLE empresa (
@@ -32,13 +30,6 @@ CREATE TABLE usuario (
     fk_empresa INT NOT NULL,
     CONSTRAINT fk_usuario_empresa FOREIGN KEY (fk_empresa) REFERENCES empresa(id)
 );
-
--- inserção usuarios
-INSERT INTO usuario (nome, email, senha, fk_empresa)VALUES
-    ('Lucas Santos', 'lucas@exemplo.com', 'hash_teste_001', 1),
-    ('Gustavo Souza', 'gustavo@exemplo.com', 'hash_teste_002', 1),
-    ('Davi Santos', 'davi@exemplo.com', 'hash_teste_003', 2),
-    ('Raquel Oliveira', 'raquel@exemplo.com', 'hash_teste_004', 3);
 
 -- 3. CADASTRO DE MERCADO : (Onde a mercadoria será entregue)
 
@@ -104,16 +95,10 @@ CREATE TABLE viagem (
 	origem VARCHAR(45) 	NOT NULL,
 	destino VARCHAR(45) NOT NULL,
     data_hora DATETIME DEFAULT CURRENT_TIMESTAMP,
+    lote VARCHAR(20),
 	fk_veiculo INT NOT NULL,
 	CONSTRAINT fk_viagem_veiculo FOREIGN KEY (fk_veiculo) REFERENCES veiculo(id)
 );
-
--- inserção das viagens
-INSERT INTO viagem (origem, destino, fk_veiculo) VALUES
-    ('Frigorífico Boi Forte', 'Mercado Central', 1),
-    ('Frigorífico Boi Forte', 'Boa Compra', 2),
-    ('Carnes Premium', 'Mercado Central - Filial 02', 3),
-    ('Frigorífico Boi Forte', 'Centro de Distribuição', 4);
 
 -- 7. AMBIENTES DE MONITORAMENTO (DO ARMAZÉM À GELADEIRA)
 
@@ -133,11 +118,14 @@ CREATE TABLE ambiente (
 INSERT INTO ambiente (nome, tipo_ambiente, fk_empresa, fk_mercado, fk_veiculo) VALUES
     ('CAM-01', 'Câmara fria', 1, NULL, NULL),
     ('CAM-02', 'Câmara fria', 2, NULL, NULL),
+    ('CAM-03', 'Câmara fria', 3, NULL, NULL),
     ('GEL-01', 'Geladeira', 1, 1, NULL),
-    ('GEL-02', 'Geladeira', 1, 2, NULL),
+    ('GEL-02', 'Geladeira', 2, 2, NULL),
+    ('GEL-03', 'Geladeira', 3, 3, NULL),
     ('TRANS-01', 'Transporte refrigerado', 1, NULL, 1),
     ('TRANS-02', 'Transporte refrigerado', 2, NULL, 2),
-    ('GEL-03', 'Geladeira', 2, 3, NULL);
+    ('TRANS-03', 'Transporte refrigerado', 3, NULL, 3);
+    
 
 -- 8. DISPOSITIVO SENSOR (HARDWARE) : informações do nosso sensor
 
@@ -158,7 +146,31 @@ INSERT INTO sensor (numero_serie, ativo, fk_ambiente) VALUES
     ('SM0000000004', 1, 4),
     ('SM0000000005', 1, 5),
     ('SM0000000006', 1, 6),
-    ('SM0000000007', 0, 7);
+    ('SM0000000007', 0, 7),
+    ('SM0000000008', 0, 8),
+    ('SM0000000009', 0, 9);
+
+CREATE TABLE lote (
+	id INT PRIMARY KEY AUTO_INCREMENT,
+    codigo VARCHAR(20) NOT NULL,
+    peso DECIMAL (6,2),
+    data_cadastro DATETIME DEFAULT CURRENT_TIMESTAMP,
+    fk_lote_origem INT,
+    fk_ambiente_atual INT,
+    FOREIGN KEY (fk_lote_origem) REFERENCES lote (id),
+    FOREIGN KEY (fk_ambiente_atual) REFERENCES ambiente (id)
+);
+
+CREATE TABLE movimentacao_lote (
+	id INT PRIMARY KEY AUTO_INCREMENT,
+    data_hora DATETIME DEFAULT CURRENT_TIMESTAMP,
+    fk_lote INT NOT NULL,
+    fk_ambiente_origem INT,
+    fk_ambiente_destino INT,
+    FOREIGN KEY (fk_lote) REFERENCES lote (id),
+    FOREIGN KEY (fk_ambiente_origem) REFERENCES ambiente (id),
+    FOREIGN KEY (fk_ambiente_destino) REFERENCES ambiente (id)
+);
 
 -- 9. DADOS E LEITURA COLETADOS PELOS SENSORES : dados recebidos pelo sensor
 
@@ -171,18 +183,102 @@ CREATE TABLE leitura_sensor (
     CONSTRAINT fk_leitura_sensor FOREIGN KEY (fk_sensor) REFERENCES sensor(id)
 );
 
--- 10. HISTÓRICO DE ALERTAS (QUEBRA DA CADEIA DO FRIO) : dados capturados pelo sensor
+-- SELECTS DA TELA OVERVIEW
 
-CREATE TABLE alerta (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    nivel_severidade VARCHAR(30) NOT NULL,
-    CONSTRAINT chk_severidade CHECK (nivel_severidade IN ('Alerta Amarelo', 'Crítico - Quebra de Frio')),
-    fk_leitura_sensor INT NOT NULL,
-    CONSTRAINT fk_alerta_leitura FOREIGN KEY (fk_leitura_sensor) REFERENCES leitura_sensor(id)
-);
-    
-    SELECT * FROM leitura_sensor;
-    
+-- KPIs
+SELECT
+	COUNT(*) AS total,
+	SUM(l.temperatura BETWEEN 0.5 AND 3.5 AND l.umidade BETWEEN 87 AND 93) AS ideais,
+	SUM(l.temperatura < 0 OR l.temperatura > 4
+		OR l.umidade < 85 OR l.umidade > 95) AS criticos,
+	COUNT(*)
+	- SUM(l.temperatura BETWEEN 0.5 AND 3.5 AND l.umidade BETWEEN 87 AND 93)
+	- SUM(l.temperatura < 0 OR l.temperatura > 4
+		OR l.umidade < 85 OR l.umidade > 95) AS atencao
+FROM ambiente a
+JOIN sensor s ON s.fk_ambiente = a.id
+JOIN leitura_sensor l ON l.fk_sensor = s.id
+WHERE a.fk_empresa = 1
+AND l.data_hora = (SELECT MAX(data_hora)
+					FROM leitura_sensor
+					WHERE fk_sensor = s.id);
+                     
+                     
+-- AMBIENTES COM MAIS MINUTOS EM ESTADO CRÍTICO
+SELECT
+    am.nome AS ambiente,
+    COUNT(DISTINCT DATE_FORMAT(l.data_hora, '%Y-%m-%d %H:%i')) AS total_alertas
+FROM leitura_sensor l
+JOIN sensor s ON s.id = l.fk_sensor
+JOIN ambiente am ON am.id = s.fk_ambiente
+WHERE am.fk_empresa = 1
+  AND DATEDIFF(NOW(), l.data_hora) < 7
+  AND (l.temperatura < 0 OR l.temperatura > 4
+       OR l.umidade < 85 OR l.umidade > 95)
+GROUP BY am.id, am.nome
+ORDER BY total_alertas DESC
+LIMIT 5;
+
+
+-- HORÁRIOS COM MAIS MINUTOS EM ESTADO CRÍTICO
+SELECT
+    HOUR(l.data_hora) AS horario,
+    COUNT(DISTINCT DATE_FORMAT(l.data_hora, '%Y-%m-%d %H:%i')) AS total_alertas
+FROM leitura_sensor l
+JOIN sensor s ON s.id = l.fk_sensor
+JOIN ambiente am ON am.id = s.fk_ambiente
+WHERE am.fk_empresa = 1
+  AND DATEDIFF(NOW(), l.data_hora) < 7
+  AND (l.temperatura < 0 OR l.temperatura > 4
+       OR l.umidade < 85 OR l.umidade > 95)
+GROUP BY HOUR(l.data_hora)
+ORDER BY total_alertas DESC, horario
+LIMIT 5;
+
+
+
+
+-- LOTES QUE ESTÃO EM UM AMBIENTE
+SELECT
+	l.codigo AS lote,
+    l.peso AS peso_lote,
+    DATE_FORMAT(l.data_cadastro, '%d/%m/%Y') AS data_cadastro
+FROM lote l
+WHERE l.fk_ambiente_atual = 1;
+
+-- MOVIMENTAÇÕES DE TODOS OS LOTES
+SELECT 
+	l.codigo AS lote,
+    ao.nome AS origem,
+    ad.nome AS destino,
+    DATE_FORMAT(m.data_hora, '%d/%m/%Y') AS data_movimentacao
+FROM movimentacao_lote m 
+JOIN lote l 
+ON l.id = m.fk_lote
+LEFT JOIN ambiente ao 
+ON ao.id = m.fk_ambiente_origem
+JOIN ambiente ad
+ON ad.id = m.fk_ambiente_destino
+WHERE ad.fk_empresa = 1
+ORDER BY m.data_hora DESC;
+
+-- MOVIMENTAÇÕES DE UM LOTE ESPECÍFICO
+SELECT 
+	l.codigo AS lote,
+    ao.nome AS origem,
+    ad.nome AS destino,
+    DATE_FORMAT(m.data_hora, '%d/%m/%Y') AS data_movimentacao
+FROM movimentacao_lote m 
+JOIN lote l 
+ON l.id = m.fk_lote
+LEFT JOIN ambiente ao 
+ON ao.id = m.fk_ambiente_origem
+JOIN ambiente ad
+ON ad.id = m.fk_ambiente_destino
+WHERE ad.fk_empresa = 1
+AND l.codigo = 'LOTE-0003'
+ORDER BY m.data_hora DESC;
+
 -- LISTA SELECT DEMONSTRATIVO
 
 -- 1. Quantidade de sensores por ambiente
@@ -200,5 +296,3 @@ FROM ambiente JOIN sensor
 ON fk_ambiente = ambiente.id
 JOIN leitura_sensor ON fk_sensor = sensor.id
 GROUP BY fk_ambiente, fk_sensor;
-
-SELECT * FROM leitura_sensor;

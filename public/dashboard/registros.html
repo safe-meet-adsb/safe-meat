@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registros | SafeMeat</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="icon" type="image/svg" href="../assets/imgs/logo.svg">
+</head>
+
+<body onload="carregarRegistros()">
+
+    <div class="conteiner">
+        <div class="sidebar">
+            <div class="logo">
+                <img src="../assets/imgs/logo.svg" width="120" alt="">
+            </div>
+            <nav>
+                <ul>
+                    <li>
+                        <a class="caminho_nav" href="dashboard.html"><img src="../assets/imgs/dashboard.svg"
+                                alt="">Dashboard</a>
+                    </li>
+                    <li>
+                        <a class="caminho_nav" href="registros.html" style="background-color: #1978e4"><img
+                                src="../assets/imgs/registros.svg" alt="">Registros</a>
+                    </li>
+                    <li>
+                        <a class="caminho_nav" href="viagens.html"><img src="../assets/imgs/viagens.svg"
+                                alt="">Viagens</a>
+                    </li>
+                    <li>
+                        <a class="caminho_nav" href="movimentacaoLote.html"><img src="../assets/imgs/planner.svg"
+                                alt="">Lotes</a>
+                    </li><br><br>
+                    <li>
+                        <a class="caminho_nav" href="../index.html"><img src="../assets/imgs/sair.png" alt="">Sair</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="content">
+            <div class="header-content">
+                <h1>REGISTROS DOS AMBIENTES</h1>
+                <a href="perfil.html">
+                    <img src="../assets/imgs/user-round.svg" alt="">
+                </a>
+            </div>
+
+            <div class="container-registro">
+                <div class="filtro">
+                    <input type="text" placeholder="Buscar por ambiente" id="ipt_search" oninput="exibirRegistros()">
+                    <select id="select_status" onchange="exibirRegistros()">
+                        <option value="Todos">Todas as gravidades</option>
+                        <option value="Crítico">Crítico</option>
+                        <option value="Atenção">Em Atenção</option>
+                        <option value="Ideal">Ideal</option>
+                    </select>
+                </div>
+
+                <table>
+                    <thead class="titulo-tabela">
+                        <tr>
+                            <th>Nome</th>
+                            <th>Tipo</th>
+                            <th>Data/Hora ultima leitura</th>
+                            <th>Temperatura (°C) Atual</th>
+                            <th>Umidade (%) Atual</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tbody_registros">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    var fkEmpresa = sessionStorage.FK_EMPRESA;
+    var listaRegistros = [];
+
+    function carregarRegistros() {
+        fetch(`/registros/buscarRegistros?id=${fkEmpresa}`, { method: "GET", cache: "no-store" }
+
+        // o parametro dados vai receber o res.json e o array listaRegistros vai armazenar
+        ).then(function (res) {
+            if (res.ok) {
+                return res.json();
+            }
+            throw new Error("Erro ao buscar registros");
+        }).then(function (dados) {
+            listaRegistros = dados;
+            exibirRegistros();
+            setTimeout(carregarRegistros, 30000);
+        }).catch(function (erro) {
+            console.log(erro);
+            setTimeout(carregarRegistros, 30000);
+        });
+    }
+
+    function exibirRegistros() {
+        tbody_registros.innerHTML = "";
+        var busca = ipt_search.value.toLowerCase();
+        var gravidade = select_status.value;
+
+
+        // trecho do código para o funcionamento do busca e filtro de gravidade
+        for (var i = 0; i < listaRegistros.length; i++) {
+            var registro = listaRegistros[i];
+            
+            if (registro.nome.toLowerCase().includes(busca)
+                && (gravidade == "Todos" || registro.status == gravidade)) {
+                var classeStatus = "";
+                if (registro.status == "Crítico") {
+                    classeStatus = "registro-critico";
+                } else if (registro.status == "Atenção") {
+                    classeStatus = "registro-atencao";
+                } else {
+                    classeStatus = "registro-ideal";
+                }
+                // vai exbir os registros com base de cada leitura do for
+                var dataHora = new Date(registro.data_hora).toLocaleString("pt-BR");
+                tbody_registros.innerHTML += `
+                <tr onclick="abrirAmbiente(${registro.id})">
+                        <td>${registro.nome}</td>
+                        <td>${registro.tipo_ambiente}</td>
+                        <td class="format-hora-tabela">${dataHora}</td>
+                        <td>${registro.temperatura} °C</td>
+                        <td>${registro.umidade}%</td>
+                        <td class="${classeStatus}">${registro.status}</td>
+                    </tr>
+                `
+            }
+        }
+
+    }
+    // te manda para a tela ambientes com base no id
+    function abrirAmbiente(id) {
+        window.location.href = `ambientes.html?id=${id}`;
+    }
+</script>
+
+</html>

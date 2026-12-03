@@ -22,11 +22,11 @@ void loop(){
   if (isnan(temperatura) || isnan(umidade)) {
     Serial.println("Erro ao ler os dados do sensor");
   } else {
-    Serial.print(umidade + 27);
+    Serial.print(umidade + 25);
     Serial.print(";");
   }
 
-  Serial.println(temperatura - 28);
+  Serial.println(temperatura - 25);
 
   delay(2000);
 

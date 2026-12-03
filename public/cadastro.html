@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>SafeMeat | Cadastro</title>
+
+  <script src="./js/sessao.js"></script>
+
+  <link rel="stylesheet" href="css/styleCadastro.css" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet">
+  <link rel="icon" type="image/svg" href="assets/imgs/logo.svg"> 
+</head>
+
+<body onload="listar()">
+  <div class="div-formulario">
+    <div class="div-titulo">
+      <h2>Crie a sua conta</h2>
+      <h4>Junte-se à SafeMeat e transforme dados em<br> monitramento inteligente.</h4><br>
+    </div>
+
+    <div class="div-campos">
+      <label for="ipt_nome" class="label-inputs">Nome Completo</label><br>
+      <input type="text" id="ipt_nome" placeholder="Nome" class="ipt-info"><br>
+
+      <label for="ipt_email" class="label-inputs">E-mail</label><br>
+      <input type="text" id="ipt_email" placeholder="nome@email.com" class="ipt-info"><br>
+
+      <label for="ipt_senha" class="label-inputs">Senha</label><br>
+      <input type="password" id="ipt_senha" onkeyup="mostrarSenha()" placeholder="Digite sua senha" required
+        class="ipt-info"><br>
+      <small>A senha deve ter: 8+ caracteres, maiúscula, minúscula e caractere especial</small>
+      <div id="div_senha"></div>
+
+      <label for="ipt_confirmacaoSenha" class="label-inputs">Confirmação senha</label><br>
+      <input type="password" id="ipt_confirmacaoSenha" onkeyup="mostrarSenha()" placeholder="Repita a senha"
+        class="ipt-info"><br>
+
+      <div id="div_confirmacao"></div>
+
+      <label for="ipt_codigoEmpresa" class="label-inputs">Código empresa</label><br>
+      <input type="text" id="ipt_codigoEmpresa" placeholder="Código de sua empresa" class="ipt-info"><br>
+      <div id="div_camposNull"></div>
+
+      <button onclick="cadastrar()">Criar conta</button>
+      <p class="p-entrar">Já tem uma conta? <a href="login.html" style="color: #1978E4;">Entrar</a><br>
+    </div>
+  </div>
+
+  <div class="div-foto"></div>
+</body>
+
+</html>
+
+<script>
+
+  // Array para armazenar empresas cadastradas para validação de código de ativação 
+  let listaEmpresasCadastradas = [];
+
+  function cadastrar() {
+    var nome = ipt_nome.value.trim();
+    var email = ipt_email.value.toLowerCase().trim();
+    var indexArroba = email.indexOf('@');
+    var indexCom = email.indexOf('.com');
+    var senha = ipt_senha.value.trim();
+    var temEspecial = senha.includes('!') || senha.includes('@') || senha.includes('#') || senha.includes('$') || senha.includes('.') || senha.includes('*')
+    var senhaUpper = senha.toUpperCase();
+    var senhaLower = senha.toLowerCase();
+    var confirmacaoSenha = ipt_confirmacaoSenha.value.trim();
+    var codigoEmpresa = ipt_codigoEmpresa.value.toUpperCase().trim();
+    var idEmpresaVincular
+
+    let campos = [nome, email, senha, confirmacaoSenha, codigoEmpresa];
+    let i = 0;
+
+    let nomeValido = nome.length > 1;
+    let emailValido = email.includes('@') && email.includes('.com') && indexArroba > 0 && indexCom > indexArroba + 1;
+    let senhaValida = senha != senhaUpper && senha != senhaLower && senha.length >= 8 && temEspecial;
+    let confirmacaoValida = confirmacaoSenha == senha;
+    let codigoValido = codigoEmpresa.length > 1;
+
+    while (i < campos.length && campos[i] != '') {
+      i++
+    }
+
+    if (i < campos.length) {
+      div_camposNull.innerHTML = `<p style="color: red">Preencha todos os campos!</p>`
+
+    } else {
+      if (!nomeValido) {
+        alert("Nome inválido")
+      } else if (!emailValido) {
+        alert("E-mail inválido")
+      } else if (!senhaValida) {
+        alert("Senha não atende os requisitos mínimos")
+      } else if (!confirmacaoValida) {
+        alert("Senhas não coincidem")
+      } else if (!codigoValido) {
+        alert("Código da empresa inválido")
+      } else {
+
+        for (let i = 0; i < listaEmpresasCadastradas.length; i++) {
+          if (listaEmpresasCadastradas[i].codigo_ativacao == codigoEmpresa) {
+            idEmpresaVincular = listaEmpresasCadastradas[i].id
+            console.log("Código de ativação válido.");
+            break;
+          }
+        }
+
+        if (idEmpresaVincular == undefined) {
+          div_camposNull.innerHTML = `<p style="color: red">Código de ativação inválido!</p>`
+          finalizarAguardar();
+          return false;
+        }
+
+        div_camposNull.innerHTML = ''
+
+        fetch("/usuarios/cadastrar", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            nomeServer: nome,
+            emailServer: email,
+            senhaServer: senha,
+            idEmpresaVincularServer: idEmpresaVincular
+          }),
+        })
+          .then(function (resposta) {
+            console.log("resposta: ", resposta);
+
+            if (resposta.ok) {
+              alert("Cadastro realizado com sucesso! Redirecionando para tela de Login...");
+
+              setTimeout(() => {
+                window.location = "login.html";
+              }, "2000");
+
+              limparFormulario();
+              finalizarAguardar();
+            } else {
+              alert("E-mail já cadastrado na plataforma.")
+              throw "Houve um erro ao tentar realizar o cadastro!";
+            }
+          })
+          .catch(function (resposta) {
+            console.log(`#ERRO: ${resposta}`);
+            finalizarAguardar();
+          });
+
+        return false;
+      }
+    }
+  }
+
+  function mostrarSenha() {
+    let confirmaSenha = ipt_confirmacaoSenha.value.trim();
+    let senha = ipt_senha.value.trim();
+    let temEspecial = senha.includes('!') || senha.includes('@') || senha.includes('#') || senha.includes('$') || senha.includes('.') || senha.includes('*')
+    let senhaUpper = senha.toUpperCase();
+    let senhaLower = senha.toLowerCase();
+    let requisitos = 0;
+
+    if (senha.length > 8) {
+      requisitos++
+    }
+
+    if (senha != senhaUpper) {
+      requisitos++
+    }
+
+    if (senha != senhaLower) {
+      requisitos++
+    }
+
+    if (temEspecial) {
+      requisitos++
+    }
+
+    if (requisitos == 4) {
+      div_senha.innerHTML = `Senha <b style="color: green">Forte</b>`
+    } else if (requisitos == 3) {
+      div_senha.innerHTML = `Senha <b style="color: #FFD700">Média</b>`
+    } else {
+      div_senha.innerHTML = `Senha <b style="color: red">Fraca</b>`
+    }
+
+    if (senha != confirmaSenha) {
+      div_confirmacao.innerHTML = `Senha <b style="color: red">Senha não coincidem</b>`
+    } else {
+      div_confirmacao.innerHTML = '';
+    }
+  }
+
+  function listar() {
+    fetch("/empresas/listar", {
+      method: "GET",
+    })
+      .then(function (resposta) {
+        resposta.json().then((empresas) => {
+          empresas.forEach((empresa) => {
+            listaEmpresasCadastradas.push(empresa);
+          });
+
+          console.log("Lista dos códigos de ativação: ")
+          for (let i = 0; i < listaEmpresasCadastradas.length; i++) {
+            console.log(listaEmpresasCadastradas[i].codigo_ativacao)
+          }
+
+        });
+      })
+      .catch(function (resposta) {
+        console.log(`#ERRO: ${resposta}`);
+      });
+  }
+</script>

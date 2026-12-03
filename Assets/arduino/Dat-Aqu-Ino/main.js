@@ -23,9 +23,9 @@ const serial = async (
     // conexão com o banco de dados MySQL
     let poolBancoDados = mysql.createPool(
         {
-            host: '127.0.0.1',
-            user: 'user_insert',
-            password: 'Urubu100!',
+            host: '10.18.32.26',
+            user: 'aluno',
+            password: 'Sptech#2024',
             database: 'SafeMeat',
             port: 3307
         }
@@ -83,15 +83,15 @@ const serial = async (
 
             await poolBancoDados.execute(
                 'INSERT INTO leitura_sensor (temperatura, umidade, fk_sensor) VALUES (?, ?, ?)',
-                [temperatura2, umidade2, 2]
+                [temperatura2, umidade2, 4]
             );
-            console.log("valores inseridos no banco: ", (temperatura2) + ", " + (umidade2) + "," + " Sensor: 2");
+            console.log("valores inseridos no banco: ", (temperatura2) + ", " + (umidade2) + "," + " Sensor: 4");
 
             await poolBancoDados.execute(
                 'INSERT INTO leitura_sensor (temperatura, umidade, fk_sensor) VALUES (?, ?, ?)',
-                [temperatura3, umidade3, 3]
+                [temperatura3, umidade3, 7]
             );
-            console.log("valores inseridos no banco: ", (temperatura3) + ", " + (umidade3) + "," + " Sensor: 3");
+            console.log("valores inseridos no banco: ", (temperatura3) + ", " + (umidade3) + "," + " Sensor: 7");
         }
 
     });
