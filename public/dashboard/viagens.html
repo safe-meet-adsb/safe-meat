@@ -5,90 +5,88 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Viagens | SafeMeat</title>
-    <link rel="stylesheet" href="../css/dashboard.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="icon" type="image/svg" href="../assets/imgs/logo.svg"> 
+    <link rel="stylesheet" href="../css/dashboardV2.css">
+    <script src="../js/sessao.js"></script>
+    <link rel="icon" type="image/svg" href="../assets/imgs/logo.svg">
 </head>
 
-<body onload="carregarViagens()">
+<body onload="validarSessao(); preencherUsuario(); carregarViagens()">
 
-    <div class="conteiner">
-        <div class="sidebar">
-            <div class="logo">
-                <img src="../assets/imgs/logo.svg" width="120" alt="">
+    <div class="v2-layout">
+        <aside class="v2-sidebar">
+            <div class="v2-logo">
+                <img src="../assets/imgs/logo.svg" width="120" alt="SafeMeat">
             </div>
             <nav>
-                <ul>
-                    <li>
-                        <a class="caminho_nav" href="dashboard.html"><img src="../assets/imgs/dashboard.svg"
-                                alt="">Dashboard</a>
-                    </li>
-                    <li>
-                        <a class="caminho_nav" href="registros.html"><img src="../assets/imgs/registros.svg"
-                                alt="">Registros</a>
-                    </li>
-                    <li>
-                        <a class="caminho_nav" href="viagens.html" style="background-color: #1978e4"><img
-                                src="../assets/imgs/viagens.svg" alt="">Viagens</a>
-                    </li>
-                    <li>
-                        <a class="caminho_nav" href="movimentacaoLote.html"><img src="../assets/imgs/planner.svg"
-                                alt="">Lotes</a>
-                    </li><br><br>
-                    <li>
-                        <a class="caminho_nav" href="../index.html"><img src="../assets/imgs/sair.png" alt="">Sair</a>
-                    </li>
+                <ul class="v2-nav">
+                    <li><a href="dashboard.html"><img src="../assets/imgs/dashboard.svg" alt="">Dashboard</a></li>
+                    <li><a href="registros.html"><img src="../assets/imgs/registros.svg" alt="">Registros</a></li>
+                    <li><a class="ativo" href="viagens.html"><img src="../assets/imgs/viagens.svg" alt="">Viagens</a></li>
+                    <li><a href="movimentacaoLote.html"><img src="../assets/imgs/planner.svg" alt="">Lotes</a></li>
                 </ul>
             </nav>
-        </div>
-        <div class="content">
-            <div class="header-content">
-                <h1>REGISTRO DE VIAGENS</h1>
-                <a href="perfil.html">
-                    <img src="../assets/imgs/user-round.svg" alt="">
-                </a>
-            </div>
-
-
-            <div class="container-registro">
-                <div class="cadastro_viagem">
-                    <!-- <h3>Registro de Viagens</h3> -->
+            <div class="v2-usuario">
+                <a class="v2-usuario-info" href="perfil.html">
+                    <div class="v2-avatar"><img src="../assets/imgs/user_white.svg" alt=""></div>
                     <div>
-                        <a href="cadastroViagem.html">Cadastrar Viagem</a>
+                        <b id="b_usuario">Usuário</b>
+                        <span id="span_empresa"></span>
                     </div>
-                </div>
-                <div class="filtro">
-                    <input type="text" placeholder="Buscar por placa" id="ipt_search">
-                </div>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Placa do Veículo</th>
-                            <th>Origem</th>
-                            <th>Destino</th>
-                            <th>Lote</th>
-                            <th>Data do Cadastro da Viagem</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="tbody_viagem">
-                        <tr>
-                            <td>ABC1D23</td>
-                            <td>Pirituba</td>
-                            <td>Paulista</td>
-                            <td>Lote 01</td>
-                            <td>26/10/2026</td>
-                        </tr>
-
-                     
-                    </tbody>
-                </table>
+                </a>
+                <button class="v2-sair" type="button" onclick="limparSessao()">
+                    <img src="../assets/imgs/sair.png" alt="">Sair
+                </button>
             </div>
-        </div>
-    </div>
-</body>
+        </aside>
 
+        <main class="v2-conteudo">
+            <header class="v2-cabecalho">
+                <div>
+                    <h1>Registro de viagens</h1>
+                    <p>Viagens dos veículos refrigerados da empresa.</p>
+                </div>
+                <a class="v2-botao" href="cadastroViagem.html">+ Cadastrar viagem</a>
+            </header>
+
+            <section class="v2-card">
+                <div class="v2-filtros">
+                    <label class="v2-busca">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+                        <input type="text" placeholder="Buscar por placa ou lote" id="ipt_search" oninput="exibirViagens()" aria-label="Buscar por placa ou lote">
+                    </label>
+                </div>
+
+                <div class="v2-tabela-caixa">
+                    <table class="v2-tabela">
+                        <thead>
+                            <tr>
+                                <th>Placa do veículo</th>
+                                <th>Origem</th>
+                                <th>Destino</th>
+                                <th>Lote</th>
+                                <th>Data do cadastro da viagem</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody_viagem">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body>
 <script>
+    // nome do usuário e da empresa na sidebar
+    function preencherUsuario() {
+        if (sessionStorage.NOME_USUARIO) {
+            b_usuario.innerHTML = sessionStorage.NOME_USUARIO;
+        }
+        if (sessionStorage.NOME_EMPRESA) {
+            span_empresa.innerHTML = sessionStorage.NOME_EMPRESA;
+        }
+    }
+
 
     var fkEmpresa = sessionStorage.FK_EMPRESA;
     var listaViagens = [];
@@ -118,18 +116,20 @@
         for (var i = 0; i < listaViagens.length; i++) {
             var viagem = listaViagens[i];
 
-                var dataHora = new Date(viagem.data_hora).toLocaleString("pt-BR");
+            if (viagem.placa_veiculo.toLowerCase().includes(busca)
+                || String(viagem.lote).toLowerCase().includes(busca)) {
                 tbody_viagem.innerHTML += `
                     <tr>
                         <td>${viagem.placa_veiculo}</td>
                         <td>${viagem.origem}</td>
                         <td>${viagem.destino}</td>
                         <td>${viagem.lote}</td>
-                        <td>${viagem.data_hora}</td>
+                        <td class="numero">${viagem.data_hora}</td>
                     </tr>
                 `;
             }
         }
+    }
     
 </script>
 
