@@ -4,19 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<<<<<<< HEAD
     <title>Lotes | SafeMeat</title>
     <link rel="stylesheet" href="../css/dashboardV2.css">
     <script src="../js/sessao.js"></script>
-=======
-    <title>Movimentação lote | SafeMeat</title>
-    <link rel="stylesheet" href="../css/dashboard.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
->>>>>>> 0aea81eec9a3ef3854cee81ef68c1464bc67fee6
     <link rel="icon" type="image/svg" href="../assets/imgs/logo.svg">
 </head>
 
-<body onload="validarSessao(); preencherUsuario(); listarMovimentacaoLote()">
+<body onload="preencherUsuario(); listarMovimentacaoLote()">
 
     <div class="v2-layout">
         <aside class="v2-sidebar">
@@ -31,7 +25,6 @@
                     <li><a class="ativo" href="movimentacaoLote.html"><img src="../assets/imgs/planner.svg" alt="">Lotes</a></li>
                 </ul>
             </nav>
-<<<<<<< HEAD
             <div class="v2-usuario">
                 <a class="v2-usuario-info" href="perfil.html">
                     <div class="v2-avatar"><img src="../assets/imgs/user_white.svg" alt=""></div>
@@ -43,55 +36,6 @@
                 <button class="v2-sair" type="button" onclick="limparSessao()">
                     <img src="../assets/imgs/sair.png" alt="">Sair
                 </button>
-=======
-        </div>
-        <div class="content">
-            <div class="header-content">
-                <h1>MOVIMENTAÇÃO DOS LOTES</h1>
-                <a href="perfil.html">
-                    <img src="../assets/imgs/user-round.svg" alt="">
-                </a>
-            </div>
-
-
-            <div class="container-registro">
-                <div class="superior-lotes">
-                    <div class="btn-lotes">
-                    <div class="cadastro_viagem">
-                        <!-- <h3>Registro de Viagens</h3> -->
-                        <div>
-                            <a href="cadastroLote.html">Cadastrar lote</a>
-                        </div>
-                    </div>
-
-                    <div class="cadastro_viagem">
-                        <!-- <h3>Registro de Viagens</h3> -->
-                        <div>
-                            <a href="excluirLote.html">Excluir lote</a>
-                        </div>
-                    </div>
-                    </div>
-                
-
-                <div class="filtro">
-                    <input type="text" placeholder="Buscar por código do lote" id="PesquisaMovimentacao">
-                </div>
-                </div>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Código do lote</th>
-                            <th>Origem</th>
-                            <th>Destino</th>
-                            <th>Data do Cadastro do lote</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="listarMovimentacao">
-
-                    </tbody>
-                </table>
->>>>>>> 0aea81eec9a3ef3854cee81ef68c1464bc67fee6
             </div>
         </aside>
 
@@ -101,14 +45,17 @@
                     <h1>Movimentação dos lotes</h1>
                     <p>Entradas e transferências dos lotes entre os ambientes, da mais recente para a mais antiga.</p>
                 </div>
-                <a class="v2-botao" href="cadastroLote.html">+ Cadastrar lote</a>
+                <div class="v2-acoes-topo">
+                    <a class="v2-botao secundario" href="excluirLote.html">Excluir lote</a>
+                    <a class="v2-botao" href="cadastroLote.html">+ Cadastrar lote</a>
+                </div>
             </header>
 
             <section class="v2-card">
                 <div class="v2-filtros">
                     <label class="v2-busca">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
-                        <input type="text" placeholder="Buscar por código, origem, destino ou data" id="PesquisaMovimentacao" aria-label="Buscar movimentação">
+                        <input type="text" placeholder="Buscar por código do lote, origem, destino ou data" id="PesquisaMovimentacao" aria-label="Buscar movimentação">
                     </label>
                 </div>
 
@@ -225,9 +172,5 @@
 
 </body>
 
-<<<<<<< HEAD
 
 </html>
-=======
-</html>
->>>>>>> 0aea81eec9a3ef3854cee81ef68c1464bc67fee6

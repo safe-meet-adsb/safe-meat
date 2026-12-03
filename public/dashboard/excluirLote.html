@@ -5,62 +5,85 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Excluir lote | SafeMeat</title>
-    <link rel="stylesheet" href="../css/dashboard.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="../css/dashboardV2.css">
+    <script src="../js/sessao.js"></script>
     <link rel="icon" type="image/svg" href="../assets/imgs/logo.svg">
 </head>
 
-<body onload="listarLotes()">
+<body onload="preencherUsuario(); listarLotes()">
 
-    <div class="conteiner">
-        <div class="sidebar">
-            <div class="logo">
-                <img src="../assets/imgs/logo.svg" width="120" alt="">
+    <div class="v2-layout">
+        <aside class="v2-sidebar">
+            <div class="v2-logo">
+                <img src="../assets/imgs/logo.svg" width="120" alt="SafeMeat">
             </div>
             <nav>
-                <ul>
-                    <li>
-                        <a class="caminho_nav" href="dashboard.html"><img src="../assets/imgs/dashboard.svg"
-                                alt="">Dashboard</a>
-                    </li>
-                    <li>
-                        <a class="caminho_nav" href="registros.html"><img src="../assets/imgs/registros.svg"
-                                alt="">Registros</a>
-                    </li>
-                    <li>
-                        <a class="caminho_nav" href="viagens.html"><img src="../assets/imgs/viagens.svg"
-                                alt="">Viagens</a>
-                    </li>
-                    <li>
-                        <a class="caminho_nav" href="movimentacaoLote.html" style="background-color: #1978e4"><img
-                                src="../assets/imgs/planner.svg" alt="">Lotes</a>
-                    </li><br><br>
-                    <li>
-                        <a class="caminho_nav" href="../index.html"><img src="../assets/imgs/sair.png" alt="">Sair</a>
-                    </li>
+                <ul class="v2-nav">
+                    <li><a href="dashboard.html"><img src="../assets/imgs/dashboard.svg" alt="">Dashboard</a></li>
+                    <li><a href="registros.html"><img src="../assets/imgs/registros.svg" alt="">Registros</a></li>
+                    <li><a href="viagens.html"><img src="../assets/imgs/viagens.svg" alt="">Viagens</a></li>
+                    <li><a class="ativo" href="movimentacaoLote.html"><img src="../assets/imgs/planner.svg" alt="">Lotes</a></li>
                 </ul>
             </nav>
-        </div>
-        <div class="content">
-            <div class="header-content">
-                <h1>EXCLUIR UM LOTE</h1>
-            </div><br><br>
-
-            <div class="container-perfil">
-                <div class="informacoes">
-                    <label for="ipt_codigo" class="label-inputs">
-                        <h2>Código do lote</h2>
-                    </label>
-                    <input type="text" id="ipt_codigo" placeholder="EX: SAFE0001" class="ipt-info">
-                    <button onclick="excluir()">Excluir lote</button>
+            <div class="v2-usuario">
+                <a class="v2-usuario-info" href="perfil.html">
+                    <div class="v2-avatar"><img src="../assets/imgs/user_white.svg" alt=""></div>
+                    <div>
+                        <b id="b_usuario">Usuário</b>
+                        <span id="span_empresa"></span>
+                    </div>
+                </a>
+                <button class="v2-sair" type="button" onclick="limparSessao()">
+                    <img src="../assets/imgs/sair.png" alt="">Sair
+                </button>
             </div>
-        </div>
+        </aside>
+
+        <main class="v2-conteudo">
+            <header class="v2-cabecalho">
+                <div>
+                    <h1>Excluir lote</h1>
+                    <p>Tire um lote da lista de lotes ativos da empresa.</p>
+                </div>
+                <a class="v2-voltar" href="movimentacaoLote.html">← Voltar para lotes</a>
+            </header>
+
+            <div class="v2-form-area">
+                <section class="v2-card v2-form">
+                    <div class="v2-campo">
+                        <label for="ipt_codigo">Código do lote</label>
+                        <input type="text" id="ipt_codigo" placeholder="Ex.: LOTE-0010" class="v2-input">
+                        <small>Digite o código exatamente como aparece na tela de Lotes.</small>
+                    </div>
+                    <div class="v2-form-acoes">
+                        <a class="v2-botao secundario" href="movimentacaoLote.html">Cancelar</a>
+                        <button class="v2-botao perigo" type="button" onclick="excluir()">Excluir lote</button>
+                    </div>
+                </section>
+
+                <aside class="v2-card v2-dicas">
+                    <h2>O que acontece</h2>
+                    <ul>
+                        <li>O lote deixa de aparecer nos ambientes e na transferência de lotes.</li>
+                        <li>O histórico de movimentações continua guardado.</li>
+                        <li>Confira o código antes de confirmar.</li>
+                    </ul>
+                </aside>
+            </div>
+        </main>
     </div>
 </body>
-
-</html>
-
 <script>
+    // nome do usuário e da empresa na sidebar
+    function preencherUsuario() {
+        if (sessionStorage.NOME_USUARIO) {
+            b_usuario.innerHTML = sessionStorage.NOME_USUARIO;
+        }
+        if (sessionStorage.NOME_EMPRESA) {
+            span_empresa.innerHTML = sessionStorage.NOME_EMPRESA;
+        }
+    }
+
 
     let listaLotesRegistrados = [];
     var listaLotes = [];
@@ -96,7 +119,7 @@
                     console.log("resposta: ", resposta);
 
                     if (resposta.ok) {
-                        alert("Lote excluido com sucesso!")
+                        alert("Lote excluído com sucesso!")
                     } else {
                         alert("Erro ao excluir o lote.") //que mensagem faria mais sentido? pois já validei anteriormente se o lote já está registrado no sistema
                         throw "Houve um erro ao tentar excluir o lote!";
@@ -134,3 +157,5 @@
     }
 
 </script>
+
+</html>
