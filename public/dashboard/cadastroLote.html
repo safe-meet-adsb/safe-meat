@@ -4,79 +4,100 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro lote | SafeMeat</title>
-    <link rel="stylesheet" href="../css/dashboard.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>Cadastrar lote | SafeMeat</title>
+    <link rel="stylesheet" href="../css/dashboardV2.css">
+    <script src="../js/sessao.js"></script>
     <link rel="icon" type="image/svg" href="../assets/imgs/logo.svg">
 </head>
 
-<body onload="exibirAmbientes(), listarLotes()">
+<body onload="preencherUsuario(); exibirAmbientes(), listarLotes()">
 
-    <div class="conteiner">
-        <div class="sidebar">
-            <div class="logo">
-                <img src="../assets/imgs/logo.svg" width="120" alt="">
+    <div class="v2-layout">
+        <aside class="v2-sidebar">
+            <div class="v2-logo">
+                <img src="../assets/imgs/logo.svg" width="120" alt="SafeMeat">
             </div>
             <nav>
-                <ul>
-                    <li>
-                        <a class="caminho_nav" href="dashboard.html"><img src="../assets/imgs/dashboard.svg"
-                                alt="">Dashboard</a>
-                    </li>
-                    <li>
-                        <a class="caminho_nav" href="registros.html"><img src="../assets/imgs/registros.svg"
-                                alt="">Registros</a>
-                    </li>
-                    <li>
-                        <a class="caminho_nav" href="viagens.html"><img src="../assets/imgs/viagens.svg"
-                                alt="">Viagens</a>
-                    </li>
-                    <li>
-                        <a class="caminho_nav" href="movimentacaoLote.html" style="background-color: #1978e4"><img
-                                src="../assets/imgs/planner.svg" alt="">Lotes</a>
-                    </li><br><br>
-                    <li>
-                        <a class="caminho_nav" href="../index.html"><img src="../assets/imgs/sair.png" alt="">Sair</a>
-                    </li>
+                <ul class="v2-nav">
+                    <li><a href="dashboard.html"><img src="../assets/imgs/dashboard.svg" alt="">Dashboard</a></li>
+                    <li><a href="registros.html"><img src="../assets/imgs/registros.svg" alt="">Registros</a></li>
+                    <li><a href="viagens.html"><img src="../assets/imgs/viagens.svg" alt="">Viagens</a></li>
+                    <li><a class="ativo" href="movimentacaoLote.html"><img src="../assets/imgs/planner.svg" alt="">Lotes</a></li>
                 </ul>
             </nav>
-        </div>
-        <div class="content">
-            <div class="header-content">
-                <h1>CADASTRE SEU LOTE</h1>
-            </div><br><br>
-
-            <div class="container-perfil">
-                <div class="informacoes">
-                    <label for="ipt_codigo" class="label-inputs">
-                        <h2>Código do lote</h2>
-                    </label>
-                    <input type="text" id="ipt_codigo" placeholder="EX: SAFE0001" class="ipt-info">
-
-                    <label for="ipt_ambienteAtual" class="label-inputs">
-                        <h2>Coloque o local de início</h2>
-                    </label>
-                    <input type="text" id="ipt_ambienteAtual" placeholder="EX: ARMARZÉM-01" class="ipt-info">
-
-                    <label for="ipt_peso" class="label-inputs">
-                        <h2>Coloque o peso do lote</h2>
-                    </label>
-                    <input type="number" id="ipt_peso" placeholder="EX: 100kg" class="ipt-info">
-
-                    <label for="ipt_loteOrigem" class="label-inputs">
-                        <h2>Lote de Origem:</h2>
-                    </label>
-                    <input type="text" id="ipt_loteOrigem" placeholder="Código lote de origem" class="ipt-info">
-                    <button onclick="registrar()">Cadastrar lote</button>
-                </div>
+            <div class="v2-usuario">
+                <a class="v2-usuario-info" href="perfil.html">
+                    <div class="v2-avatar"><img src="../assets/imgs/user_white.svg" alt=""></div>
+                    <div>
+                        <b id="b_usuario">Usuário</b>
+                        <span id="span_empresa"></span>
+                    </div>
+                </a>
+                <button class="v2-sair" type="button" onclick="limparSessao()">
+                    <img src="../assets/imgs/sair.png" alt="">Sair
+                </button>
             </div>
-        </div>
+        </aside>
+
+        <main class="v2-conteudo">
+            <header class="v2-cabecalho">
+                <div>
+                    <h1>Cadastrar lote</h1>
+                    <p>Registre um lote novo no armazém onde ele começa.</p>
+                </div>
+                <a class="v2-voltar" href="movimentacaoLote.html">← Voltar para lotes</a>
+            </header>
+
+            <div class="v2-form-area">
+                <section class="v2-card v2-form">
+                    <div class="v2-campo">
+                        <label for="ipt_codigo">Código do lote</label>
+                        <input type="text" id="ipt_codigo" placeholder="Ex.: LOTE-0010" class="v2-input">
+                    </div>
+                    <div class="v2-campo">
+                        <label for="ipt_ambienteAtual">Local de início</label>
+                        <input type="text" id="ipt_ambienteAtual" placeholder="Ex.: CAM-01" class="v2-input">
+                        <small>Nome do armazém (câmara fria) onde o lote entra.</small>
+                    </div>
+                    <div class="v2-campo">
+                        <label for="ipt_peso">Peso do lote (kg)</label>
+                        <input type="number" id="ipt_peso" placeholder="Ex.: 100" class="v2-input">
+                    </div>
+                    <div class="v2-campo">
+                        <label for="ipt_loteOrigem">Lote de origem <span style="font-weight: 500; color: #5b6b80">(opcional)</span></label>
+                        <input type="text" id="ipt_loteOrigem" placeholder="Código do lote de origem" class="v2-input">
+                        <small>Preencha só se este lote foi dividido de outro.</small>
+                    </div>
+                    <div class="v2-form-acoes">
+                        <a class="v2-botao secundario" href="movimentacaoLote.html">Cancelar</a>
+                        <button class="v2-botao" type="button" onclick="registrar()">Cadastrar lote</button>
+                    </div>
+                </section>
+
+                <aside class="v2-card v2-dicas">
+                    <h2>Como funciona</h2>
+                    <ul>
+                        <li>O lote entra no sistema já com a primeira movimentação: "Entrada" no armazém escolhido.</li>
+                        <li>Depois, cada transferência aparece na tela de Lotes.</li>
+                        <li>O peso é usado no simulador financeiro.</li>
+                    </ul>
+                </aside>
+            </div>
+        </main>
     </div>
+
 </body>
-
-</html>
-
 <script>
+    // nome do usuário e da empresa na sidebar
+    function preencherUsuario() {
+        if (sessionStorage.NOME_USUARIO) {
+            b_usuario.innerHTML = sessionStorage.NOME_USUARIO;
+        }
+        if (sessionStorage.NOME_EMPRESA) {
+            span_empresa.innerHTML = sessionStorage.NOME_EMPRESA;
+        }
+    }
+
 
     let listaLotesRegistrados = [];
     let listaAmbientesRegistrados = [];
@@ -222,3 +243,5 @@
     }
 
 </script>
+
+</html>

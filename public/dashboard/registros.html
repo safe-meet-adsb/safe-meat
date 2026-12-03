@@ -5,89 +5,103 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registros | SafeMeat</title>
-    <link rel="stylesheet" href="../css/dashboard.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="../css/dashboardV2.css">
+    <script src="../js/sessao.js"></script>
     <link rel="icon" type="image/svg" href="../assets/imgs/logo.svg">
 </head>
 
-<body onload="carregarRegistros()">
+<body onload="preencherUsuario(); carregarRegistros()">
 
-    <div class="conteiner">
-        <div class="sidebar">
-            <div class="logo">
-                <img src="../assets/imgs/logo.svg" width="120" alt="">
+    <div class="v2-layout">
+        <aside class="v2-sidebar">
+            <div class="v2-logo">
+                <img src="../assets/imgs/logo.svg" width="120" alt="SafeMeat">
             </div>
             <nav>
-                <ul>
-                    <li>
-                        <a class="caminho_nav" href="dashboard.html"><img src="../assets/imgs/dashboard.svg"
-                                alt="">Dashboard</a>
-                    </li>
-                    <li>
-                        <a class="caminho_nav" href="registros.html" style="background-color: #1978e4"><img
-                                src="../assets/imgs/registros.svg" alt="">Registros</a>
-                    </li>
-                    <li>
-                        <a class="caminho_nav" href="viagens.html"><img src="../assets/imgs/viagens.svg"
-                                alt="">Viagens</a>
-                    </li>
-                    <li>
-                        <a class="caminho_nav" href="movimentacaoLote.html"><img src="../assets/imgs/planner.svg"
-                                alt="">Lotes</a>
-                    </li><br><br>
-                    <li>
-                        <a class="caminho_nav" href="../index.html"><img src="../assets/imgs/sair.png" alt="">Sair</a>
-                    </li>
+                <ul class="v2-nav">
+                    <li><a href="dashboard.html"><img src="../assets/imgs/dashboard.svg" alt="">Dashboard</a></li>
+                    <li><a class="ativo" href="registros.html"><img src="../assets/imgs/registros.svg" alt="">Registros</a></li>
+                    <li><a href="viagens.html"><img src="../assets/imgs/viagens.svg" alt="">Viagens</a></li>
+                    <li><a href="movimentacaoLote.html"><img src="../assets/imgs/planner.svg" alt="">Lotes</a></li>
                 </ul>
             </nav>
-        </div>
-
-        <div class="content">
-            <div class="header-content">
-                <h1>REGISTROS DOS AMBIENTES</h1>
-                <a href="perfil.html">
-                    <img src="../assets/imgs/user-round.svg" alt="">
+            <div class="v2-usuario">
+                <a class="v2-usuario-info" href="perfil.html">
+                    <div class="v2-avatar"><img src="../assets/imgs/user_white.svg" alt=""></div>
+                    <div>
+                        <b id="b_usuario">Usuário</b>
+                        <span id="span_empresa"></span>
+                    </div>
                 </a>
+                <button class="v2-sair" type="button" onclick="limparSessao()">
+                    <img src="../assets/imgs/sair.png" alt="">Sair
+                </button>
             </div>
+        </aside>
 
-            <div class="container-registro">
-                <div class="filtro">
-                    <input type="text" placeholder="Buscar por ambiente" id="ipt_search" oninput="exibirRegistros()">
-                    <select id="select_status" onchange="exibirRegistros()">
+        <main class="v2-conteudo">
+            <header class="v2-cabecalho">
+                <div>
+                    <h1>Registros dos ambientes</h1>
+                    <p>Última leitura de cada ambiente. Clique numa linha para ver os detalhes.</p>
+                </div>
+            </header>
+
+            <section class="v2-card">
+                <div class="v2-filtros">
+                    <label class="v2-busca">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+                        <input type="text" placeholder="Buscar por ambiente" id="ipt_search" oninput="exibirRegistros()" aria-label="Buscar por ambiente">
+                    </label>
+                    <select id="select_status" class="v2-select" onchange="exibirRegistros()" aria-label="Filtrar por gravidade">
                         <option value="Todos">Todas as gravidades</option>
                         <option value="Crítico">Crítico</option>
-                        <option value="Atenção">Em Atenção</option>
+                        <option value="Atenção">Em atenção</option>
                         <option value="Ideal">Ideal</option>
                     </select>
                 </div>
 
-                <table>
-                    <thead class="titulo-tabela">
-                        <tr>
-                            <th>Nome</th>
-                            <th>Tipo</th>
-                            <th>Data/Hora ultima leitura</th>
-                            <th>Temperatura (°C) Atual</th>
-                            <th>Umidade (%) Atual</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="tbody_registros">
-                    </tbody>
-                </table>
-            </div>
-        </div>
+                <div class="v2-tabela-caixa">
+                    <table class="v2-tabela clicavel">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Tipo</th>
+                                <th>Data/hora da última leitura</th>
+                                <th>Temperatura atual</th>
+                                <th>Umidade atual</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody_registros">
+                        </tbody>
+                    </table>
+                </div>
+                <p class="v2-rodape-tabela">Mostrando <span id="span_total">--</span> · atualiza a cada 30 segundos</p>
+            </section>
+        </main>
     </div>
+
 </body>
 <script>
+    // nome do usuário e da empresa na sidebar
+    function preencherUsuario() {
+        if (sessionStorage.NOME_USUARIO) {
+            b_usuario.innerHTML = sessionStorage.NOME_USUARIO;
+        }
+        if (sessionStorage.NOME_EMPRESA) {
+            span_empresa.innerHTML = sessionStorage.NOME_EMPRESA;
+        }
+    }
+
     var fkEmpresa = sessionStorage.FK_EMPRESA;
     var listaRegistros = [];
 
     function carregarRegistros() {
+        // o parametro dados vai receber o res.json e o array listaRegistros vai armazenar
         fetch(`/registros/buscarRegistros?id=${fkEmpresa}`, { method: "GET", cache: "no-store" }
 
-        // o parametro dados vai receber o res.json e o array listaRegistros vai armazenar
+
         ).then(function (res) {
             if (res.ok) {
                 return res.json();
@@ -105,14 +119,14 @@
 
     function exibirRegistros() {
         tbody_registros.innerHTML = "";
+        var exibidos = 0;
         var busca = ipt_search.value.toLowerCase();
         var gravidade = select_status.value;
-
 
         // trecho do código para o funcionamento do busca e filtro de gravidade
         for (var i = 0; i < listaRegistros.length; i++) {
             var registro = listaRegistros[i];
-            
+
             if (registro.nome.toLowerCase().includes(busca)
                 && (gravidade == "Todos" || registro.status == gravidade)) {
                 var classeStatus = "";
@@ -123,22 +137,26 @@
                 } else {
                     classeStatus = "registro-ideal";
                 }
-                // vai exbir os registros com base de cada leitura do for
+
+                // vai exibir os registros com base de cada leitura do for
+                exibidos++;
                 var dataHora = new Date(registro.data_hora).toLocaleString("pt-BR");
                 tbody_registros.innerHTML += `
                 <tr onclick="abrirAmbiente(${registro.id})">
                         <td>${registro.nome}</td>
                         <td>${registro.tipo_ambiente}</td>
-                        <td class="format-hora-tabela">${dataHora}</td>
-                        <td>${registro.temperatura} °C</td>
-                        <td>${registro.umidade}%</td>
+                        <td class="numero">${dataHora}</td>
+                        <td class="numero">${registro.temperatura} °C</td>
+                        <td class="numero">${registro.umidade}%</td>
                         <td class="${classeStatus}">${registro.status}</td>
                     </tr>
                 `
             }
         }
 
+        span_total.innerHTML = exibidos + (exibidos == 1 ? " ambiente" : " ambientes");
     }
+
     // te manda para a tela ambientes com base no id
     function abrirAmbiente(id) {
         window.location.href = `ambientes.html?id=${id}`;
