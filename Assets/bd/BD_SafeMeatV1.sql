@@ -503,7 +503,7 @@ ON fk_ambiente = ambiente.id
 JOIN leitura_sensor ON fk_sensor = sensor.id
 GROUP BY fk_ambiente, fk_sensor;
 
-<<<<<<< HEAD
+-- <<<<<<< HEAD
 SELECT
     a.nome,
     a.tipo_ambiente AS tipo,
@@ -526,4 +526,155 @@ LEFT JOIN leitura_sensor l ON l.fk_sensor = s.id
                        WHERE fk_sensor = s.id)
 WHERE a.fk_empresa = 1
 ORDER BY FIELD(status, 'Crítico', 'Atenção', 'Sem leitura', 'Ideal'), a.nome;
->>>>>>>>> Temporary merge branch 2
+-- >>>>>>>>> Temporary merge branch 2
+
+-- NOVOS VEÍCULOS
+INSERT INTO veiculo (placa_veiculo) VALUES
+('MNO3P45'),
+('QRS6T78');
+
+-- NOVAS VIAGENS
+INSERT INTO viagem (origem, destino, data_hora, fk_veiculo) VALUES
+('Frigorífico Boi Forte', 'Mercado Central - Filial 02',
+ NOW() - INTERVAL 6 HOUR, 5),
+
+('Carnes Premium', 'Supermercado Boa Compra',
+ NOW() - INTERVAL 4 HOUR, 6),
+
+('Frigorífico Boi Forte', 'Centro de Distribuição',
+ NOW() - INTERVAL 2 DAY, 1),
+
+('Carnes Premium', 'Mercado Central',
+ NOW() - INTERVAL 1 DAY, 3);
+ 
+ INSERT INTO lote
+(codigo, peso, data_cadastro, fk_lote_origem, fk_ambiente_atual) VALUES
+
+('LOTE-0009', 1350.00, NOW() - INTERVAL 2 DAY, NULL, 10),
+('LOTE-0010', 1750.50, NOW() - INTERVAL 1 DAY, NULL, 13),
+
+('LOTE-0011', 450.00, NOW() - INTERVAL 2 DAY, 1, 10),
+('LOTE-0012', 380.00, NOW() - INTERVAL 1 DAY, 2, 9),
+
+('LOTE-0013', 920.75, NOW() - INTERVAL 3 DAY, NULL, 11),
+('LOTE-0014', 1100.00, NOW() - INTERVAL 2 DAY, NULL, 8);
+
+INSERT INTO movimentacao_lote
+(data_hora, fk_lote, fk_ambiente_origem, fk_ambiente_destino) VALUES
+
+-- LOTE 0009: CAM-03 -> TRANS-03 -> GEL-04
+(NOW() - INTERVAL 2 DAY, 9, NULL, 8),
+(NOW() - INTERVAL 1 DAY, 9, 8, 12),
+(NOW() - INTERVAL 6 HOUR, 9, 12, 10),
+
+-- LOTE 0010: CAM-04 -> TRANS-04
+(NOW() - INTERVAL 1 DAY, 10, NULL, 9),
+(NOW() - INTERVAL 4 HOUR, 10, 9, 13),
+
+-- LOTE 0011: CAM-01 -> GEL-04
+(NOW() - INTERVAL 2 DAY, 11, NULL, 1),
+(NOW() - INTERVAL 1 DAY, 11, 1, 10),
+
+-- LOTE 0012: CAM-02
+(NOW() - INTERVAL 1 DAY, 12, NULL, 9),
+
+-- LOTE 0013: GEL-05
+(NOW() - INTERVAL 3 DAY, 13, NULL, 11),
+
+-- LOTE 0014: CAM-03
+(NOW() - INTERVAL 2 DAY, 14, NULL, 8);
+
+INSERT INTO sensor (numero_serie, ativo, fk_ambiente) VALUES
+
+('SM0000000008', 1, 8),
+('SM0000000009', 1, 9),
+('SM0000000010', 1, 10),
+('SM0000000011', 1, 11),
+('SM0000000012', 1, 12),
+('SM0000000013', 1, 13);
+
+INSERT INTO leitura_sensor
+(data_hora, temperatura, umidade, fk_sensor) VALUES
+
+-- SENSOR 8: CAM-03 | Condições ideais
+(NOW() - INTERVAL 5 HOUR, 2.00, 89.00, 8),
+(NOW() - INTERVAL 4 HOUR, 2.50, 90.00, 8),
+(NOW() - INTERVAL 3 HOUR, 3.00, 88.00, 8),
+(NOW() - INTERVAL 2 HOUR, 3.20, 91.00, 8),
+(NOW() - INTERVAL 1 HOUR, 3.50, 90.00, 8),
+(NOW(), 3.00, 89.50, 8),
+
+-- SENSOR 9: CAM-04 | Temperatura crítica
+(NOW() - INTERVAL 5 HOUR, 2.00, 88.00, 9),
+(NOW() - INTERVAL 4 HOUR, 3.50, 89.00, 9),
+(NOW() - INTERVAL 3 HOUR, 5.20, 90.00, 9),
+(NOW() - INTERVAL 2 HOUR, 6.50, 88.00, 9),
+(NOW() - INTERVAL 1 HOUR, 7.00, 87.00, 9),
+(NOW(), 6.20, 89.00, 9),
+
+-- SENSOR 10: GEL-04 | Umidade elevada
+(NOW() - INTERVAL 5 HOUR, 2.00, 88.00, 10),
+(NOW() - INTERVAL 4 HOUR, 2.50, 94.00, 10),
+(NOW() - INTERVAL 3 HOUR, 2.80, 96.00, 10),
+(NOW() - INTERVAL 2 HOUR, 3.00, 97.00, 10),
+(NOW() - INTERVAL 1 HOUR, 2.50, 98.00, 10),
+(NOW(), 2.80, 96.00, 10),
+
+-- SENSOR 11: GEL-05 | Umidade baixa
+(NOW() - INTERVAL 5 HOUR, 2.00, 90.00, 11),
+(NOW() - INTERVAL 4 HOUR, 2.50, 87.00, 11),
+(NOW() - INTERVAL 3 HOUR, 3.00, 84.00, 11),
+(NOW() - INTERVAL 2 HOUR, 3.20, 82.00, 11),
+(NOW() - INTERVAL 1 HOUR, 3.00, 80.00, 11),
+(NOW(), 2.50, 83.00, 11),
+
+-- SENSOR 12: TRANS-03 | Variação de temperatura
+(NOW() - INTERVAL 5 HOUR, 1.00, 90.00, 12),
+(NOW() - INTERVAL 4 HOUR, 2.00, 91.00, 12),
+(NOW() - INTERVAL 3 HOUR, 3.50, 89.00, 12),
+(NOW() - INTERVAL 2 HOUR, 4.50, 88.00, 12),
+(NOW() - INTERVAL 1 HOUR, 5.50, 87.00, 12),
+(NOW(), 4.80, 89.00, 12),
+
+-- SENSOR 13: TRANS-04 | Condições estáveis
+(NOW() - INTERVAL 5 HOUR, 0.50, 88.00, 13),
+(NOW() - INTERVAL 4 HOUR, 1.00, 89.00, 13),
+(NOW() - INTERVAL 3 HOUR, 1.50, 90.00, 13),
+(NOW() - INTERVAL 2 HOUR, 2.00, 91.00, 13),
+(NOW() - INTERVAL 1 HOUR, 2.50, 90.00, 13),
+(NOW(), 3.00, 89.00, 13);
+
+INSERT INTO alerta (nivel_severidade, fk_leitura_sensor)
+SELECT
+    CASE
+        WHEN temperatura < 0 OR temperatura > 4
+          OR umidade < 85 OR umidade > 95
+        THEN 'Crítico - Quebra de Frio'
+        ELSE 'Alerta Amarelo'
+    END,
+    id
+FROM leitura_sensor
+WHERE NOT (
+    temperatura BETWEEN 0.5 AND 3.5
+    AND umidade BETWEEN 87 AND 93
+);
+
+INSERT INTO alerta (nivel_severidade, fk_leitura_sensor)
+SELECT
+    CASE
+        WHEN l.temperatura < 0 OR l.temperatura > 4
+          OR l.umidade < 85 OR l.umidade > 95
+        THEN 'Crítico - Quebra de Frio'
+        ELSE 'Alerta Amarelo'
+    END,
+    l.id
+FROM leitura_sensor l
+WHERE NOT (
+    l.temperatura BETWEEN 0.5 AND 3.5
+    AND l.umidade BETWEEN 87 AND 93
+)
+AND NOT EXISTS (
+    SELECT 1
+    FROM alerta a
+    WHERE a.fk_leitura_sensor = l.id
+);
