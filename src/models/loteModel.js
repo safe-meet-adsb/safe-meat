@@ -37,18 +37,14 @@ function listarLotes(fkEmpresa) {
 
 
 function buscarViagens(fkEmpresa) {
-    var instrucaoSql = `SELECT v.placa_veiculo, 
-                        vi.origem, 
-                        vi.destino,  
-                        vi.lote, 
-                        DATE_FORMAT(vi.data_hora, '%d/%m/%Y') AS data_hora 
-                        FROM viagem vi
-                        JOIN veiculo v
-                        ON v.id = vi.fk_veiculo
-                        JOIN ambiente a
-                        ON a.fk_veiculo = v.id
-                        WHERE a.fk_empresa = ${fkEmpresa}
-                        ORDER BY data_hora DESC;`;
+    var instrucaoSql = `SELECT placa_veiculo,
+                               origem,
+                               destino,
+                               lote,
+                               data_hora
+                        FROM vw_viagens
+                        WHERE fk_empresa = ${fkEmpresa}
+                        ORDER BY data_hora_original DESC;`;
 
     return database.executar(instrucaoSql);
 }
